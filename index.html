@@ -3,2838 +3,1165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2028 學測英文前標衝刺｜Level 2–4 單字複習系統</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>高中英文 Level 2 單字複習卡（1,080字｜54回）</title>
   <style>
-    body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
 
-    /* 3D Flashcard Flip Animation */
-    .perspective-1000 {
-      perspective: 1000px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .transform-style-3d {
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-soft); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 22px auto 56px;
+      padding: 0 16px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="search"], button {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    select, input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .btn-warn:hover { background: #fef3c7; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Flashcard 3D */
+    .card-scene {
+      perspective: 1200px;
+      max-width: 660px;
+      margin: 0 auto 20px;
+      touch-action: pan-y;
+    }
+    .card {
+      width: 100%;
+      min-height: 330px;
+      position: relative;
       transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.25, 1);
+      cursor: pointer;
     }
-    .backface-hidden {
+    .card.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
     }
-    .rotate-y-180 {
+    .card-back {
       transform: rotateY(180deg);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .badge-known { background: var(--success-soft); color: var(--success); }
+    .badge-review { background: var(--warn-soft); color: var(--warn); }
+    .badge-neutral { background: #f1f5f9; color: var(--muted); }
+
+    .card-center {
+      width: 100%;
+      padding: 12px 0;
+    }
+    .word-main {
+      font-size: clamp(2rem, 5.5vw, 2.9rem);
+      font-weight: 800;
+      color: var(--text);
+      margin: 4px 0 6px;
+      word-break: break-word;
+      letter-spacing: -0.01em;
+    }
+    .word-phonetic {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-family: "Lucida Sans Unicode", "Segoe UI", Arial, sans-serif;
+    }
+    .word-pos {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .word-meaning {
+      font-size: clamp(1.25rem, 3.4vw, 1.55rem);
+      font-weight: 700;
+      color: var(--text);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .card-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    /* Interactive Sentence Words */
-    .sent-word {
+    .card-actions {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .shortcuts-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* Dashboard / Rounds Grid */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat-card .label { font-size: 0.83rem; color: var(--muted); }
+    .stat-card .value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .stat-card .value.green { color: var(--success); }
+    .stat-card .value.amber { color: var(--warn); }
+    .stat-card .value.blue { color: var(--primary); }
+
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .round-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       cursor: pointer;
-      border-radius: 0.25rem;
-      padding: 0 2px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
+      text-align: left;
     }
-    .sent-word:hover {
-      background-color: #E0E7FF;
-      color: #3730A3;
+    .round-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08); }
+    .round-tile.active { border: 2px solid var(--primary); background: var(--primary-soft); }
+    .round-tile.done { border-color: #a7f3d0; background: #f0fdf4; }
+    .round-tile .r-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .round-tile .r-title { font-weight: 800; font-size: 0.98rem; }
+    .round-tile .r-pct { font-size: 0.78rem; font-weight: 700; color: var(--success); }
+    .round-tile .r-range { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .mini-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; background: var(--success); }
+
+    /* Quiz */
+    .quiz-box {
+      max-width: 660px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
     }
-    .sent-word-active {
-      background-color: #4F46E5 !important;
-      color: #FFFFFF !important;
+    .quiz-q-word {
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      font-weight: 800;
+      text-align: center;
+      margin: 10px 0 4px;
     }
-    .grammar-highlight {
-      border-bottom: 2px dotted #F59E0B;
-      background-color: rgba(254, 243, 199, 0.55);
-      border-radius: 0.25rem;
+    .quiz-q-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); color: #065f46; }
+    .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: #991b1b; }
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
     }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
+    th { background: var(--surface-soft); color: var(--muted); font-weight: 700; white-space: nowrap; }
+    tr:hover td { background: #f8fafc; }
 
-    /* Subtle Fade In */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
+    @media (max-width: 600px) {
+      .card { min-height: 300px; }
+      .card-face { padding: 20px 18px; }
+      .card-actions .btn { flex: 1 1 44%; justify-content: center; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Toast Notification Container (Replaces alert/confirm) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Top Dashboard Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-      <!-- Top Row: Title + Countdown -->
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm shadow-sm">GS</span>
-            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-              2028 學測英文前標衝刺｜Level 2–4 單字複習系統
-            </h1>
-          </div>
-          <p class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>依據大考中心高中英文參考詞彙表</span>
-            <span class="text-slate-300">•</span>
-            <span class="inline-flex items-center gap-1 text-indigo-600 font-medium">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              優先播放預錄 MP3（./audio/），無本地音檔時自動切換預覽語音
-            </span>
-          </p>
-        </div>
-
-        <!-- Countdown Badge -->
-        <div class="flex items-center gap-3 bg-indigo-50 border border-indigo-100 px-3.5 py-2 rounded-xl self-start md:self-auto">
-          <div class="text-indigo-600">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          </div>
-          <div>
-            <div class="text-[11px] font-medium text-indigo-700">距離 2027/12/31 完背目標</div>
-            <div class="text-sm font-extrabold text-indigo-900">剩餘 <span id="countdown-days" class="text-base text-indigo-600">--</span> 天</div>
-          </div>
-        </div>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>高中英文 Level 2 單字複習卡</h1>
+        <p id="headerSummary">共 1,080 字｜編號 #0001–#1080｜切分 54 回（每回 20 字）</p>
       </div>
-
-      <!-- Progress Bar & Controls Row -->
-      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <!-- Progress Bars -->
-        <div class="flex-1 max-w-xl">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-semibold text-slate-700">總目標進度 (Level 2–4)</span>
-            <span class="text-slate-600 font-medium">
-              已學會 <strong id="header-learned-count" class="text-emerald-600">0</strong> / 3000 字
-              <span class="text-slate-400 mx-1">|</span>
-              目前字庫 <strong id="header-pool-progress" class="text-indigo-600">0 / 25</strong>
-            </span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="header-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- Global Audio Speed & Self-Test Toggles -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <!-- Speed Selector -->
-          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl text-xs font-medium">
-            <span class="px-2 text-slate-500 hidden sm:inline">語速</span>
-            <button onclick="setAudioRate(0.75)" data-rate="0.75" class="rate-btn px-2.5 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900">慢速 0.75x</button>
-            <button onclick="setAudioRate(1.0)" data-rate="1.0" class="rate-btn px-2.5 py-1 rounded-lg transition-all bg-white text-indigo-600 shadow-sm font-semibold">正常 1.0x</button>
-            <button onclick="setAudioRate(1.15)" data-rate="1.15" class="rate-btn px-2.5 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900">考場 1.15x</button>
-          </div>
-
-          <!-- Self-Test Mode Toggle -->
-          <button id="toggle-selftest-btn" onclick="toggleGlobalSelfTest()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
-            <span>自測模式</span>
-          </button>
-
-          <!-- Pure Listening Toggle -->
-          <button id="toggle-listening-btn" onclick="toggleGlobalListening()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
-            <span>純聽力自測</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs -->
-      <nav class="mt-4 flex items-center gap-1.5 overflow-x-auto pb-1 -mb-1" aria-label="主導覽">
-        <button onclick="switchTab('tonight')" id="tab-btn-tonight" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
-          今晚複習專區
-        </button>
-        <button onclick="switchTab('bank')" id="tab-btn-bank" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
-          互動單字庫
-        </button>
-        <button onclick="switchTab('flashcards')" id="tab-btn-flashcards" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>單字閃卡 & SRS</span>
-          <span id="nav-srs-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 font-bold">0</span>
-        </button>
-        <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
-          四選一隨堂測驗
-        </button>
-        <button onclick="switchTab('import')" id="tab-btn-import" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
-          匯入新字 & 備份
-        </button>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="study">單字卡</button>
+        <button class="tab-btn" data-tab="rounds">54 回總覽</button>
+        <button class="tab-btn" data-tab="quiz">小測驗</button>
+        <button class="tab-btn" data-tab="list">單字總表</button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main>
+    <!-- 1. 單字卡複習 -->
+    <section id="tab-study" class="panel active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="roundSelect" aria-label="選擇回目"></select>
+          <select id="filterMode" aria-label="篩選狀態">
+            <option value="all">本回全部 (20)</option>
+            <option value="unmastered">未熟記 / 待複習</option>
+            <option value="review">僅待複習 (★)</option>
+            <option value="known">僅已熟記 (✓)</option>
+          </select>
+          <select id="cardDirection" aria-label="正反面方向">
+            <option value="en-zh">正面英文 → 背面中文</option>
+            <option value="zh-en">正面中文 → 背面英文</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="btn" id="speakBtn">🔊 發音</button>
+          <button class="btn" id="autoNextBtn">自動切卡：開</button>
+        </div>
+      </div>
 
-    <!-- ==================== TAB 1: 今晚複習專區 ==================== -->
-    <section id="view-tonight" class="tab-view animate-fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-lg font-bold text-slate-900">今晚複習專區（Day 1｜Level 2 核心起步）</h2>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">嚴格不重複</span>
+      <div class="stats-row">
+        <span id="cardCounter">第 1 / 20 張</span>
+        <span id="roundMastery">本回已熟記：0 / 20</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="card-scene" id="cardScene">
+        <div class="card" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span class="badge" id="frontMeta">#0001｜第 1 回</span>
+              <span class="badge badge-neutral" id="frontStatus">未標記</span>
             </div>
-            <p class="text-xs text-slate-500 mt-1">點擊例句中任意單字可查看音標、發音與中文；點擊黃色虛線文法重點可看深度解析。</p>
+            <div class="card-center" id="frontBody"></div>
+            <div class="card-hint">點擊卡片或按空白鍵翻面｜手機可左右滑動切換</div>
           </div>
-          <!-- Session Size Switcher (20 vs 25) -->
-          <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl self-start sm:self-auto text-xs font-semibold">
-            <button onclick="setTonightLimit(20)" id="limit-btn-20" class="px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900">今晚 20 字</button>
-            <button onclick="setTonightLimit(25)" id="limit-btn-25" class="px-3 py-1.5 rounded-lg transition-all bg-white text-indigo-600 shadow-sm">每日 25 字</button>
-          </div>
-        </div>
-
-        <!-- Tonight Completion Bar -->
-        <div class="mt-4 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-semibold text-slate-700">今晚複習完成度（標記「已學會」或「需複習」即計入完成）</span>
-            <span id="tonight-progress-text" class="font-bold text-indigo-600">已完成 0 / 25</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="tonight-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tonight Word Cards Grid -->
-      <div id="tonight-cards-container" class="space-y-5"></div>
-    </section>
-
-    <!-- ==================== TAB 2: 互動單字庫 ==================== -->
-    <section id="view-bank" class="tab-view hidden animate-fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 class="text-lg font-bold text-slate-900">互動單字庫（累積收錄：<span id="bank-total-count" class="text-indigo-600">25</span> 字）</h2>
-          <div class="relative w-full sm:w-72">
-            <input type="text" id="bank-search" oninput="renderWordBank()" placeholder="搜尋英文單字或中文意思..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 focus:bg-white transition-all" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-        </div>
-
-        <!-- Filters -->
-        <div class="flex flex-col gap-3 pt-2 border-t border-slate-100 text-xs">
-          <!-- Status Filter -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-semibold text-slate-500 mr-1">學習狀態：</span>
-            <button onclick="setBankFilter('status', 'all')" data-filter-status="all" class="bank-status-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white">全部</button>
-            <button onclick="setBankFilter('status', 'review')" data-filter-status="review" class="bank-status-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">需複習</button>
-            <button onclick="setBankFilter('status', 'learned')" data-filter-status="learned" class="bank-status-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">已學會</button>
-            <button onclick="setBankFilter('status', 'unmarked')" data-filter-status="unmarked" class="bank-status-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">尚未標記</button>
-          </div>
-
-          <!-- Level Filter -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-semibold text-slate-500 mr-1">詞彙級別：</span>
-            <button onclick="setBankFilter('level', 'all')" data-filter-level="all" class="bank-level-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white">全部級別</button>
-            <button onclick="setBankFilter('level', '2')" data-filter-level="2" class="bank-level-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Level 2</button>
-            <button onclick="setBankFilter('level', '3')" data-filter-level="3" class="bank-level-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Level 3</button>
-            <button onclick="setBankFilter('level', '4')" data-filter-level="4" class="bank-level-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Level 4</button>
-          </div>
-
-          <!-- Tag Filter -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-semibold text-slate-500 mr-1">主題標籤：</span>
-            <button onclick="setBankFilter('tag', 'all')" data-filter-tag="all" class="bank-tag-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white">全部標籤</button>
-            <button onclick="setBankFilter('tag', '易混淆字')" data-filter-tag="易混淆字" class="bank-tag-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">易混淆字</button>
-            <button onclick="setBankFilter('tag', '搭配詞')" data-filter-tag="搭配詞" class="bank-tag-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">搭配詞</button>
-            <button onclick="setBankFilter('tag', '學測高頻')" data-filter-tag="學測高頻" class="bank-tag-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">學測高頻</button>
-            <button onclick="setBankFilter('tag', '文法陷阱')" data-filter-tag="文法陷阱" class="bank-tag-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">文法陷阱</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="bank-cards-container" class="space-y-5"></div>
-    </section>
-
-    <!-- ==================== TAB 3: 單字閃卡 & SRS ==================== -->
-    <section id="view-flashcards" class="tab-view hidden animate-fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">單字閃卡 & SM-2 間隔重複記憶 (SRS)</h2>
-            <p class="text-xs text-slate-500 mt-1">根據遺忘曲線自動排程。點擊卡片即可翻面，評分後系統會計算下次複習天數。</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-            <button onclick="setFlashcardDeck('due')" data-deck="due" class="deck-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white shadow-sm">今日到期 (<span id="srs-due-count">0</span>)</button>
-            <button onclick="setFlashcardDeck('tonight')" data-deck="tonight" class="deck-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">今晚單字</button>
-            <button onclick="setFlashcardDeck('review')" data-deck="review" class="deck-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">需複習</button>
-            <button onclick="setFlashcardDeck('all')" data-deck="all" class="deck-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">全部單字</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Flashcard Stage -->
-      <div id="flashcard-stage" class="max-w-2xl mx-auto"></div>
-    </section>
-
-    <!-- ==================== TAB 4: 四選一隨堂小測驗 ==================== -->
-    <section id="view-quiz" class="tab-view hidden animate-fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">四選一隨堂小測驗</h2>
-            <p class="text-xs text-slate-500 mt-1">即時檢驗記憶成效，答錯時會顯示易混淆字提醒，並可一鍵加入「需複習」。</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="quiz-scope" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="tonight">範圍：今晚單字</option>
-              <option value="review">範圍：需複習單字</option>
-              <option value="confusable">範圍：易混淆字</option>
-              <option value="all">範圍：全部字庫</option>
-            </select>
-            <select id="quiz-mode" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="normal">模式：看字選中文</option>
-              <option value="listening">模式：純聽力測驗</option>
-            </select>
-            <button onclick="startQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition-all">
-              開始新測驗 (10題)
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="quiz-container" class="max-w-2xl mx-auto"></div>
-    </section>
-
-    <!-- ==================== TAB 5: 匯入每日新字 & 防重複檢查 ==================== -->
-    <section id="view-import" class="tab-view hidden animate-fade-in">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Append New Daily Words -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="text-base font-bold text-slate-900">匯入每日新單字（嚴格防重複檢查）</h2>
-            <button onclick="fillSampleImport()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">載入範例格式</button>
-          </div>
-          <p class="text-xs text-slate-500 mb-3">
-            貼上 Day 2（或後續天數）的 JSON 陣列。系統會自動比對現有字庫（不分大小寫），攔截並列出任何重複單字，只收錄全新單字。
-          </p>
-          <textarea id="import-json-input" rows="10" placeholder='[ { "id": "l2-026", "word": "alone", "level": 2, "day": 2, ... } ]' class="w-full p-3 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          <div class="mt-3 flex items-center gap-3">
-            <button onclick="handleImportNewWords()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition-all">
-              檢查防重複並匯入字庫
-            </button>
-            <button onclick="document.getElementById('import-json-input').value = ''" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-semibold transition-all">
-              清空
-            </button>
-          </div>
-          <div id="import-result-box" class="mt-4 hidden p-3.5 rounded-xl text-xs"></div>
-        </div>
-
-        <!-- Backup & Restore -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <h2 class="text-base font-bold text-slate-900 mb-2">學習進度備份與跨裝置還原</h2>
-            <p class="text-xs text-slate-500 mb-4">
-              所有學習狀態（已學會、需複習、SRS 排程、自訂匯入單字）皆自動儲存於瀏覽器 <code class="bg-slate-100 px-1 py-0.5 rounded">localStorage</code>。您可以匯出 JSON 備份檔，方便在手機與電腦之間同步。
-            </p>
-            <div class="space-y-3">
-              <button onclick="exportBackup()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                匯出完整備份檔 (.json)
-              </button>
-
-              <label class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-700 text-sm font-bold cursor-pointer transition-all">
-                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                <span>從備份檔還原進度 (.json)</span>
-                <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
-              </label>
+          <div class="card-face card-back">
+            <div class="card-top">
+              <span class="badge" id="backMeta">#0001｜第 1 回</span>
+              <span class="badge badge-neutral" id="backStatus">未標記</span>
             </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100">
-            <h3 class="text-xs font-bold text-slate-700 mb-1.5">GitHub Pages 預錄音檔放置說明</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              若您要搭配高品質預錄 MP3，只需在 GitHub Repository 根目錄建立 <code class="bg-slate-100 px-1 rounded">audio/words/</code>（例如 <code class="bg-slate-100 px-1 rounded">absence.mp3</code>）與 <code class="bg-slate-100 px-1 rounded">audio/sentences/</code>（例如 <code class="bg-slate-100 px-1 rounded">absence_ex.mp3</code>），網站會自動優先播放本地 MP3。
-            </p>
+            <div class="card-center" id="backBody"></div>
+            <div class="card-hint">點擊卡片翻回正面｜按 S 鍵朗讀發音</div>
           </div>
         </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn" id="prevBtn">← 上一張</button>
+        <button class="btn btn-warn" id="markReviewBtn">★ 待複習</button>
+        <button class="btn btn-success" id="markKnownBtn">✓ 已熟記</button>
+        <button class="btn btn-primary" id="nextBtn">下一張 →</button>
+      </div>
+      <div class="shortcuts-note">
+        快捷鍵：<code>Space</code> 翻面 ｜ <code>←</code> <code>→</code> 切換單字 ｜ <code>S</code> 發音 ｜ <code>1</code> 待複習 ｜ <code>2</code> 已熟記
+      </div>
+    </section>
+
+    <!-- 2. 54 回總覽 -->
+    <section id="tab-rounds" class="panel">
+      <div class="summary-cards">
+        <div class="stat-card">
+          <div class="label">總單字數</div>
+          <div class="value blue" id="statTotal">1,080</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">已熟記（✓）</div>
+          <div class="value green" id="statKnown">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">待複習（★）</div>
+          <div class="value amber" id="statReview">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">整體熟記率</div>
+          <div class="value" id="statPct">0%</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div><strong>點選任一回（第 1–54 回）立即開始複習</strong></div>
+        <div class="toolbar-group">
+          <button class="btn btn-sm" id="exportProgressBtn">匯出紀錄</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            匯入紀錄<input type="file" id="importProgressInput" accept=".json" style="display:none;" />
+          </label>
+          <button class="btn btn-sm" id="resetProgressBtn">重設全部紀錄</button>
+        </div>
+      </div>
+
+      <div class="rounds-grid" id="roundsGrid"></div>
+    </section>
+
+    <!-- 3. 小測驗 -->
+    <section id="tab-quiz" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="quizScope" aria-label="測驗範圍"></select>
+          <select id="quizType" aria-label="測驗題型">
+            <option value="en-zh">看英文選中文</option>
+            <option value="zh-en">看中文選英文</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="startQuizBtn">開始 / 重新出題</button>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="quizBox">
+        <div class="stats-row" style="margin-bottom:12px;">
+          <span id="quizProgress">題目 0 / 0</span>
+          <span id="quizScore">答對：0</span>
+        </div>
+        <div id="quizBody">
+          <p style="text-align:center;color:var(--muted);padding:32px 0;">選擇測驗範圍與題型後，點「開始 / 重新出題」即可測驗！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 單字總表 -->
+    <section id="tab-list" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group" style="flex:1;">
+          <input type="search" id="searchInput" placeholder="搜尋編號（如 25）、英文或中文…" style="flex:1; min-width:200px;" />
+          <select id="tableRoundFilter">
+            <option value="all">全部 54 回</option>
+          </select>
+          <select id="tableStatusFilter">
+            <option value="all">全部狀態</option>
+            <option value="known">已熟記 (✓)</option>
+            <option value="review">待複習 (★)</option>
+            <option value="none">未標記</option>
+          </select>
+        </div>
+        <span id="listCount" style="color:var(--muted); font-size:0.86rem;"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>編號</th>
+              <th>回目</th>
+              <th>單字</th>
+              <th>KK 音標</th>
+              <th>詞性與中文</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="wordTableBody"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-400">
-      2028 學測英文前標衝刺系統 • 專為高中生設計的單字、文法與聽力整合複習工具
-    </div>
-  </footer>
-
+  <!-- 支援本機直接雙擊 index.html 開啟（無需本機伺服器） -->
+  <script src="./words-data.js"></script>
   <script>
-    // =========================================================================
-    // 1. CORE DATA: DAY 1 (Exact 25 Words from CEEC Level 2, Non-Duplicate)
-    // =========================================================================
-    const INITIAL_WORDS = [
-      {
-        id: "l2-001",
-        word: "absence",
-        level: 2,
-        day: 1,
-        ipa: "/ˈæbsəns/",
-        pos: "n.",
-        derivatives: [
-          { w: "absent", pos: "adj.", zh: "缺席的；心不在焉的" },
-          { w: "presence", pos: "n.", zh: "出席；存在（反義字）" }
-        ],
-        meaning: "缺席；缺乏、不存在",
-        collocations: [
-          "in the absence of (在缺乏…的情況下)",
-          "absence from school (缺課)",
-          "leave of absence (請假)"
-        ],
-        confusable: "absence (缺席) vs. presence (出席)。記憶法：ab- 字首有「離開」之意。",
-        tags: ["搭配詞", "學測高頻"],
-        sentence: "In the absence of clear evidence, the police could not arrest the suspect.",
-        sentenceZh: "在缺乏明確證據的情況下，警方無法逮捕該名嫌犯。",
-        audioWord: "./audio/words/absence.mp3",
-        audioSentence: "./audio/sentences/absence_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "In the absence of",
-            type: "介系詞片語",
-            title: "In the absence of + 名詞",
-            explanation: "學測高頻介系詞片語，意為「在缺乏…的情況下」，後方必須接名詞或名詞片語（此處為 clear evidence），不可接完整子句。"
-          },
-          {
-            phrase: "could not arrest",
-            type: "助動詞用法",
-            title: "could not + 原形動詞",
-            explanation: "助動詞 could 後方一律接原形動詞 arrest，表示過去的能力或可能性受限。"
-          }
-        ],
-        svBreakdown: {
-          subject: "the police（警方，集合名詞）",
-          verb: "could not arrest（無法逮捕）",
-          structure: "介系詞片語 (In the absence of...) + 主詞 (the police) + 動詞 (could not arrest) + 受詞 (the suspect)"
-        }
-      },
-      {
-        id: "l2-002",
-        word: "absent",
-        level: 2,
-        day: 1,
-        ipa: "/ˈæbsənt/",
-        pos: "adj./v.",
-        derivatives: [
-          { w: "absence", pos: "n.", zh: "缺席；缺乏" },
-          { w: "absent-minded", pos: "adj.", zh: "心不在焉的" }
-        ],
-        meaning: "缺席的；心不在焉的；(v.) 缺席",
-        collocations: [
-          "be absent from (缺席…)",
-          "absent-minded (健忘的；心不在焉的)"
-        ],
-        confusable: "be absent from (缺席) 固定搭配介系詞 from，不要誤用 in 或 at。",
-        tags: ["搭配詞", "文法陷阱"],
-        sentence: "Jason was absent from the important meeting because he had a high fever.",
-        sentenceZh: "傑森因為發高燒而缺席了那場重要會議。",
-        audioWord: "./audio/words/absent.mp3",
-        audioSentence: "./audio/sentences/absent_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "absent from",
-            type: "介系詞搭配",
-            title: "be absent from + 地點/活動",
-            explanation: "absent 表「離開、不在場」，因此固定搭配介系詞 from，表示「缺席某活動或場所」。"
-          },
-          {
-            phrase: "because",
-            type: "連接詞",
-            title: "because 引導原因副詞子句",
-            explanation: "because 是從屬連接詞，後方須接完整子句（主詞 he + 動詞 had）；若要接名詞片語，則須改用 because of。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Jason（傑森）",
-          verb: "was（是，連綴動詞）",
-          structure: "主詞 (Jason) + be動詞 (was) + 形容詞補語 (absent from...) + 原因子句 (because...)"
-        }
-      },
-      {
-        id: "l2-003",
-        word: "accept",
-        level: 2,
-        day: 1,
-        ipa: "/əkˈsɛpt/",
-        pos: "v.",
-        derivatives: [
-          { w: "acceptable", pos: "adj.", zh: "可接受的" },
-          { w: "acceptance", pos: "n.", zh: "接受；認可" }
-        ],
-        meaning: "接受；同意；承認",
-        collocations: [
-          "accept an invitation (接受邀請)",
-          "accept responsibility (承擔責任)",
-          "widely accepted (廣受認可的)"
-        ],
-        confusable: "accept (v. 接受) vs. except (prep. 除了…之外) vs. expect (v. 期待)。",
-        tags: ["易混淆字", "學測高頻"],
-        sentence: "Despite the low salary, she decided to accept the job offer to gain experience.",
-        sentenceZh: "儘管薪水不高，她仍決定接受這份工作錄取以累積經驗。",
-        audioWord: "./audio/words/accept.mp3",
-        audioSentence: "./audio/sentences/accept_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "Despite the low salary",
-            type: "介系詞 vs 連接詞",
-            title: "為何用 Despite 而非 Although？",
-            explanation: "Despite 是介系詞，後方只能接名詞片語（the low salary）；Although 是連接詞，後方必須接完整子句（如 Although the salary was low）。這是學測最愛考的陷阱之一！"
-          },
-          {
-            phrase: "to gain experience",
-            type: "不定詞表目的",
-            title: "to + V 表「為了…」",
-            explanation: "此處的 to gain 是不定詞片語當副詞，修飾前面的決定，等同於 in order to gain experience。"
-          }
-        ],
-        svBreakdown: {
-          subject: "she（她）",
-          verb: "decided（決定）",
-          structure: "讓步介系詞片語 (Despite...) + 主詞 (she) + 動詞 (decided) + 不定詞受詞 (to accept...)"
-        }
-      },
-      {
-        id: "l2-004",
-        word: "accident",
-        level: 2,
-        day: 1,
-        ipa: "/ˈæksədənt/",
-        pos: "n.",
-        derivatives: [
-          { w: "accidental", pos: "adj.", zh: "意外的；偶然的" },
-          { w: "accidentally", pos: "adv.", zh: "意外地；不小心" }
-        ],
-        meaning: "意外事故；偶然",
-        collocations: [
-          "by accident (偶然地；不小心)",
-          "a traffic accident (交通事故)",
-          "prevent accidents (預防意外)"
-        ],
-        confusable: "accident (意外事故，常指車禍或受傷) vs. incident (事件，常指政治、衝突或特殊插曲)。",
-        tags: ["易混淆字", "搭配詞"],
-        sentence: "The driver who caused the serious accident was driving too fast in the rain.",
-        sentenceZh: "造成這起嚴重車禍的駕駛當時在雨中開得太快了。",
-        audioWord: "./audio/words/accident.mp3",
-        audioSentence: "./audio/sentences/accident_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "who caused the serious accident",
-            type: "關係子句",
-            title: "關係代名詞 who 修飾先行詞",
-            explanation: "who 引導形容詞子句，修飾前面的先行詞 The driver（人），並在子句中當主詞。拆解長句時可先將關係子句括號起來，主句其實就是 The driver was driving too fast。"
-          },
-          {
-            phrase: "was driving",
-            type: "時態",
-            title: "過去進行式 (was/were + V-ing)",
-            explanation: "描述事故發生當下「正在進行」的動作。"
-          }
-        ],
-        svBreakdown: {
-          subject: "The driver [who caused the serious accident]（造成嚴重車禍的駕駛）",
-          verb: "was driving（當時正在開）",
-          structure: "主詞 (The driver) + 關係子句 (who...) + 過去進行式動詞 (was driving)"
-        }
-      },
-      {
-        id: "l2-005",
-        word: "account",
-        level: 2,
-        day: 1,
-        ipa: "/əˈkaʊnt/",
-        pos: "n./v.",
-        derivatives: [
-          { w: "accountant", pos: "n.", zh: "會計師" },
-          { w: "accountable", pos: "adj.", zh: "負有責任的" }
-        ],
-        meaning: "帳戶；報告、描述；(v.) 佔(比例)；解釋",
-        collocations: [
-          "take ... into account (將…納入考量)",
-          "account for (佔…比例；解釋)",
-          "on account of (因為)"
-        ],
-        confusable: "account 在學測常考片語 account for（佔比例 / 解釋原因），不只是「銀行帳戶」！",
-        tags: ["搭配詞", "學測高頻"],
-        sentence: "Online shopping now accounts for a large part of the company's total sales.",
-        sentenceZh: "網路購物現在佔了該公司總銷售額很大的一部分。",
-        audioWord: "./audio/words/account.mp3",
-        audioSentence: "./audio/sentences/account_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "accounts for",
-            type: "片語動詞",
-            title: "account for + 比例/原因",
-            explanation: "account 當動詞時是不及物動詞，必須搭配介系詞 for 才能接受詞，意為「佔（多少比例）」或「解釋（原因）」。"
-          },
-          {
-            phrase: "Online shopping",
-            type: "動名詞當主詞",
-            title: "單數主詞配單數動詞",
-            explanation: "Online shopping 視為單數概念，因此動詞 account 必須加上第三人稱單數字尾 -s 成為 accounts。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Online shopping（網路購物）",
-          verb: "accounts for（佔了…）",
-          structure: "主詞 (Online shopping) + 片語動詞 (accounts for) + 受詞 (a large part of...)"
-        }
-      },
-      {
-        id: "l2-006",
-        word: "active",
-        level: 2,
-        day: 1,
-        ipa: "/ˈæktɪv/",
-        pos: "adj.",
-        derivatives: [
-          { w: "actively", pos: "adv.", zh: "積極地；活躍地" },
-          { w: "activity", pos: "n.", zh: "活動" },
-          { w: "passive", pos: "adj.", zh: "被動的（反義字）" }
-        ],
-        meaning: "活躍的；積極的；主動的",
-        collocations: [
-          "play an active role in (在…中扮演積極角色)",
-          "stay active (保持活躍)",
-          "an active volcano (活火山)"
-        ],
-        confusable: "active (積極的、主動的) vs. passive (被動的、消極的)。",
-        tags: ["搭配詞"],
-        sentence: "Students are encouraged to play an active role in protecting the environment.",
-        sentenceZh: "學生被鼓勵在保護環境方面扮演積極的角色。",
-        audioWord: "./audio/words/active.mp3",
-        audioSentence: "./audio/sentences/active_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "play an active role in",
-            type: "高頻搭配詞",
-            title: "play a(n) ... role in + N/V-ing",
-            explanation: "意為「在…中扮演…的角色」。因為 in 是介系詞，後方的動詞 protect 必須改成動名詞 protecting。"
-          },
-          {
-            phrase: "are encouraged to",
-            type: "被動語態",
-            title: "be encouraged to + V",
-            explanation: "原句型為 encourage sb. to V（鼓勵某人做某事），改成被動語態後變成 sb. be encouraged to V。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Students（學生）",
-          verb: "are encouraged（被鼓勵）",
-          structure: "主詞 (Students) + 被動動詞 (are encouraged) + 不定詞補語 (to play an active role in...)"
-        }
-      },
-      {
-        id: "l2-007",
-        word: "activity",
-        level: 2,
-        day: 1,
-        ipa: "/ækˈtɪvəti/",
-        pos: "n.",
-        derivatives: [
-          { w: "active", pos: "adj.", zh: "活躍的；積極的" },
-          { w: "act", pos: "v./n.", zh: "行動；行為" }
-        ],
-        meaning: "活動；活躍狀態",
-        collocations: [
-          "outdoor activities (戶外活動)",
-          "take part in an activity (參加活動)",
-          "extracurricular activities (課外活動)"
-        ],
-        confusable: "activity 表「具體的各種活動」時為可數名詞，複數去 y 加 ies（activities）。",
-        tags: ["搭配詞"],
-        sentence: "Taking part in club activities helps high school students make new friends.",
-        sentenceZh: "參加社團活動能幫助高中生結交新朋友。",
-        audioWord: "./audio/words/activity.mp3",
-        audioSentence: "./audio/sentences/activity_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "Taking part in club activities",
-            type: "動名詞片語當主詞",
-            title: "V-ing 片語當主詞視為單數",
-            explanation: "整串動名詞片語當作主詞時，視為「一件事（單數）」，所以後方的動詞 help 必須加 s（helps），不要被前面的複數名詞 activities 騙了！"
-          },
-          {
-            phrase: "helps high school students make",
-            type: "動詞用法",
-            title: "help + 受詞 + (to) V",
-            explanation: "動詞 help 後方接人再接動作時，不定詞 to 可以省略，直接接原形動詞 make。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Taking part in club activities（參加社團活動這件事）",
-          verb: "helps（幫助）",
-          structure: "動名詞主詞 (Taking part in...) + 單數動詞 (helps) + 受詞 (students) + 原形動詞 (make...)"
-        }
-      },
-      {
-        id: "l2-008",
-        word: "actual",
-        level: 2,
-        day: 1,
-        ipa: "/ˈæktʃuəl/",
-        pos: "adj.",
-        derivatives: [
-          { w: "actually", pos: "adv.", zh: "實際上；事實上" }
-        ],
-        meaning: "實際的；真實的",
-        collocations: [
-          "the actual cost (實際花費)",
-          "in actual fact (事實上)",
-          "actual experience (實際經驗)"
-        ],
-        confusable: "actual (實際的) 只放在名詞前面修飾名詞，不可單獨當補語（不說 It is actual）。",
-        tags: ["搭配詞"],
-        sentence: "The actual cost of the trip was much higher than we had expected.",
-        sentenceZh: "這趟旅行的實際花費比我們原本預期的還要高出許多。",
-        audioWord: "./audio/words/actual.mp3",
-        audioSentence: "./audio/sentences/actual_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "much higher than",
-            type: "比較級修飾",
-            title: "用 much 修飾比較級",
-            explanation: "修飾形容詞比較級（higher）表示「…得多」時，要用 much / far / a lot，絕對不可用 very。"
-          },
-          {
-            phrase: "had expected",
-            type: "過去完成式",
-            title: "had + p.p. 表「過去的過去」",
-            explanation: "「預期」發生在實際知道花費（was）之前，因此使用過去完成式 had expected 來區分時間先後。"
-          }
-        ],
-        svBreakdown: {
-          subject: "The actual cost of the trip（這趟旅行的實際花費）",
-          verb: "was（是）",
-          structure: "主詞 (The actual cost...) + 動詞 (was) + 比較級補語 (much higher than...)"
-        }
-      },
-      {
-        id: "l2-009",
-        word: "addition",
-        level: 2,
-        day: 1,
-        ipa: "/əˈdɪʃən/",
-        pos: "n.",
-        derivatives: [
-          { w: "add", pos: "v.", zh: "增加；相加" },
-          { w: "additional", pos: "adj.", zh: "額外的" }
-        ],
-        meaning: "增加；添加物；加法",
-        collocations: [
-          "in addition to (除了…之外還有)",
-          "in addition (此外；另外)",
-          "a new addition to (…的新成員/新添項目)"
-        ],
-        confusable: "addition (增加，來自 add) vs. edition (版本，來自 edit 編輯)。",
-        tags: ["易混淆字", "搭配詞", "學測高頻"],
-        sentence: "In addition to studying English, Kevin practices playing the guitar every evening.",
-        sentenceZh: "除了讀英文之外，凱文每天晚上還會練習彈吉他。",
-        audioWord: "./audio/words/addition.mp3",
-        audioSentence: "./audio/sentences/addition_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "In addition to studying",
-            type: "介系詞陷阱",
-            title: "In addition to + N / V-ing",
-            explanation: "這裡的 to 是介系詞，不是不定詞！因此後方的動詞 study 必須加上 -ing 變成動名詞 studying。"
-          },
-          {
-            phrase: "practices playing",
-            type: "動詞後接 V-ing",
-            title: "practice + V-ing",
-            explanation: "動詞 practice 後方只能接動名詞（playing），不可接 to play。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Kevin（凱文）",
-          verb: "practices（練習）",
-          structure: "介系詞片語 (In addition to...) + 主詞 (Kevin) + 動詞 (practices) + 受詞 (playing the guitar)"
-        }
-      },
-      {
-        id: "l2-010",
-        word: "address",
-        level: 2,
-        day: 1,
-        ipa: "/əˈdrɛs/",
-        pos: "v./n.",
-        derivatives: [
-          { w: "addressable", pos: "adj.", zh: "可處理的" }
-        ],
-        meaning: "(v.) 處理、解決；向…演說；(n.) 地址；演說",
-        collocations: [
-          "address a problem / an issue (處理問題/議題)",
-          "deliver an address (發表演說)",
-          "email address (電子郵件地址)"
-        ],
-        confusable: "學測必考一字多義！address 當動詞常考「處理（問題）」，等同於 deal with 或 handle。",
-        tags: ["學測高頻", "搭配詞"],
-        sentence: "The government must take immediate action to address the problem of air pollution.",
-        sentenceZh: "政府必須採取立即行動來處理空氣污染的問題。",
-        audioWord: "./audio/words/address.mp3",
-        audioSentence: "./audio/sentences/address_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "to address the problem",
-            type: "一字多義與不定詞",
-            title: "address + problem = 處理問題",
-            explanation: "此處 address 為及物動詞，意為「著手處理、解決」，直接接受詞 the problem，不需加介系詞。"
-          },
-          {
-            phrase: "take immediate action",
-            type: "高頻搭配詞",
-            title: "take action (採取行動)",
-            explanation: "「採取行動」英文固定用動詞 take，不可用 do 或 make。"
-          }
-        ],
-        svBreakdown: {
-          subject: "The government（政府）",
-          verb: "must take（必須採取）",
-          structure: "主詞 (The government) + 動詞 (must take) + 受詞 (immediate action) + 目的不定詞 (to address...)"
-        }
-      },
-      {
-        id: "l2-011",
-        word: "admit",
-        level: 2,
-        day: 1,
-        ipa: "/ədˈmɪt/",
-        pos: "v.",
-        derivatives: [
-          { w: "admission", pos: "n.", zh: "承認；入場許可；入學許可" }
-        ],
-        meaning: "承認；准許進入",
-        collocations: [
-          "admit + V-ing / admit to + V-ing (承認做過…)",
-          "be admitted to (獲准進入/錄取…)",
-          "admit a mistake (承認錯誤)"
-        ],
-        confusable: "文法陷阱：admit 後面接動詞時要用 V-ing（不可用 to V）！過去式需重複字尾 t（admitted）。",
-        tags: ["文法陷阱", "學測高頻"],
-        sentence: "The boy finally admitted breaking the classroom window by mistake.",
-        sentenceZh: "那個男孩最後承認不小心打破了教室的窗戶。",
-        audioWord: "./audio/words/admit.mp3",
-        audioSentence: "./audio/sentences/admit_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "admitted breaking",
-            type: "文法陷阱",
-            title: "admit + V-ing（不可接 to V）",
-            explanation: "admit 屬於後方只接動名詞（V-ing）的動詞，表示「承認已經做過某事」。也可寫成 admitted to breaking（此時 to 為介系詞）。"
-          },
-          {
-            phrase: "by mistake",
-            type: "介系詞片語",
-            title: "by mistake = 不小心、誤打誤撞",
-            explanation: "固定搭配介系詞 by，等同於 by accident。"
-          }
-        ],
-        svBreakdown: {
-          subject: "The boy（那個男孩）",
-          verb: "admitted（承認）",
-          structure: "主詞 (The boy) + 動詞 (admitted) + 動名詞受詞 (breaking the classroom window)"
-        }
-      },
-      {
-        id: "l2-012",
-        word: "adult",
-        level: 2,
-        day: 1,
-        ipa: "/əˈdʌlt/",
-        pos: "n./adj.",
-        derivatives: [
-          { w: "adulthood", pos: "n.", zh: "成年期" }
-        ],
-        meaning: "成年人；成年的、成熟的",
-        collocations: [
-          "young adults (年輕成人)",
-          "adult education (成人教育)",
-          "reach adulthood (步入成年)"
-        ],
-        confusable: "重音在第二音節 /əˈdʌlt/ 或第一音節 /ˈædʌlt/ 皆可，學測聽力常見前者。",
-        tags: ["學測高頻"],
-        sentence: "Children under twelve must be accompanied by an adult when entering the museum.",
-        sentenceZh: "十二歲以下的兒童進入博物館時必須由一位成年人陪同。",
-        audioWord: "./audio/words/adult.mp3",
-        audioSentence: "./audio/sentences/adult_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "when entering",
-            type: "分詞構句",
-            title: "連接詞 + V-ing（分詞構句簡化）",
-            explanation: "原句為 when they enter the museum。因前後主詞都是 Children，故省略主詞 they，並將主動動詞 enter 改為現在分詞 entering。"
-          },
-          {
-            phrase: "must be accompanied by",
-            type: "被動語態",
-            title: "be accompanied by (由…陪同)",
-            explanation: "兒童是「被陪同」，因此用被動語態 be + p.p. + by。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Children under twelve（十二歲以下的兒童）",
-          verb: "must be accompanied（必須被陪同）",
-          structure: "主詞 (Children under twelve) + 被動動詞 (must be accompanied by...) + 時間分詞片語 (when entering...)"
-        }
-      },
-      {
-        id: "l2-013",
-        word: "advance",
-        level: 2,
-        day: 1,
-        ipa: "/ədˈvæns/",
-        pos: "n./v.",
-        derivatives: [
-          { w: "advanced", pos: "adj.", zh: "先進的；進階的" },
-          { w: "advancement", pos: "n.", zh: "進步；晉升" }
-        ],
-        meaning: "前進；進步；提前；(v.) 推進、促進",
-        collocations: [
-          "in advance (事先；預先)",
-          "technological advances (科技進步)",
-          "advance notice (事先通知)"
-        ],
-        confusable: "in advance (事先) 是學測克漏字與聽力超高頻片語，固定用介系詞 in。",
-        tags: ["搭配詞", "學測高頻"],
-        sentence: "You should book your train tickets in advance so that you can get a good seat.",
-        sentenceZh: "你應該事先預訂火車票，這樣才能拿到好座位。",
-        audioWord: "./audio/words/advance.mp3",
-        audioSentence: "./audio/sentences/advance_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "in advance",
-            type: "介系詞片語",
-            title: "in advance (預先、事先)",
-            explanation: "固定片語，修飾動詞 book，等同於 ahead of time。"
-          },
-          {
-            phrase: "so that",
-            type: "連接詞",
-            title: "so that + 完整子句（以便於…）",
-            explanation: "so that 引導目的副詞子句，後面常搭配助動詞 can / could / may / will。"
-          }
-        ],
-        svBreakdown: {
-          subject: "You（你）",
-          verb: "should book（應該預訂）",
-          structure: "主詞 (You) + 動詞 (should book) + 受詞 (your train tickets) + 目的子句 (so that...)"
-        }
-      },
-      {
-        id: "l2-014",
-        word: "advice",
-        level: 2,
-        day: 1,
-        ipa: "/ədˈvaɪs/",
-        pos: "n.",
-        derivatives: [
-          { w: "advise", pos: "v.", zh: "建議；勸告" },
-          { w: "adviser", pos: "n.", zh: "顧問；指導老師" }
-        ],
-        meaning: "忠告；建議（不可數名詞）",
-        collocations: [
-          "a piece of advice (一條建議)",
-          "follow/take someone's advice (聽從某人的建議)",
-          "ask for advice (尋求建議)"
-        ],
-        confusable: "advice (n. 不可數，不可加 s 也不可加 a！) vs. advise (v. 建議，字尾 s 發 /z/ 音)。",
-        tags: ["易混淆字", "文法陷阱"],
-        sentence: "My teacher gave me some useful advice on how to improve my English writing.",
-        sentenceZh: "我的老師給了我一些關於如何提升英文寫作的實用建議。",
-        audioWord: "./audio/words/advice.mp3",
-        audioSentence: "./audio/sentences/advice_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "some useful advice",
-            type: "不可數名詞陷阱",
-            title: "advice 絕不可加 s！",
-            explanation: "advice 是不可數名詞，前方可用 some / much / a piece of，絕對不能寫成 an advice 或 advices。"
-          },
-          {
-            phrase: "on how to improve",
-            type: "名詞片語",
-            title: "疑問詞 + to V",
-            explanation: "介系詞 on 表「關於」，後方接「疑問詞 how + 不定詞 to improve」當作介系詞受詞，意為「如何提升」。"
-          }
-        ],
-        svBreakdown: {
-          subject: "My teacher（我的老師）",
-          verb: "gave（給了）",
-          structure: "主詞 (My teacher) + 授與動詞 (gave) + 間接受詞 (me) + 直接受詞 (some useful advice...)"
-        }
-      },
-      {
-        id: "l2-015",
-        word: "affair",
-        level: 2,
-        day: 1,
-        ipa: "/əˈfɛr/",
-        pos: "n.",
-        derivatives: [],
-        meaning: "事務；事件；戀情",
-        collocations: [
-          "current affairs (時事)",
-          "foreign affairs (外交事務)",
-          "private/personal affairs (私事)"
-        ],
-        confusable: "表示「國家大事、時事、公共事務」時，通常使用複數形 affairs。",
-        tags: ["搭配詞"],
-        sentence: "Reading the newspaper every day helps us stay informed about current affairs.",
-        sentenceZh: "每天看報紙能幫助我們隨時掌握時事動態。",
-        audioWord: "./audio/words/affair.mp3",
-        audioSentence: "./audio/sentences/affair_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "stay informed about",
-            type: "連綴動詞 + 過去分詞",
-            title: "stay + informed (保持消息靈通)",
-            explanation: "stay 在此當連綴動詞（保持），後方接形容詞化的過去分詞 informed（被告知的、消息靈通的），並搭配介系詞 about。"
-          },
-          {
-            phrase: "Reading the newspaper",
-            type: "動名詞當主詞",
-            title: "V-ing 當主詞配單數動詞 helps",
-            explanation: "動名詞片語當主詞時視為單數，動詞 help 需加 s。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Reading the newspaper every day（每天看報紙）",
-          verb: "helps（幫助）",
-          structure: "動名詞主詞 (Reading...) + 動詞 (helps) + 受詞 (us) + 補語 (stay informed about...)"
-        }
-      },
-      {
-        id: "l2-016",
-        word: "affect",
-        level: 2,
-        day: 1,
-        ipa: "/əˈfɛkt/",
-        pos: "v.",
-        derivatives: [
-          { w: "effect", pos: "n.", zh: "影響；效果" },
-          { w: "effective", pos: "adj.", zh: "有效的" }
-        ],
-        meaning: "影響；打動",
-        collocations: [
-          "deeply affect (深深影響)",
-          "affect one's health (影響健康)",
-          "be affected by (受到…影響)"
-        ],
-        confusable: "超級大魔王！affect (v. 影響，Action 動詞用 A) vs. effect (n. 影響/效果，常用 have an effect on)。",
-        tags: ["易混淆字", "學測高頻"],
-        sentence: "Lack of sleep can negatively affect your memory and concentration in class.",
-        sentenceZh: "睡眠不足會對你在課堂上的記憶力與專注力造成負面影響。",
-        audioWord: "./audio/words/affect.mp3",
-        audioSentence: "./audio/sentences/affect_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "negatively affect",
-            type: "詞性辨析",
-            title: "為何用 affect 而非 effect？",
-            explanation: "助動詞 can 後方需要「動詞」，affect 是及物動詞，直接接受詞 your memory；若要用名詞 effect，句子須改寫為 have a negative effect on your memory。"
-          },
-          {
-            phrase: "Lack of sleep",
-            type: "名詞片語當主詞",
-            title: "Lack of + 名詞（缺乏…）",
-            explanation: "lack 在此為名詞，搭配介系詞 of，構成整句的主詞。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Lack of sleep（睡眠不足）",
-          verb: "can negatively affect（會負面影響）",
-          structure: "主詞 (Lack of sleep) + 助動詞與動詞 (can affect) + 受詞 (your memory and concentration)"
-        }
-      },
-      {
-        id: "l2-017",
-        word: "against",
-        level: 2,
-        day: 1,
-        ipa: "/əˈɡɛnst/",
-        pos: "prep.",
-        derivatives: [],
-        meaning: "反對；倚靠；對抗；違反",
-        collocations: [
-          "be against the law (違法)",
-          "fight against (對抗)",
-          "lean against the wall (靠著牆)"
-        ],
-        confusable: "against 是「介系詞」不是動詞！不能說 I against you，必須加上 be 動詞說 I am against you。",
-        tags: ["文法陷阱", "搭配詞"],
-        sentence: "Many local residents are strongly against building a new factory near the river.",
-        sentenceZh: "許多當地居民強烈反對在河邊蓋一座新工廠。",
-        audioWord: "./audio/words/against.mp3",
-        audioSentence: "./audio/sentences/against_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "are strongly against building",
-            type: "介系詞陷阱",
-            title: "be against + V-ing",
-            explanation: "against 是介系詞，所以前面要有 be 動詞（are），後方接動詞時必須改成動名詞（building）。"
-          },
-          {
-            phrase: "near the river",
-            type: "地方副詞片語",
-            title: "修飾地點",
-            explanation: "說明蓋工廠的位置在河邊。"
-          }
-        ],
-        svBreakdown: {
-          subject: "Many local residents（許多當地居民）",
-          verb: "are（是，連綴動詞）",
-          structure: "主詞 (Many local residents) + be動詞 (are) + 介系詞片語 (against building...)"
-        }
-      },
-      {
-        id: "l2-018",
-        word: "ahead",
-        level: 2,
-        day: 1,
-        ipa: "/əˈhɛd/",
-        pos: "adv.",
-        derivatives: [],
-        meaning: "在前面；提前；領先",
-        collocations: [
-          "ahead of time / schedule (提前)",
-          "go ahead (請便；開始吧)",
-          "look ahead (展望未來)"
-        ],
-        confusable: "ahead 是副詞，若後方要接名詞，必須加上介系詞 of（例如 ahead of schedule）。",
-        tags: ["搭配詞"],
-        sentence: "Because the team worked very hard, they finished the project two days ahead of schedule.",
-        sentenceZh: "因為團隊非常努力，他們比預定進度提前兩天完成了這項專案。",
-        audioWord: "./audio/words/ahead.mp3",
-        audioSentence: "./audio/sentences/ahead_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "ahead of schedule",
-            type: "高頻搭配詞",
-            title: "ahead of + 時間/進度",
-            explanation: "意為「比預定進度提前」，反義片語為 behind schedule（進度落後）。"
-          },
-          {
-            phrase: "Because the team worked",
-            type: "連接詞",
-            title: "英文不可 Because... so 連用",
-            explanation: "句首已經用了 Because 引導原因子句，主要子句（they finished...）前面絕對不可以再加 so！"
-          }
-        ],
-        svBreakdown: {
-          subject: "they（他們，指 the team）",
-          verb: "finished（完成了）",
-          structure: "原因子句 (Because...) + 主詞 (they) + 動詞 (finished) + 受詞 (the project) + 時間副詞 (two days ahead of schedule)"
-        }
-      },
-      {
-        id: "l2-019",
-        word: "aid",
-        level: 2,
-        day: 1,
-        ipa: "/ed/",
-        pos: "n./v.",
-        derivatives: [],
-        meaning: "援助、幫助；急救；(v.) 協助",
-        collocations: [
-          "first aid (急救)",
-          "come to someone's aid (前來幫助某人)",
-          "financial aid (經濟援助)"
-        ],
-        confusable: "aid (援助，偏正式或緊急救援) vs. add (增加)。注意發音為 /ed/。",
-        tags: ["搭配詞", "學測高頻"],
-        sentence: "International organizations sent food and medical aid to the victims after the earthquake.",
-        sentenceZh: "地震過後，國際組織向災民運送了食物與醫療援助。",
-        audioWord: "./audio/words/aid.mp3",
-        audioSentence: "./audio/sentences/aid_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "sent food and medical aid to",
-            type: "介系詞搭配",
-            title: "send + 物 + to + 人",
-            explanation: "動詞 send 搭配介系詞 to，表示「將某物送到某人/某地」。"
-          },
-          {
-            phrase: "after the earthquake",
-            type: "時間介系詞片語",
-            title: "after + 名詞",
-            explanation: "after 在此當介系詞，後方接名詞片語 the earthquake，交代動作發生的時間背景。"
-          }
-        ],
-        svBreakdown: {
-          subject: "International organizations（國際組織）",
-          verb: "sent（運送了）",
-          structure: "主詞 (International organizations) + 動詞 (sent) + 受詞 (food and medical aid) + 介系詞片語 (to the victims...)"
-        }
-      },
-      {
-        id: "l2-020",
-        word: "aim",
-        level: 2,
-        day: 1,
-        ipa: "/em/",
-        pos: "n./v.",
-        derivatives: [
-          { w: "aimless", pos: "adj.", zh: "漫無目的的" }
-        ],
-        meaning: "目標、目的；(v.) 瞄準；旨在、目標在於",
-        collocations: [
-          "aim to + V (目標在於做…)",
-          "be aimed at + N/V-ing (旨在…；針對…)",
-          "achieve one's aim (達成目標)"
-        ],
-        confusable: "aim to + 原形動詞 vs. be aimed at + 名詞/V-ing，兩種都是學測閱讀測驗超常見句型！",
-        tags: ["搭配詞", "學測高頻"],
-        sentence: "This new program is aimed at helping teenagers develop good reading habits.",
-        sentenceZh: "這項新計畫旨在幫助青少年養成良好的閱讀習慣。",
-        audioWord: "./audio/words/aim.mp3",
-        audioSentence: "./audio/sentences/aim_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "is aimed at helping",
-            type: "高頻句型",
-            title: "be aimed at + V-ing（旨在…）",
-            explanation: "計畫是被設計來針對某目標，常用被動式 is aimed at；且 at 為介系詞，後方動詞 help 須改為動名詞 helping。"
-          },
-          {
-            phrase: "helping teenagers develop",
-            type: "動詞用法",
-            title: "help + 人 + (to) V",
-            explanation: "help 後接原形動詞 develop（養成），省略了 to。"
-          }
-        ],
-        svBreakdown: {
-          subject: "This new program（這項新計畫）",
-          verb: "is aimed at（旨在…）",
-          structure: "主詞 (This new program) + 被動片語 (is aimed at) + 動名詞受詞 (helping teenagers develop...)"
-        }
-      },
-      {
-        id: "l2-021",
-        word: "aircraft",
-        level: 2,
-        day: 1,
-        ipa: "/ˈɛrˌkræft/",
-        pos: "n.",
-        derivatives: [],
-        meaning: "飛機；航空器（單複數同形）",
-        collocations: [
-          "a commercial aircraft (商用客機)",
-          "military aircraft (軍用機)",
-          "aircraft carrier (航空母艦)"
-        ],
-        confusable: "文法陷阱：aircraft 單複數同形！複數「絕對不加 s」（three aircraft，不可寫 aircrafts）。",
-        tags: ["文法陷阱"],
-        sentence: "All aircraft were grounded at the airport because the heavy fog reduced visibility.",
-        sentenceZh: "由於濃霧降低了能見度，所有飛機都被迫停飛在機場。",
-        audioWord: "./audio/words/aircraft.mp3",
-        audioSentence: "./audio/sentences/aircraft_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "All aircraft were",
-            type: "單複數同形陷阱",
-            title: "aircraft 複數不加 s，但配複數動詞 were",
-            explanation: "aircraft 就像 sheep / deer 一樣單複數同形。前面有 All 修飾，代表多架飛機，因此動詞必須用複數 were。"
-          },
-          {
-            phrase: "were grounded",
-            type: "被動語態與字義延伸",
-            title: "be grounded (被迫停飛)",
-            explanation: "ground 當動詞指「使飛機停飛」或「禁足」，此處用被動語態表示飛機被留在地面。"
-          }
-        ],
-        svBreakdown: {
-          subject: "All aircraft（所有飛機）",
-          verb: "were grounded（被迫停飛）",
-          structure: "主詞 (All aircraft) + 被動動詞 (were grounded) + 原因子句 (because...)"
-        }
-      },
-      {
-        id: "l2-022",
-        word: "alarm",
-        level: 2,
-        day: 1,
-        ipa: "/əˈlɑrm/",
-        pos: "n./v.",
-        derivatives: [
-          { w: "alarming", pos: "adj.", zh: "令人驚恐的；令人擔憂的" },
-          { w: "alarmed", pos: "adj.", zh: "感到驚恐的" }
-        ],
-        meaning: "警報器；鬧鐘；驚恐；(v.) 使驚恐",
-        collocations: [
-          "fire alarm (火警警報器)",
-          "set an alarm (設定鬧鐘)",
-          "in alarm (驚慌地)"
-        ],
-        confusable: "情緒動詞變化：alarming (令人擔憂的，修飾事物) vs. alarmed (感到驚恐的，修飾人)。",
-        tags: ["搭配詞"],
-        sentence: "When the fire alarm went off, everyone left the building calmly through the stairs.",
-        sentenceZh: "當火警警報器響起時，每個人都冷靜地走樓梯離開了大樓。",
-        audioWord: "./audio/words/alarm.mp3",
-        audioSentence: "./audio/sentences/alarm_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "went off",
-            type: "片語動詞",
-            title: "go off = (警報器/鬧鐘) 響起",
-            explanation: "go off 是學測高頻片語動詞，用於鬧鐘、警報器時意為「大響」，用於食物時意為「壞掉」。"
-          },
-          {
-            phrase: "through the stairs",
-            type: "介系詞用法",
-            title: "through (經由、穿過)",
-            explanation: "表示「經由樓梯」這個通道離開大樓。"
-          }
-        ],
-        svBreakdown: {
-          subject: "everyone（每個人）",
-          verb: "left（離開了）",
-          structure: "時間子句 (When the fire alarm went off,) + 主詞 (everyone) + 動詞 (left) + 受詞 (the building)"
-        }
-      },
-      {
-        id: "l2-023",
-        word: "album",
-        level: 2,
-        day: 1,
-        ipa: "/ˈælbəm/",
-        pos: "n.",
-        derivatives: [],
-        meaning: "相簿；音樂專輯",
-        collocations: [
-          "release a new album (發行新專輯)",
-          "a photo album (相簿)",
-          "debut album (首張專輯)"
-        ],
-        confusable: "「發行」專輯固定搭配動詞 release（不可用 open 或 publish）。",
-        tags: ["搭配詞"],
-        sentence: "The singer's latest album, which was released last month, quickly became a huge hit.",
-        sentenceZh: "這位歌手上個月發行的最新專輯很快就大受歡迎。",
-        audioWord: "./audio/words/album.mp3",
-        audioSentence: "./audio/sentences/album_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: ", which was released last month,",
-            type: "非限定關係子句",
-            title: "逗號 + which（補充說明先行詞）",
-            explanation: "逗號後的 which 指代前面的 The singer's latest album，用來補充說明這張專輯的發行時間。注意：逗號後面絕對不能用 that！"
-          },
-          {
-            phrase: "a huge hit",
-            type: "慣用語",
-            title: "hit (大受歡迎的作品)",
-            explanation: "hit 在此當名詞，指「轟動一時的歌曲、專輯或電影」。"
-          }
-        ],
-        svBreakdown: {
-          subject: "The singer's latest album（這位歌手的最新專輯）",
-          verb: "became（成為了）",
-          structure: "主詞 (The singer's latest album) + 插入的非限定關係子句 (, which...,) + 動詞 (became) + 補語 (a huge hit)"
-        }
-      },
-      {
-        id: "l2-024",
-        word: "alike",
-        level: 2,
-        day: 1,
-        ipa: "/əˈlaɪk/",
-        pos: "adv./adj.",
-        derivatives: [
-          { w: "like", pos: "prep./v.", zh: "像；喜歡" },
-          { w: "likely", pos: "adj.", zh: "可能的" }
-        ],
-        meaning: "(adj.) 相似的；(adv.) 同樣地",
-        collocations: [
-          "look alike (長得很像)",
-          "think alike (想法相同)",
-          "A and B alike (A 與 B 都一樣)"
-        ],
-        confusable: "alike (表語形容詞，不可放名詞前！不說 alike twins) vs. like (prep. 像) vs. likely (adj. 可能的)。",
-        tags: ["易混淆字", "文法陷阱"],
-        sentence: "Although the twin sisters look very alike, their personalities are completely different.",
-        sentenceZh: "雖然這對雙胞胎姊妹長得非常相像，但她獨立的個性卻完全不同。",
-        audioWord: "./audio/words/alike.mp3",
-        audioSentence: "./audio/sentences/alike_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "look very alike",
-            type: "表語形容詞陷阱",
-            title: "alike 只能放在連綴動詞後面",
-            explanation: "a- 開頭的形容詞（如 alike, alive, asleep, alone）通常只能當補語（放在 be / look 等動詞後），不能直接放在名詞前面修飾名詞。"
-          },
-          {
-            phrase: "Although",
-            type: "連接詞",
-            title: "Although 不可與 but 連用",
-            explanation: "英文一個句子只能有一個連接詞，用了 Although 引導讓步子句，後面就絕對不能再寫 but！"
-          }
-        ],
-        svBreakdown: {
-          subject: "their personalities（她們的個性）",
-          verb: "are（是）",
-          structure: "讓步子句 (Although...) + 主詞 (their personalities) + 動詞 (are) + 補語 (completely different)"
-        }
-      },
-      {
-        id: "l2-025",
-        word: "alive",
-        level: 2,
-        day: 1,
-        ipa: "/əˈlaɪv/",
-        pos: "adj.",
-        derivatives: [
-          { w: "live", pos: "v./adj.", zh: "居住；活著的；現場直播的" },
-          { w: "living", pos: "adj./n.", zh: "活著的；生計" }
-        ],
-        meaning: "活著的；有生氣的",
-        collocations: [
-          "keep ... alive (使…繼續存在/活著)",
-          "stay alive (存活下來)",
-          "dead or alive (無論死活)"
-        ],
-        confusable: "alive (表語形容詞，放動詞後，如 stay alive) vs. living (可放名詞前，如 living things 生物)。",
-        tags: ["易混淆字", "文法陷阱"],
-        sentence: "The rescue team worked all night to keep the hope of finding survivors alive.",
-        sentenceZh: "搜救隊整晚不停工作，只為了讓找到生還者的希望繼續存在。",
-        audioWord: "./audio/words/alive.mp3",
-        audioSentence: "./audio/sentences/alive_ex.mp3",
-        grammarPoints: [
-          {
-            phrase: "keep the hope of finding survivors alive",
-            type: "句型與表語形容詞",
-            title: "keep + 受詞 + alive（讓…保持活著/存在）",
-            explanation: "這裡受詞是 the hope of finding survivors（很長），受詞補語是 alive。因為 alive 是表語形容詞，只能放在受詞後面當補語。"
-          },
-          {
-            phrase: "of finding",
-            type: "介系詞 + V-ing",
-            title: "介系詞 of 後接動名詞",
-            explanation: "of 是介系詞，後方的動詞 find 必須加上 -ing 變成 finding。"
-          }
-        ],
-        svBreakdown: {
-          subject: "The rescue team（搜救隊）",
-          verb: "worked（工作）",
-          structure: "主詞 (The rescue team) + 動詞 (worked) + 時間副詞 (all night) + 目的不定詞 (to keep... alive)"
-        }
-      }
-    ];
+    const TOTAL_ROUNDS = 54;
+    const STORAGE_KEY = "l2_vocab_1080_progress_v1";
 
-    // =========================================================================
-    // 2. COMPREHENSIVE MINI_DICT (Covers EVERY unique word in all 25 sentences)
-    // =========================================================================
-    const MINI_DICT = {
-      "a": { ipa: "/ə/", pos: "art.", zh: "一個" },
-      "about": { ipa: "/əˈbaʊt/", pos: "prep.", zh: "關於" },
-      "absence": { ipa: "/ˈæbsəns/", pos: "n.", zh: "缺席；缺乏" },
-      "absent": { ipa: "/ˈæbsənt/", pos: "adj.", zh: "缺席的" },
-      "accept": { ipa: "/əkˈsɛpt/", pos: "v.", zh: "接受" },
-      "accident": { ipa: "/ˈæksədənt/", pos: "n.", zh: "意外；車禍" },
-      "accompanied": { ipa: "/əˈkʌmpənid/", pos: "v.(p.p.)", zh: "陪同（accompany 的過去分詞）" },
-      "accounts": { ipa: "/əˈkaʊnts/", pos: "v.", zh: "佔（比例）；解釋" },
-      "action": { ipa: "/ˈækʃən/", pos: "n.", zh: "行動" },
-      "active": { ipa: "/ˈæktɪv/", pos: "adj.", zh: "活躍的；積極的" },
-      "activities": { ipa: "/ækˈtɪvətiz/", pos: "n.", zh: "活動（複數）" },
-      "actual": { ipa: "/ˈæktʃuəl/", pos: "adj.", zh: "實際的" },
-      "addition": { ipa: "/əˈdɪʃən/", pos: "n.", zh: "增加；添加" },
-      "address": { ipa: "/əˈdrɛs/", pos: "v.", zh: "處理；解決" },
-      "admitted": { ipa: "/ədˈmɪtɪd/", pos: "v.(過去式)", zh: "承認（admit 的過去式）" },
-      "adult": { ipa: "/əˈdʌlt/", pos: "n.", zh: "成年人" },
-      "advance": { ipa: "/ədˈvæns/", pos: "n.", zh: "提前；前進" },
-      "advice": { ipa: "/ədˈvaɪs/", pos: "n.", zh: "建議；忠告（不可數）" },
-      "affairs": { ipa: "/əˈfɛrz/", pos: "n.", zh: "事務；時事" },
-      "affect": { ipa: "/əˈfɛkt/", pos: "v.", zh: "影響" },
-      "after": { ipa: "/ˈæftɚ/", pos: "prep.", zh: "在…之後" },
-      "against": { ipa: "/əˈɡɛnst/", pos: "prep.", zh: "反對；對抗" },
-      "ahead": { ipa: "/əˈhɛd/", pos: "adv.", zh: "在前面；提前" },
-      "aid": { ipa: "/ed/", pos: "n.", zh: "援助；救助" },
-      "aimed": { ipa: "/emd/", pos: "v.(p.p.)", zh: "旨在；針對（aim 的過去分詞）" },
-      "air": { ipa: "/ɛr/", pos: "n.", zh: "空氣" },
-      "aircraft": { ipa: "/ˈɛrˌkræft/", pos: "n.", zh: "飛機；航空器（單複數同形）" },
-      "airport": { ipa: "/ˈɛrˌpɔrt/", pos: "n.", zh: "機場" },
-      "alarm": { ipa: "/əˈlɑrm/", pos: "n.", zh: "警報器；鬧鐘" },
-      "album": { ipa: "/ˈælbəm/", pos: "n.", zh: "專輯；相簿" },
-      "alike": { ipa: "/əˈlaɪk/", pos: "adj./adv.", zh: "相像的；同樣地" },
-      "alive": { ipa: "/əˈlaɪv/", pos: "adj.", zh: "活著的；存在的" },
-      "all": { ipa: "/ɔl/", pos: "adj.", zh: "所有的；整個的" },
-      "although": { ipa: "/ɔlˈðo/", pos: "conj.", zh: "雖然；儘管" },
-      "an": { ipa: "/æn/", pos: "art.", zh: "一個（接母音開頭）" },
-      "and": { ipa: "/ænd/", pos: "conj.", zh: "和；與" },
-      "are": { ipa: "/ɑr/", pos: "v.", zh: "是（be 動詞複數）" },
-      "arrest": { ipa: "/əˈrɛst/", pos: "v.", zh: "逮捕" },
-      "at": { ipa: "/æt/", pos: "prep.", zh: "在（地點/時間）" },
-      "be": { ipa: "/bi/", pos: "v.", zh: "是；成為" },
-      "became": { ipa: "/bɪˈkem/", pos: "v.(過去式)", zh: "成為（become 的過去式）" },
-      "because": { ipa: "/bɪˈkɔz/", pos: "conj.", zh: "因為" },
-      "book": { ipa: "/bʊk/", pos: "v.", zh: "預訂" },
-      "boy": { ipa: "/bɔɪ/", pos: "n.", zh: "男孩" },
-      "breaking": { ipa: "/ˈbrekɪŋ/", pos: "v.(動名詞)", zh: "打破（break 的 V-ing）" },
-      "building": { ipa: "/ˈbɪldɪŋ/", pos: "n./v.", zh: "建築物；建造（動名詞）" },
-      "by": { ipa: "/baɪ/", pos: "prep.", zh: "被；藉由；透過" },
-      "calmly": { ipa: "/ˈkɑmli/", pos: "adv.", zh: "冷靜地" },
-      "can": { ipa: "/kæn/", pos: "aux.", zh: "能夠；會" },
-      "caused": { ipa: "/kɔzd/", pos: "v.(過去式)", zh: "造成（cause 的過去式）" },
-      "children": { ipa: "/ˈtʃɪldrən/", pos: "n.", zh: "兒童（child 的複數）" },
-      "class": { ipa: "/klæs/", pos: "n.", zh: "課堂；班級" },
-      "classroom": { ipa: "/ˈklæsˌrum/", pos: "n.", zh: "教室" },
-      "clear": { ipa: "/klɪr/", pos: "adj.", zh: "明確的；清楚的" },
-      "club": { ipa: "/klʌb/", pos: "n.", zh: "社團；俱樂部" },
-      "company's": { ipa: "/ˈkʌmpəniz/", pos: "n.(所有格)", zh: "公司的" },
-      "completely": { ipa: "/kəmˈplitli/", pos: "adv.", zh: "完全地" },
-      "concentration": { ipa: "/ˌkɑnsənˈtreʃən/", pos: "n.", zh: "專注力" },
-      "cost": { ipa: "/kɔst/", pos: "n.", zh: "花費；成本" },
-      "could": { ipa: "/kʊd/", pos: "aux.", zh: "能夠（can 的過去式）" },
-      "current": { ipa: "/ˈkɝənt/", pos: "adj.", zh: "當前的；現行的" },
-      "day": { ipa: "/de/", pos: "n.", zh: "天；日子" },
-      "days": { ipa: "/dez/", pos: "n.", zh: "天（複數）" },
-      "decided": { ipa: "/dɪˈsaɪdɪd/", pos: "v.(過去式)", zh: "決定（decide 的過去式）" },
-      "despite": { ipa: "/dɪˈspaɪt/", pos: "prep.", zh: "儘管（後接名詞）" },
-      "develop": { ipa: "/dɪˈvɛləp/", pos: "v.", zh: "養成；發展" },
-      "different": { ipa: "/ˈdɪfərənt/", pos: "adj.", zh: "不同的" },
-      "driver": { ipa: "/ˈdraɪvɚ/", pos: "n.", zh: "駕駛；司機" },
-      "driving": { ipa: "/ˈdraɪvɪŋ/", pos: "v.(現在分詞)", zh: "開車（drive 的 V-ing）" },
-      "earthquake": { ipa: "/ˈɝθˌkwek/", pos: "n.", zh: "地震" },
-      "encouraged": { ipa: "/ɪnˈkɝɪdʒd/", pos: "v.(p.p.)", zh: "鼓勵（encourage 的過去分詞）" },
-      "english": { ipa: "/ˈɪŋɡlɪʃ/", pos: "n.", zh: "英文" },
-      "entering": { ipa: "/ˈɛntɚɪŋ/", pos: "v.(現在分詞)", zh: "進入（enter 的 V-ing）" },
-      "environment": { ipa: "/ɪnˈvaɪrənmənt/", pos: "n.", zh: "環境" },
-      "evening": { ipa: "/ˈivnɪŋ/", pos: "n.", zh: "傍晚；晚上" },
-      "every": { ipa: "/ˈɛvri/", pos: "adj.", zh: "每一個" },
-      "everyone": { ipa: "/ˈɛvriˌwʌn/", pos: "pron.", zh: "每個人" },
-      "evidence": { ipa: "/ˈɛvədəns/", pos: "n.", zh: "證據（不可數）" },
-      "expected": { ipa: "/ɪkˈspɛktɪd/", pos: "v.(p.p.)", zh: "預期（expect 的過去分詞）" },
-      "experience": { ipa: "/ɪkˈspɪriəns/", pos: "n.", zh: "經驗" },
-      "factory": { ipa: "/ˈfæktəri/", pos: "n.", zh: "工廠" },
-      "fast": { ipa: "/fæst/", pos: "adv.", zh: "快速地" },
-      "fever": { ipa: "/ˈfivɚ/", pos: "n.", zh: "發燒" },
-      "finally": { ipa: "/ˈfaɪnəli/", pos: "adv.", zh: "最後；終於" },
-      "finding": { ipa: "/ˈfaɪndɪŋ/", pos: "v.(動名詞)", zh: "找到（find 的 V-ing）" },
-      "finished": { ipa: "/ˈfɪnɪʃt/", pos: "v.(過去式)", zh: "完成（finish 的過去式）" },
-      "fire": { ipa: "/faɪr/", pos: "n.", zh: "火；火災" },
-      "fog": { ipa: "/fɔɡ/", pos: "n.", zh: "霧" },
-      "food": { ipa: "/fud/", pos: "n.", zh: "食物" },
-      "for": { ipa: "/fɔr/", pos: "prep.", zh: "為了；佔（比例）" },
-      "friends": { ipa: "/frɛndz/", pos: "n.", zh: "朋友（複數）" },
-      "from": { ipa: "/frʌm/", pos: "prep.", zh: "從；離開" },
-      "gain": { ipa: "/ɡen/", pos: "v.", zh: "獲得；累積" },
-      "gave": { ipa: "/ɡev/", pos: "v.(過去式)", zh: "給予（give 的過去式）" },
-      "get": { ipa: "/ɡɛt/", pos: "v.", zh: "得到；拿到" },
-      "good": { ipa: "/ɡʊd/", pos: "adj.", zh: "好的" },
-      "government": { ipa: "/ˈɡʌvɚnmənt/", pos: "n.", zh: "政府" },
-      "grounded": { ipa: "/ˈɡraʊndɪd/", pos: "v.(p.p.)", zh: "被迫停飛（ground 的過去分詞）" },
-      "guitar": { ipa: "/ɡɪˈtɑr/", pos: "n.", zh: "吉他" },
-      "habits": { ipa: "/ˈhæbɪts/", pos: "n.", zh: "習慣（複數）" },
-      "had": { ipa: "/hæd/", pos: "v./aux.", zh: "有；已經（have 的過去式）" },
-      "hard": { ipa: "/hɑrd/", pos: "adv.", zh: "努力地" },
-      "he": { ipa: "/hi/", pos: "pron.", zh: "他" },
-      "heavy": { ipa: "/ˈhɛvi/", pos: "adj.", zh: "濃重的；沉重的" },
-      "helping": { ipa: "/ˈhɛlpɪŋ/", pos: "v.(動名詞)", zh: "幫助（help 的 V-ing）" },
-      "helps": { ipa: "/hɛlps/", pos: "v.", zh: "幫助（三單）" },
-      "high": { ipa: "/haɪ/", pos: "adj.", zh: "高的" },
-      "higher": { ipa: "/ˈhaɪɚ/", pos: "adj.(比較級)", zh: "更高的" },
-      "hit": { ipa: "/hɪt/", pos: "n.", zh: "大受歡迎的作品" },
-      "hope": { ipa: "/hop/", pos: "n.", zh: "希望" },
-      "how": { ipa: "/haʊ/", pos: "adv.", zh: "如何" },
-      "huge": { ipa: "/hjudʒ/", pos: "adj.", zh: "巨大的" },
-      "immediate": { ipa: "/ɪˈmidiət/", pos: "adj.", zh: "立即的" },
-      "important": { ipa: "/ɪmˈpɔrtənt/", pos: "adj.", zh: "重要的" },
-      "improve": { ipa: "/ɪmˈpruv/", pos: "v.", zh: "提升；改善" },
-      "in": { ipa: "/ɪn/", pos: "prep.", zh: "在…裡面；在…方面" },
-      "informed": { ipa: "/ɪnˈfɔrmd/", pos: "adj.", zh: "消息靈通的；知情的" },
-      "international": { ipa: "/ˌɪntɚˈnæʃənəl/", pos: "adj.", zh: "國際的" },
-      "is": { ipa: "/ɪz/", pos: "v.", zh: "是（be 動詞單數）" },
-      "jason": { ipa: "/ˈdʒesən/", pos: "n.", zh: "傑森（人名）" },
-      "job": { ipa: "/dʒɑb/", pos: "n.", zh: "工作" },
-      "keep": { ipa: "/kip/", pos: "v.", zh: "保持；維持" },
-      "kevin": { ipa: "/ˈkɛvɪn/", pos: "n.", zh: "凱文（人名）" },
-      "lack": { ipa: "/læk/", pos: "n.", zh: "缺乏" },
-      "large": { ipa: "/lɑrdʒ/", pos: "adj.", zh: "大的" },
-      "last": { ipa: "/læst/", pos: "adj.", zh: "上一個的" },
-      "latest": { ipa: "/ˈletɪst/", pos: "adj.", zh: "最新的" },
-      "left": { ipa: "/lɛft/", pos: "v.(過去式)", zh: "離開（leave 的過去式）" },
-      "local": { ipa: "/ˈlokəl/", pos: "adj.", zh: "當地的" },
-      "look": { ipa: "/lʊk/", pos: "v.", zh: "看起來" },
-      "low": { ipa: "/lo/", pos: "adj.", zh: "低的" },
-      "make": { ipa: "/mek/", pos: "v.", zh: "結交；製作" },
-      "many": { ipa: "/ˈmɛni/", pos: "adj.", zh: "許多的" },
-      "me": { ipa: "/mi/", pos: "pron.", zh: "我（受格）" },
-      "medical": { ipa: "/ˈmɛdɪkəl/", pos: "adj.", zh: "醫療的" },
-      "meeting": { ipa: "/ˈmitɪŋ/", pos: "n.", zh: "會議" },
-      "memory": { ipa: "/ˈmɛməri/", pos: "n.", zh: "記憶力" },
-      "mistake": { ipa: "/mɪˈstek/", pos: "n.", zh: "錯誤" },
-      "month": { ipa: "/mʌnθ/", pos: "n.", zh: "月" },
-      "much": { ipa: "/mʌtʃ/", pos: "adv.", zh: "…得多（修飾比較級）" },
-      "museum": { ipa: "/mjuˈziəm/", pos: "n.", zh: "博物館" },
-      "must": { ipa: "/mʌst/", pos: "aux.", zh: "必須" },
-      "my": { ipa: "/maɪ/", pos: "pron.", zh: "我的" },
-      "near": { ipa: "/nɪr/", pos: "prep.", zh: "在…附近" },
-      "negatively": { ipa: "/ˈnɛɡətɪvli/", pos: "adv.", zh: "負面地" },
-      "new": { ipa: "/nu/", pos: "adj.", zh: "新的" },
-      "newspaper": { ipa: "/ˈnuzˌpepɚ/", pos: "n.", zh: "報紙" },
-      "night": { ipa: "/naɪt/", pos: "n.", zh: "夜晚" },
-      "not": { ipa: "/nɑt/", pos: "adv.", zh: "不" },
-      "now": { ipa: "/naʊ/", pos: "adv.", zh: "現在" },
-      "of": { ipa: "/ʌv/", pos: "prep.", zh: "…的" },
-      "off": { ipa: "/ɔf/", pos: "adv.", zh: "響起（與 go 連用）；離開" },
-      "offer": { ipa: "/ˈɔfɚ/", pos: "n.", zh: "錄取通知；提議" },
-      "on": { ipa: "/ɑn/", pos: "prep.", zh: "關於；在…之上" },
-      "online": { ipa: "/ˈɔnˌlaɪn/", pos: "adj.", zh: "線上的；網路的" },
-      "organizations": { ipa: "/ˌɔrɡənəˈzeʃənz/", pos: "n.", zh: "組織（複數）" },
-      "part": { ipa: "/pɑrt/", pos: "n.", zh: "部分" },
-      "personalities": { ipa: "/ˌpɝsəˈnælətiz/", pos: "n.", zh: "個性（複數）" },
-      "play": { ipa: "/ple/", pos: "v.", zh: "扮演；彈奏" },
-      "playing": { ipa: "/ˈpleɪŋ/", pos: "v.(動名詞)", zh: "彈奏（play 的 V-ing）" },
-      "police": { ipa: "/pəˈlis/", pos: "n.", zh: "警方" },
-      "pollution": { ipa: "/pəˈluʃən/", pos: "n.", zh: "污染" },
-      "practices": { ipa: "/ˈpræktɪsɪz/", pos: "v.", zh: "練習（三單）" },
-      "problem": { ipa: "/ˈprɑbləm/", pos: "n.", zh: "問題" },
-      "program": { ipa: "/ˈproɡræm/", pos: "n.", zh: "計畫；方案" },
-      "project": { ipa: "/ˈprɑdʒɛkt/", pos: "n.", zh: "專案；計畫" },
-      "protecting": { ipa: "/prəˈtɛktɪŋ/", pos: "v.(動名詞)", zh: "保護（protect 的 V-ing）" },
-      "quickly": { ipa: "/ˈkwɪkli/", pos: "adv.", zh: "很快地" },
-      "rain": { ipa: "/ren/", pos: "n.", zh: "雨" },
-      "reading": { ipa: "/ˈridɪŋ/", pos: "n./v.", zh: "閱讀" },
-      "reduced": { ipa: "/rɪˈdust/", pos: "v.(過去式)", zh: "降低（reduce 的過去式）" },
-      "released": { ipa: "/rɪˈlist/", pos: "v.(p.p.)", zh: "發行（release 的過去分詞）" },
-      "rescue": { ipa: "/ˈrɛskju/", pos: "n.", zh: "搜救；救援" },
-      "residents": { ipa: "/ˈrɛzədənts/", pos: "n.", zh: "居民（複數）" },
-      "river": { ipa: "/ˈrɪvɚ/", pos: "n.", zh: "河流" },
-      "role": { ipa: "/rol/", pos: "n.", zh: "角色" },
-      "salary": { ipa: "/ˈsæləri/", pos: "n.", zh: "薪水" },
-      "sales": { ipa: "/selz/", pos: "n.", zh: "銷售額" },
-      "schedule": { ipa: "/ˈskɛdʒul/", pos: "n.", zh: "進度表；行程" },
-      "school": { ipa: "/skul/", pos: "n.", zh: "學校" },
-      "seat": { ipa: "/sit/", pos: "n.", zh: "座位" },
-      "sent": { ipa: "/sɛnt/", pos: "v.(過去式)", zh: "運送；寄送（send 的過去式）" },
-      "serious": { ipa: "/ˈsɪriəs/", pos: "adj.", zh: "嚴重的" },
-      "she": { ipa: "/ʃi/", pos: "pron.", zh: "她" },
-      "shopping": { ipa: "/ˈʃɑpɪŋ/", pos: "n.", zh: "購物" },
-      "should": { ipa: "/ʃʊd/", pos: "aux.", zh: "應該" },
-      "singer's": { ipa: "/ˈsɪŋɚz/", pos: "n.(所有格)", zh: "歌手的" },
-      "sisters": { ipa: "/ˈsɪstɚz/", pos: "n.", zh: "姊妹（複數）" },
-      "sleep": { ipa: "/slip/", pos: "n.", zh: "睡眠" },
-      "so": { ipa: "/so/", pos: "conj.", zh: "以便（與 that 連用）" },
-      "some": { ipa: "/sʌm/", pos: "adj.", zh: "一些" },
-      "stairs": { ipa: "/stɛrz/", pos: "n.", zh: "樓梯" },
-      "stay": { ipa: "/ste/", pos: "v.", zh: "保持；維持" },
-      "strongly": { ipa: "/ˈstrɔŋli/", pos: "adv.", zh: "強烈地" },
-      "students": { ipa: "/ˈstudənts/", pos: "n.", zh: "學生（複數）" },
-      "studying": { ipa: "/ˈstʌdiɪŋ/", pos: "v.(動名詞)", zh: "研讀（study 的 V-ing）" },
-      "survivors": { ipa: "/sɚˈvaɪvɚz/", pos: "n.", zh: "生還者（複數）" },
-      "suspect": { ipa: "/ˈsʌspɛkt/", pos: "n.", zh: "嫌犯" },
-      "take": { ipa: "/tek/", pos: "v.", zh: "採取" },
-      "taking": { ipa: "/ˈtekɪŋ/", pos: "v.(動名詞)", zh: "參加（與 part in 連用）" },
-      "teacher": { ipa: "/ˈtitʃɚ/", pos: "n.", zh: "老師" },
-      "team": { ipa: "/tim/", pos: "n.", zh: "團隊" },
-      "teenagers": { ipa: "/ˈtinˌedʒɚz/", pos: "n.", zh: "青少年（複數）" },
-      "than": { ipa: "/ðæn/", pos: "conj.", zh: "比…" },
-      "that": { ipa: "/ðæt/", pos: "conj.", zh: "以便（與 so 連用）" },
-      "the": { ipa: "/ðə/", pos: "art.", zh: "這；那（定冠詞）" },
-      "their": { ipa: "/ðɛr/", pos: "pron.", zh: "他們的；她們的" },
-      "they": { ipa: "/ðe/", pos: "pron.", zh: "他們" },
-      "this": { ipa: "/ðɪs/", pos: "adj.", zh: "這個" },
-      "through": { ipa: "/θru/", pos: "prep.", zh: "經由；穿過" },
-      "tickets": { ipa: "/ˈtɪkɪts/", pos: "n.", zh: "票券（複數）" },
-      "to": { ipa: "/tu/", pos: "prep./part.", zh: "向；為了；不定詞標記" },
-      "too": { ipa: "/tu/", pos: "adv.", zh: "太…" },
-      "total": { ipa: "/ˈtotəl/", pos: "adj.", zh: "總計的" },
-      "train": { ipa: "/tren/", pos: "n.", zh: "火車" },
-      "trip": { ipa: "/trɪp/", pos: "n.", zh: "旅行" },
-      "twelve": { ipa: "/twɛlv/", pos: "n./adj.", zh: "十二" },
-      "twin": { ipa: "/twɪn/", pos: "adj.", zh: "雙胞胎的" },
-      "two": { ipa: "/tu/", pos: "adj.", zh: "二" },
-      "under": { ipa: "/ˈʌndɚ/", pos: "prep.", zh: "在…以下" },
-      "us": { ipa: "/ʌs/", pos: "pron.", zh: "我們（受格）" },
-      "useful": { ipa: "/ˈjusfəl/", pos: "adj.", zh: "有用的；實用的" },
-      "very": { ipa: "/ˈvɛri/", pos: "adv.", zh: "非常" },
-      "victims": { ipa: "/ˈvɪktɪmz/", pos: "n.", zh: "受害者；災民（複數）" },
-      "visibility": { ipa: "/ˌvɪzəˈbɪləti/", pos: "n.", zh: "能見度" },
-      "was": { ipa: "/wʌz/", pos: "v.", zh: "是（is/am 的過去式）" },
-      "we": { ipa: "/wi/", pos: "pron.", zh: "我們" },
-      "went": { ipa: "/wɛnt/", pos: "v.(過去式)", zh: "去；響起（go 的過去式）" },
-      "were": { ipa: "/wɝ/", pos: "v.", zh: "是（are 的過去式）" },
-      "when": { ipa: "/wɛn/", pos: "conj.", zh: "當…的時候" },
-      "which": { ipa: "/wɪtʃ/", pos: "pron.", zh: "（關係代名詞，指代前述事物）" },
-      "who": { ipa: "/hu/", pos: "pron.", zh: "（關係代名詞，指代前述人物）" },
-      "window": { ipa: "/ˈwɪndo/", pos: "n.", zh: "窗戶" },
-      "worked": { ipa: "/wɝkt/", pos: "v.(過去式)", zh: "工作（work 的過去式）" },
-      "writing": { ipa: "/ˈraɪtɪŋ/", pos: "n.", zh: "寫作" },
-      "you": { ipa: "/ju/", pos: "pron.", zh: "你" },
-      "your": { ipa: "/jʊr/", pos: "pron.", zh: "你的" }
-    };
+    let allWords = [];
+    let progress = {};
+    try {
+      progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {
+      progress = {};
+    }
 
-    // =========================================================================
-    // 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = "gsat_2028_vocab_state_v1";
+    let currentRound = 1;
+    let deck = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let autoNext = true;
 
-    let state = {
-      words: [...INITIAL_WORDS],
-      statusMap: {}, // { wordId: 'learned' | 'review' }
-      srsMap: {},    // { wordId: { easeFactor, interval, repetitions, nextReviewDate } }
-      audioRate: 1.0,
-      globalSelfTest: false,
-      globalListening: false,
-      tonightLimit: 25,
-      activeTab: 'tonight',
-      bankFilters: { status: 'all', level: 'all', tag: 'all' },
-      flashcardDeck: 'due',
-      flashcardIndex: 0,
-      flashcardFlipped: false,
-      revealedCards: {} // { cardDomId: true } for self-test mode
-    };
+    // Quiz state
+    let quizList = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizAnswered = false;
 
-    function loadState() {
+    const $ = (id) => document.getElementById(id);
+
+    function padId(id) {
+      return "#" + String(id).padStart(4, "0");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function speakText(word) {
+      if (!word || !("speechSynthesis" in window)) return;
+      const clean = word
+        .replace(/\(.*?\)/g, "")
+        .split("/")[0]
+        .trim();
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    async function loadWords() {
+      // 優先使用 fetch('./words.json')，若為本機 file:// 開啟則自動退回 window.LEVEL2_WORDS
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed.words) && parsed.words.length >= INITIAL_WORDS.length) {
-            state.words = parsed.words;
+        const res = await fetch("./words.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            allWords = data;
           }
-          if (parsed.statusMap) state.statusMap = parsed.statusMap;
-          if (parsed.srsMap) state.srsMap = parsed.srsMap;
-          if (parsed.audioRate) state.audioRate = parsed.audioRate;
-          if (parsed.tonightLimit) state.tonightLimit = parsed.tonightLimit;
         }
-      } catch (e) {
-        console.warn("讀取 localStorage 失敗，使用預設資料。", e);
-      }
-    }
+      } catch (_) {}
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          words: state.words,
-          statusMap: state.statusMap,
-          srsMap: state.srsMap,
-          audioRate: state.audioRate,
-          tonightLimit: state.tonightLimit
-        }));
-      } catch (e) {
-        console.warn("儲存 localStorage 失敗。", e);
-      }
-    }
-
-    // =========================================================================
-    // 4. AUDIO ENGINE (MP3 Priority + SpeechSynthesis Fallback)
-    // =========================================================================
-    let currentAudioObj = null;
-
-    function playAudio(audioPath, fallbackText, rate = state.audioRate) {
-      // Stop any currently playing audio
-      if (currentAudioObj) {
-        currentAudioObj.pause();
-        currentAudioObj = null;
-      }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+      if (!allWords.length && Array.isArray(window.LEVEL2_WORDS)) {
+        allWords = window.LEVEL2_WORDS;
       }
 
-      const speakFallback = () => {
-        if (!('speechSynthesis' in window)) {
-          showToast("您的瀏覽器不支援語音合成功能", "warning");
-          return;
-        }
-        const utter = new SpeechSynthesisUtterance(fallbackText);
-        utter.lang = 'en-US';
-        utter.rate = rate;
-        // Try to pick a natural en-US voice if available
-        const voices = window.speechSynthesis.getVoices();
-        const enVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Google')) ||
-                        voices.find(v => v.lang === 'en-US') ||
-                        voices.find(v => v.lang.startsWith('en'));
-        if (enVoice) utter.voice = enVoice;
-        window.speechSynthesis.speak(utter);
-      };
-
-      if (audioPath) {
-        try {
-          const audio = new Audio(audioPath);
-          audio.playbackRate = rate;
-          currentAudioObj = audio;
-          let handledFallback = false;
-
-          audio.onerror = () => {
-            if (!handledFallback) {
-              handledFallback = true;
-              speakFallback();
-            }
-          };
-
-          const playPromise = audio.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(() => {
-              if (!handledFallback) {
-                handledFallback = true;
-                speakFallback();
-              }
-            });
-          }
-        } catch (err) {
-          speakFallback();
-        }
-      } else {
-        speakFallback();
-      }
-    }
-
-    function setAudioRate(rate) {
-      state.audioRate = rate;
-      saveState();
-      document.querySelectorAll('.rate-btn').forEach(btn => {
-        const r = parseFloat(btn.getAttribute('data-rate'));
-        if (r === rate) {
-          btn.className = "rate-btn px-2.5 py-1 rounded-lg transition-all bg-white text-indigo-600 shadow-sm font-semibold";
-        } else {
-          btn.className = "rate-btn px-2.5 py-1 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-        }
-      });
-      showToast(`語速已切換為 ${rate}x`, "info");
-    }
-
-    // =========================================================================
-    // 5. TOAST NOTIFICATION
-    // =========================================================================
-    function showToast(message, type = "info") {
-      const container = document.getElementById('toast-container');
-      const colors = {
-        info: "bg-slate-800 text-white",
-        success: "bg-emerald-600 text-white",
-        warning: "bg-amber-500 text-white",
-        error: "bg-rose-600 text-white"
-      };
-      const el = document.createElement('div');
-      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs font-semibold animate-fade-in pointer-events-auto flex items-center justify-between gap-2`;
-      el.innerHTML = `<span>${message}</span>`;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
-    }
-
-    // =========================================================================
-    // 6. HEADER STATS, COUNTDOWN & GLOBAL TOGGLES
-    // =========================================================================
-    function updateCountdown() {
-      const target = new Date('2027-12-31T23:59:59');
-      const now = new Date();
-      const diffMs = target - now;
-      const days = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-      document.getElementById('countdown-days').textContent = days;
-    }
-
-    function updateHeaderStats() {
-      const totalWords = state.words.length;
-      const learnedCount = state.words.filter(w => state.statusMap[w.id] === 'learned').length;
-      document.getElementById('header-learned-count').textContent = learnedCount;
-      document.getElementById('header-pool-progress').textContent = `${learnedCount} / ${totalWords}`;
-      const pct = Math.min(100, Math.round((learnedCount / totalWords) * 100));
-      document.getElementById('header-progress-bar').style.width = `${pct}%`;
-
-      // Update SRS due badge
-      const dueCount = getDueSRSwords().length;
-      const navBadge = document.getElementById('nav-srs-badge');
-      navBadge.textContent = dueCount;
-      const srsDueEl = document.getElementById('srs-due-count');
-      if (srsDueEl) srsDueEl.textContent = dueCount;
-    }
-
-    function toggleGlobalSelfTest() {
-      state.globalSelfTest = !state.globalSelfTest;
-      if (!state.globalSelfTest) {
-        state.globalListening = false;
-      }
-      state.revealedCards = {};
-      updateGlobalToggleButtons();
-      renderCurrentTab();
-    }
-
-    function toggleGlobalListening() {
-      state.globalListening = !state.globalListening;
-      if (state.globalListening) {
-        state.globalSelfTest = true;
-      }
-      state.revealedCards = {};
-      updateGlobalToggleButtons();
-      renderCurrentTab();
-    }
-
-    function updateGlobalToggleButtons() {
-      const stBtn = document.getElementById('toggle-selftest-btn');
-      const lsBtn = document.getElementById('toggle-listening-btn');
-
-      if (state.globalSelfTest) {
-        stBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all";
-      } else {
-        stBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all";
-      }
-
-      if (state.globalListening) {
-        lsBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500 text-white shadow-sm transition-all";
-      } else {
-        lsBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all";
-      }
-    }
-
-    // =========================================================================
-    // 7. TAB NAVIGATION
-    // =========================================================================
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(`view-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-1.5";
-      });
-      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.className = "tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-1.5";
-
-      renderCurrentTab();
-    }
-
-    function renderCurrentTab() {
-      updateHeaderStats();
-      if (state.activeTab === 'tonight') renderTonightReview();
-      else if (state.activeTab === 'bank') renderWordBank();
-      else if (state.activeTab === 'flashcards') renderFlashcards();
-      else if (state.activeTab === 'quiz') {
-        if (!quizState.active) renderQuizIntro();
-      }
-    }
-
-    // =========================================================================
-    // 8. WORD CARD BUILDER (Interactive Sentence, Grammar, Self-Test, Status)
-    // =========================================================================
-    function setWordStatus(wordId, newStatus) {
-      if (state.statusMap[wordId] === newStatus) {
-        delete state.statusMap[wordId]; // toggle off if clicked again
-      } else {
-        state.statusMap[wordId] = newStatus;
-      }
-      saveState();
-      updateHeaderStats();
-      if (state.activeTab === 'tonight') renderTonightReview();
-      if (state.activeTab === 'bank') renderWordBank();
-    }
-
-    function toggleCardReveal(cardKey) {
-      state.revealedCards[cardKey] = !state.revealedCards[cardKey];
-      renderCurrentTab();
-    }
-
-    function buildInteractiveSentenceHTML(wordObj, cardKey) {
-      const sentence = wordObj.sentence;
-      const grammarPhrases = (wordObj.grammarPoints || []).map(g => g.phrase);
-
-      // Identify character ranges that belong to grammar highlights
-      const highlightRanges = [];
-      grammarPhrases.forEach((phrase, gIdx) => {
-        const start = sentence.indexOf(phrase);
-        if (start !== -1) {
-          highlightRanges.push({ start, end: start + phrase.length, gIdx });
-        }
-      });
-
-      // Tokenize sentence into words and punctuation/spaces while preserving indices
-      const tokenRegex = /([A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+)/g;
-      let match;
-      let html = '';
-
-      while ((match = tokenRegex.exec(sentence)) !== null) {
-        const token = match[0];
-        const idx = match.index;
-        const isWord = /^[A-Za-z]/.test(token);
-
-        // Check if inside a grammar highlight range
-        const inGrammar = highlightRanges.some(r => idx >= r.start && idx < r.end);
-
-        if (isWord) {
-          const cleanKey = token.toLowerCase();
-          const grammarClass = inGrammar ? 'grammar-highlight' : '';
-          html += `<span class="sent-word ${grammarClass}" onclick="showWordPopover('${cardKey}', '${cleanKey.replace(/'/g, "\\'")}', this)">${token}</span>`;
-        } else {
-          html += inGrammar ? `<span class="grammar-highlight">${token}</span>` : token;
-        }
-      }
-      return html;
-    }
-
-    function showWordPopover(cardKey, cleanWord, spanEl) {
-      const box = document.getElementById(`dict-popover-${cardKey}`);
-      if (!box) return;
-
-      // Highlight active word in this sentence
-      const parent = spanEl.parentElement;
-      if (parent) {
-        parent.querySelectorAll('.sent-word-active').forEach(el => el.classList.remove('sent-word-active'));
-      }
-      spanEl.classList.add('sent-word-active');
-
-      const entry = MINI_DICT[cleanWord] || { ipa: "/.../", pos: "word", zh: "（點擊播放發音）" };
-      const safeWord = cleanWord.replace(/'/g, "\\'");
-
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/90 border border-indigo-200 rounded-xl px-3.5 py-2.5 text-xs animate-fade-in">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-extrabold text-indigo-900 text-sm">${cleanWord}</span>
-            <span class="font-mono text-indigo-600">${entry.ipa}</span>
-            <span class="px-1.5 py-0.5 rounded bg-white text-indigo-700 font-semibold border border-indigo-100">${entry.pos}</span>
-            <span class="text-slate-700 font-medium">${entry.zh}</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="playAudio('./audio/dict/${safeWord}.mp3', '${safeWord}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-all">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              發音
-            </button>
-            <button onclick="document.getElementById('dict-popover-${cardKey}').classList.add('hidden')" class="p-1 text-slate-400 hover:text-slate-700">✕</button>
-          </div>
-        </div>
-      `;
-      playAudio(`./audio/dict/${cleanWord}.mp3`, cleanWord);
-    }
-
-    function showGrammarDetail(cardKey, wordId, gIdx) {
-      const w = state.words.find(item => item.id === wordId);
-      if (!w || !w.grammarPoints || !w.grammarPoints[gIdx]) return;
-      const gp = w.grammarPoints[gIdx];
-      const box = document.getElementById(`grammar-box-${cardKey}`);
-      if (!box) return;
-
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs animate-fade-in">
-          <div class="flex items-center justify-between mb-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white font-bold">${gp.type}</span>
-              <span class="font-bold text-amber-950 text-sm">${gp.title}</span>
-            </div>
-            <button onclick="document.getElementById('grammar-box-${cardKey}').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold">✕</button>
-          </div>
-          <p class="text-amber-900 leading-relaxed mt-1.5">${gp.explanation}</p>
-        </div>
-      `;
-    }
-
-    function toggleSVBreakdown(cardKey, wordId) {
-      const box = document.getElementById(`sv-box-${cardKey}`);
-      if (!box) return;
-      if (!box.classList.contains('hidden')) {
-        box.classList.add('hidden');
+      if (!allWords.length) {
+        $("headerSummary").textContent = "載入失敗：請確認 words.json 與 words-data.js 已放在同一資料夾";
         return;
       }
-      const w = state.words.find(item => item.id === wordId);
-      if (!w || !w.svBreakdown) return;
 
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1.5 animate-fade-in">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-800">長句主詞與動詞拆解</span>
-            <button onclick="document.getElementById('sv-box-${cardKey}').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">✕</button>
-          </div>
-          <div><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold mr-1.5">主詞 S</span><span class="text-slate-700 font-medium">${w.svBreakdown.subject}</span></div>
-          <div><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold mr-1.5">動詞 V</span><span class="text-slate-700 font-medium">${w.svBreakdown.verb}</span></div>
-          <div class="pt-1 border-t border-slate-200 text-slate-600"><strong class="text-slate-700">句型結構：</strong>${w.svBreakdown.structure}</div>
-        </div>
-      `;
+      $("headerSummary").textContent = `共 ${allWords.length.toLocaleString()} 字｜編號 #0001–#${String(allWords.length).padStart(4, "0")}｜切分 ${TOTAL_ROUNDS} 回（每回 20 字）`;
+      initControls();
+      buildDeck();
+      renderRoundsDashboard();
+      renderTable();
     }
 
-    function createWordCardHTML(w, prefix) {
-      const cardKey = `${prefix}-${w.id}`;
-      const status = state.statusMap[w.id];
-      const isLearned = status === 'learned';
-      const isReview = status === 'review';
+    function initControls() {
+      const roundSel = $("roundSelect");
+      const tableRoundSel = $("tableRoundFilter");
+      const quizScope = $("quizScope");
 
-      const isSelfTestActive = state.globalSelfTest && !state.revealedCards[cardKey];
-      const isListeningActive = state.globalListening && !state.revealedCards[cardKey];
+      roundSel.innerHTML = "";
+      tableRoundSel.innerHTML = '<option value="all">全部 54 回</option>';
+      quizScope.innerHTML = '<option value="review">只測驗「待複習 (★)」單字</option><option value="random20">全範圍隨機 20 題</option>';
 
-      const safeWord = w.word.replace(/'/g, "\\'");
-      const safeSent = w.sentence.replace(/'/g, "\\'");
+      for (let r = 1; r <= TOTAL_ROUNDS; r++) {
+        const startId = (r - 1) * 20 + 1;
+        const endId = r * 20;
+        const label = `第 ${r} 回（#${startId}–#${endId}）`;
 
-      const tagBadges = (w.tags || []).map(tag => {
-        const style = tag === '易混淆字' ? 'bg-rose-50 text-rose-700 border-rose-200'
-                    : tag === '文法陷阱' ? 'bg-amber-50 text-amber-700 border-amber-200'
-                    : tag === '學測高頻' ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                    : 'bg-slate-100 text-slate-700 border-slate-200';
-        return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${style}">${tag}</span>`;
-      }).join('');
+        const o1 = document.createElement("option");
+        o1.value = r;
+        o1.textContent = label;
+        roundSel.appendChild(o1);
 
-      const derivativesHTML = (w.derivatives && w.derivatives.length > 0)
-        ? w.derivatives.map(d => `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs"><strong class="text-slate-800">${d.w}</strong> <span class="text-indigo-600 font-mono text-[11px]">${d.pos}</span> <span class="text-slate-600">${d.zh}</span></span>`).join('')
-        : `<span class="text-xs text-slate-400">無常見衍生字</span>`;
+        const o2 = document.createElement("option");
+        o2.value = r;
+        o2.textContent = label;
+        tableRoundSel.appendChild(o2);
 
-      const collocationsHTML = (w.collocations || []).map(c => `<li class="flex items-start gap-1.5 text-xs text-slate-700"><span class="text-indigo-500 mt-0.5">•</span><span>${c}</span></li>`).join('');
+        const o3 = document.createElement("option");
+        o3.value = String(r);
+        o3.textContent = `測驗：${label}`;
+        quizScope.appendChild(o3);
+      }
 
-      const grammarBtnsHTML = (w.grammarPoints || []).map((gp, idx) => `
-        <button onclick="showGrammarDetail('${cardKey}', '${w.id}', ${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold transition-all">
-          <span>💡 ${gp.type}：${gp.phrase}</span>
-        </button>
-      `).join('');
-
-      return `
-        <article class="bg-white rounded-2xl border ${isLearned ? 'border-emerald-300 ring-1 ring-emerald-100' : isReview ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200'} p-5 shadow-sm transition-all">
-          <!-- Card Header -->
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-            <div class="flex-1">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold">Level ${w.level}</span>
-                <span class="text-[11px] font-semibold text-slate-400">Day ${w.day}</span>
-                ${tagBadges}
-              </div>
-
-              <!-- Word Title OR Listening Mask -->
-              ${isListeningActive ? `
-                <div class="flex items-center gap-3 my-2">
-                  <button onclick="playAudio('${w.audioWord}', '${safeWord}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition-all">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                    播放單字語音（純聽力自測中）
-                  </button>
-                </div>
-              ` : `
-                <div class="flex flex-wrap items-baseline gap-2.5">
-                  <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">${w.word}</h3>
-                  ${!isSelfTestActive ? `
-                    <span class="font-mono text-sm text-indigo-600 font-medium">${w.ipa}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">${w.pos}</span>
-                  ` : ''}
-                  <button onclick="playAudio('${w.audioWord}', '${safeWord}')" title="播放單字發音" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition-all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                  </button>
-                </div>
-              `}
-            </div>
-
-            <!-- Action Buttons: Self-Test + Mutually Exclusive Status -->
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="toggleCardReveal('${cardKey}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-all">
-                ${isSelfTestActive ? (isListeningActive ? '核對拼字與字義' : '點擊對答案') : (state.globalSelfTest ? '重新遮罩' : '自測遮罩')}
-              </button>
-              <button onclick="setWordStatus('${w.id}', 'learned')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${isLearned ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700'}">
-                ✓ 已學會
-              </button>
-              <button onclick="setWordStatus('${w.id}', 'review')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${isReview ? 'bg-rose-500 border-rose-500 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-rose-400 hover:text-rose-600'}">
-                ↻ 需複習
-              </button>
-            </div>
-          </div>
-
-          <!-- Card Body (Hidden in Self-Test Mode until revealed) -->
-          ${isSelfTestActive ? `
-            <div class="mt-4 pt-4 border-t border-dashed border-slate-200 text-center py-4 bg-slate-50/70 rounded-xl">
-              <p class="text-xs text-slate-500 mb-2">${isListeningActive ? '請先聆聽語音，在心中拼出單字並回想中文意思' : '請先回想音標、中文意思與搭配詞'}</p>
-              <button onclick="toggleCardReveal('${cardKey}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all">
-                ${isListeningActive ? '核對拼字與字義' : '點擊對答案'}
-              </button>
-            </div>
-          ` : `
-            <div class="mt-4 pt-4 border-t border-slate-100 space-y-4">
-              <!-- Meaning & Confusable Tip -->
-              <div>
-                <div class="text-base font-bold text-slate-800">${w.meaning}</div>
-                ${w.confusable ? `
-                  <div class="mt-2 inline-flex items-start gap-1.5 px-3 py-2 rounded-xl bg-rose-50 border border-rose-100 text-xs text-rose-800">
-                    <span class="font-bold shrink-0">⚠️ 易混淆提醒：</span>
-                    <span>${w.confusable}</span>
-                  </div>
-                ` : ''}
-              </div>
-
-              <!-- Derivatives & Collocations -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">常見詞性變化</div>
-                  <div class="flex flex-wrap gap-1.5">${derivativesHTML}</div>
-                </div>
-                <div>
-                  <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">高頻搭配詞 (Collocations)</div>
-                  <ul class="space-y-1">${collocationsHTML}</ul>
-                </div>
-              </div>
-
-              <!-- Example Sentence with Word-by-Word Click & Grammar Analysis -->
-              <div class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-4 space-y-2.5">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="text-sm sm:text-base text-slate-900 leading-relaxed font-medium">
-                    ${buildInteractiveSentenceHTML(w, cardKey)}
-                  </div>
-                  <button onclick="playAudio('${w.audioSentence}', '${safeSent}')" title="播放例句發音" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-600 text-xs font-semibold shadow-sm transition-all">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                    聽例句
-                  </button>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600">${w.sentenceZh}</p>
-
-                <!-- Inline Word Dictionary Popover -->
-                <div id="dict-popover-${cardKey}" class="hidden"></div>
-
-                <!-- Grammar & S+V Breakdown Buttons -->
-                <div class="pt-2 border-t border-slate-200/70 flex flex-wrap items-center gap-2">
-                  <span class="text-[11px] font-bold text-slate-400">文法結構解析：</span>
-                  ${grammarBtnsHTML}
-                  <button onclick="toggleSVBreakdown('${cardKey}', '${w.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-all">
-                    🧩 拆解主詞與動詞
-                  </button>
-                </div>
-
-                <!-- Grammar Explanation Drawer -->
-                <div id="grammar-box-${cardKey}" class="hidden"></div>
-                <!-- S+V Breakdown Drawer -->
-                <div id="sv-box-${cardKey}" class="hidden"></div>
-              </div>
-            </div>
-          `}
-        </article>
-      `;
+      roundSel.value = String(currentRound);
+      quizScope.value = "1";
     }
 
-    // =========================================================================
-    // 9. TAB 1: TONIGHT'S REVIEW
-    // =========================================================================
-    function setTonightLimit(limit) {
-      state.tonightLimit = limit;
-      saveState();
-      document.getElementById('limit-btn-20').className = limit === 20
-        ? "px-3 py-1.5 rounded-lg transition-all bg-white text-indigo-600 shadow-sm"
-        : "px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-      document.getElementById('limit-btn-25').className = limit === 25
-        ? "px-3 py-1.5 rounded-lg transition-all bg-white text-indigo-600 shadow-sm"
-        : "px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900";
-      renderTonightReview();
-    }
-
-    function getTonightWords() {
-      // Take the latest day's words up to tonightLimit
-      const maxDay = Math.max(...state.words.map(w => w.day || 1));
-      const dayWords = state.words.filter(w => (w.day || 1) === maxDay);
-      return dayWords.slice(0, state.tonightLimit);
-    }
-
-    function renderTonightReview() {
-      const list = getTonightWords();
-      const completed = list.filter(w => state.statusMap[w.id] === 'learned' || state.statusMap[w.id] === 'review').length;
-      const pct = list.length ? Math.round((completed / list.length) * 100) : 0;
-
-      document.getElementById('tonight-progress-text').textContent = `已完成 ${completed} / ${list.length}`;
-      document.getElementById('tonight-progress-bar').style.width = `${pct}%`;
-
-      const container = document.getElementById('tonight-cards-container');
-      container.innerHTML = list.map(w => createWordCardHTML(w, 'tonight')).join('');
-    }
-
-    // =========================================================================
-    // 10. TAB 2: INTERACTIVE WORD BANK
-    // =========================================================================
-    function setBankFilter(key, val) {
-      state.bankFilters[key] = val;
-      document.querySelectorAll(`.bank-${key}-btn`).forEach(btn => {
-        const v = btn.getAttribute(`data-filter-${key}`);
-        btn.className = v === val
-          ? `bank-${key}-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white`
-          : `bank-${key}-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200`;
-      });
-      renderWordBank();
-    }
-
-    function renderWordBank() {
-      document.getElementById('bank-total-count').textContent = state.words.length;
-      const query = (document.getElementById('bank-search')?.value || '').trim().toLowerCase();
-      const { status, level, tag } = state.bankFilters;
-
-      const filtered = state.words.filter(w => {
-        if (query && !w.word.toLowerCase().includes(query) && !w.meaning.toLowerCase().includes(query)) return false;
-        const st = state.statusMap[w.id] || 'unmarked';
-        if (status !== 'all' && st !== status) return false;
-        if (level !== 'all' && String(w.level) !== level) return false;
-        if (tag !== 'all' && !(w.tags || []).includes(tag)) return false;
+    function buildDeck() {
+      const mode = $("filterMode").value;
+      const rWords = allWords.filter((w) => w.round === currentRound);
+      deck = rWords.filter((w) => {
+        const st = progress[w.id];
+        if (mode === "unmastered") return st !== "known";
+        if (mode === "review") return st === "review";
+        if (mode === "known") return st === "known";
         return true;
       });
-
-      const container = document.getElementById('bank-cards-container');
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
-            找不到符合篩選條件的單字，請調整搜尋關鍵字或篩選標籤。
-          </div>
-        `;
-        return;
-      }
-      container.innerHTML = filtered.map(w => createWordCardHTML(w, 'bank')).join('');
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+      updateRoundMastery(rWords);
     }
 
-    // =========================================================================
-    // 11. TAB 3: FLASHCARDS & SM-2 SRS ALGORITHM
-    // =========================================================================
-    function getTodayStr() {
-      const d = new Date();
-      return d.toISOString().split('T')[0];
+    function updateRoundMastery(rWords) {
+      const known = rWords.filter((w) => progress[w.id] === "known").length;
+      $("roundMastery").textContent = `本回已熟記：${known} / ${rWords.length}`;
     }
 
-    function addDaysStr(days) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      return d.toISOString().split('T')[0];
-    }
-
-    function getDueSRSwords() {
-      const today = getTodayStr();
-      return state.words.filter(w => {
-        const srs = state.srsMap[w.id];
-        if (!srs) return true; // Never reviewed = due now
-        return srs.nextReviewDate <= today;
-      });
-    }
-
-    function calculateSM2(srs, quality) {
-      // quality: 1 (Again), 3 (Hard), 4 (Good), 5 (Easy)
-      let ef = srs ? srs.easeFactor : 2.5;
-      let reps = srs ? srs.repetitions : 0;
-      let interval = srs ? srs.interval : 0;
-
-      if (quality < 3) {
-        reps = 0;
-        interval = 0; // Review again today
+    function setStatusBadge(el, status) {
+      if (status === "known") {
+        el.textContent = "✓ 已熟記";
+        el.className = "badge badge-known";
+      } else if (status === "review") {
+        el.textContent = "★ 待複習";
+        el.className = "badge badge-review";
       } else {
-        if (reps === 0) interval = quality === 3 ? 1 : quality === 4 ? 3 : 7;
-        else if (reps === 1) interval = quality === 3 ? 2 : quality === 4 ? 6 : 10;
-        else interval = Math.round(interval * ef * (quality === 3 ? 0.8 : quality === 5 ? 1.3 : 1));
-        reps += 1;
-      }
-
-      ef = ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
-      if (ef < 1.3) ef = 1.3;
-
-      return {
-        easeFactor: Number(ef.toFixed(2)),
-        interval,
-        repetitions: reps,
-        nextReviewDate: addDaysStr(interval)
-      };
-    }
-
-    function setFlashcardDeck(deck) {
-      state.flashcardDeck = deck;
-      state.flashcardIndex = 0;
-      state.flashcardFlipped = false;
-      document.querySelectorAll('.deck-btn').forEach(btn => {
-        const d = btn.getAttribute('data-deck');
-        btn.className = d === deck
-          ? "deck-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white shadow-sm"
-          : "deck-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200";
-      });
-      renderFlashcards();
-    }
-
-    function getFlashcardList() {
-      if (state.flashcardDeck === 'due') return getDueSRSwords();
-      if (state.flashcardDeck === 'tonight') return getTonightWords();
-      if (state.flashcardDeck === 'review') return state.words.filter(w => state.statusMap[w.id] === 'review');
-      return state.words;
-    }
-
-    function flipFlashcard() {
-      state.flashcardFlipped = !state.flashcardFlipped;
-      const inner = document.getElementById('flashcard-inner');
-      if (inner) {
-        inner.classList.toggle('rotate-y-180', state.flashcardFlipped);
-      }
-      const ratingBar = document.getElementById('srs-rating-bar');
-      if (ratingBar) {
-        ratingBar.classList.toggle('opacity-0', !state.flashcardFlipped);
-        ratingBar.classList.toggle('pointer-events-none', !state.flashcardFlipped);
+        el.textContent = "未標記";
+        el.className = "badge badge-neutral";
       }
     }
 
-    function rateFlashcard(wordId, quality) {
-      const currentSRS = state.srsMap[wordId];
-      const nextSRS = calculateSM2(currentSRS, quality);
-      state.srsMap[wordId] = nextSRS;
+    function renderCard() {
+      const cardEl = $("flashcard");
+      cardEl.classList.toggle("flipped", isFlipped);
 
-      // Sync with statusMap
-      if (quality < 3) state.statusMap[wordId] = 'review';
-      else if (quality >= 4) state.statusMap[wordId] = 'learned';
-
-      saveState();
-      updateHeaderStats();
-
-      const msg = nextSRS.interval === 0 ? "已排入稍後重背" : `已記錄！下次複習：${nextSRS.interval} 天後 (${nextSRS.nextReviewDate})`;
-      showToast(msg, quality < 3 ? "warning" : "success");
-
-      state.flashcardFlipped = false;
-      if (state.flashcardDeck !== 'due') {
-        state.flashcardIndex += 1;
-      }
-      renderFlashcards();
-    }
-
-    function renderFlashcards() {
-      const list = getFlashcardList();
-      const stage = document.getElementById('flashcard-stage');
-      if (!stage) return;
-
-      if (list.length === 0) {
-        stage.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
-            <div class="text-4xl mb-3">🎉</div>
-            <h3 class="text-lg font-bold text-slate-900">太棒了！此牌組目前已全部複習完畢</h3>
-            <p class="text-xs text-slate-500 mt-1 mb-4">您可以切換其他牌組繼續練習，或前往「四選一隨堂測驗」檢驗實力。</p>
-            <button onclick="setFlashcardDeck('all')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">複習全部單字</button>
-          </div>
-        `;
+      if (!deck.length) {
+        $("cardCounter").textContent = "第 0 / 0 張";
+        $("progressFill").style.width = "0%";
+        $("frontMeta").textContent = `第 ${currentRound} 回`;
+        $("backMeta").textContent = `第 ${currentRound} 回`;
+        setStatusBadge($("frontStatus"), null);
+        setStatusBadge($("backStatus"), null);
+        $("frontBody").innerHTML = `<div class="word-meaning">此篩選條件下沒有單字</div>`;
+        $("backBody").innerHTML = `<div class="word-meaning">請改選「本回全部」或切換其他回目</div>`;
         return;
       }
 
-      if (state.flashcardIndex >= list.length) state.flashcardIndex = 0;
-      const w = list[state.flashcardIndex];
-      const curSRS = state.srsMap[w.id];
-      const safeWord = w.word.replace(/'/g, "\\'");
-      const safeSent = w.sentence.replace(/'/g, "\\'");
+      const item = deck[currentIndex];
+      const meta = `${padId(item.id)}｜第 ${item.round} 回`;
+      const st = progress[item.id];
+      const dir = $("cardDirection").value;
 
-      // Preview intervals for the 4 SM-2 buttons
-      const pHard = calculateSM2(curSRS, 3).interval;
-      const pGood = calculateSM2(curSRS, 4).interval;
-      const pEasy = calculateSM2(curSRS, 5).interval;
+      $("cardCounter").textContent = `第 ${currentIndex + 1} / ${deck.length} 張`;
+      $("progressFill").style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+      $("frontMeta").textContent = meta;
+      $("backMeta").textContent = meta;
+      setStatusBadge($("frontStatus"), st);
+      setStatusBadge($("backStatus"), st);
 
-      stage.innerHTML = `
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
-          <span>進度：第 <strong class="text-indigo-600">${state.flashcardIndex + 1}</strong> / ${list.length} 張</span>
-          <span>點擊卡片翻面 ${state.globalListening ? '• <strong class="text-amber-600">純聽力模式開啟中</strong>' : ''}</span>
-        </div>
-
-        <!-- 3D Card -->
-        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer" onclick="flipFlashcard()">
-          <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${state.flashcardFlipped ? 'rotate-y-180' : ''}">
-            <!-- FRONT -->
-            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-4">Level ${w.level}</span>
-              ${state.globalListening ? `
-                <div class="text-amber-600 font-bold text-sm mb-3">純聽力自測：請聽發音回想拼字與中文</div>
-              ` : `
-                <div class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-2">${w.word}</div>
-                <div class="font-mono text-base text-indigo-600 mb-5">${w.ipa} <span class="text-slate-400 text-sm">(${w.pos})</span></div>
-              `}
-              <button onclick="event.stopPropagation(); playAudio('${w.audioWord}', '${safeWord}')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                播放發音
-              </button>
-              <div class="absolute bottom-5 text-xs text-slate-400">點擊卡片空白處翻看答案</div>
-            </div>
-
-            <!-- BACK -->
-            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-3xl border-2 border-indigo-200 shadow-md p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <div class="flex items-baseline gap-2">
-                    <span class="text-2xl font-extrabold text-slate-900">${w.word}</span>
-                    <span class="font-mono text-sm text-indigo-600">${w.ipa}</span>
-                    <span class="text-xs font-bold text-slate-500">${w.pos}</span>
-                  </div>
-                  <button onclick="event.stopPropagation(); playAudio('${w.audioSentence}', '${safeSent}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold hover:bg-indigo-100">🔊 聽例句</button>
-                </div>
-                <div class="text-lg font-bold text-indigo-900 mb-3">${w.meaning}</div>
-                ${w.confusable ? `<div class="text-xs bg-rose-50 text-rose-700 px-3 py-1.5 rounded-lg mb-3">⚠️ ${w.confusable}</div>` : ''}
-                <div class="text-xs text-slate-600 mb-3">
-                  <strong class="text-slate-800">高頻搭配：</strong>${(w.collocations || []).join(' ／ ')}
-                </div>
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                  <p class="text-xs sm:text-sm font-medium text-slate-800">${w.sentence}</p>
-                  <p class="text-xs text-slate-500 mt-1">${w.sentenceZh}</p>
-                </div>
-              </div>
-              <div class="text-center text-[11px] text-slate-400 mt-2">請在下方選擇記憶熟練度以排程下次複習</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SRS Rating Buttons -->
-        <div id="srs-rating-bar" class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 transition-opacity duration-200 ${state.flashcardFlipped ? '' : 'opacity-0 pointer-events-none'}">
-          <button onclick="rateFlashcard('${w.id}', 1)" class="py-3 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs transition-all">
-            忘記<div class="text-[11px] font-medium opacity-80 mt-0.5">重來 (今日)</div>
-          </button>
-          <button onclick="rateFlashcard('${w.id}', 3)" class="py-3 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs transition-all">
-            困難<div class="text-[11px] font-medium opacity-80 mt-0.5">${pHard} 天後</div>
-          </button>
-          <button onclick="rateFlashcard('${w.id}', 4)" class="py-3 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-xs transition-all">
-            記得<div class="text-[11px] font-medium opacity-80 mt-0.5">${pGood} 天後</div>
-          </button>
-          <button onclick="rateFlashcard('${w.id}', 5)" class="py-3 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs transition-all">
-            超熟<div class="text-[11px] font-medium opacity-80 mt-0.5">${pEasy} 天後</div>
-          </button>
-        </div>
+      const enHtml = `
+        <div class="word-main">${escapeHtml(item.word)}</div>
+        ${item.phonetic ? `<div class="word-phonetic">${escapeHtml(item.phonetic)}</div>` : ""}
       `;
+      const zhHtml = `
+        ${item.pos ? `<div class="word-pos">${escapeHtml(item.pos)}</div>` : ""}
+        <div class="word-meaning">${escapeHtml(item.meaning)}</div>
+      `;
+
+      if (dir === "en-zh") {
+        $("frontBody").innerHTML = enHtml;
+        $("backBody").innerHTML = zhHtml;
+      } else {
+        $("frontBody").innerHTML = zhHtml;
+        $("backBody").innerHTML = enHtml;
+      }
     }
 
-    // =========================================================================
-    // 12. TAB 4: 4-OPTION MULTIPLE CHOICE QUIZ
-    // =========================================================================
-    let quizState = {
-      active: false,
-      questions: [],
-      index: 0,
-      score: 0,
-      answered: false,
-      mode: 'normal',
-      missed: []
-    };
+    function setWordStatus(id, status) {
+      if (progress[id] === status) {
+        delete progress[id];
+      } else {
+        progress[id] = status;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      renderRoundsDashboard();
+    }
 
-    function renderQuizIntro() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
-          <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4 text-2xl">📝</div>
-          <h3 class="text-lg font-bold text-slate-900">準備好測試今天的單字了嗎？</h3>
-          <p class="text-xs text-slate-500 mt-1.5 mb-5">請在上方選擇測驗範圍與模式（看字選中文／純聽力測驗），再點擊「開始新測驗」。</p>
-          <button onclick="startQuiz()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition-all">
-            立即開始測驗
-          </button>
-        </div>
-      `;
+    function markCurrent(status) {
+      if (!deck.length) return;
+      const item = deck[currentIndex];
+      progress[item.id] = status;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      const rWords = allWords.filter((w) => w.round === currentRound);
+      updateRoundMastery(rWords);
+      renderRoundsDashboard();
+
+      if (autoNext && deck.length > 1) {
+        currentIndex = (currentIndex + 1) % deck.length;
+        isFlipped = false;
+      }
+      renderCard();
+    }
+
+    function renderRoundsDashboard() {
+      const total = allWords.length;
+      let knownAll = 0;
+      let reviewAll = 0;
+      for (const w of allWords) {
+        if (progress[w.id] === "known") knownAll++;
+        else if (progress[w.id] === "review") reviewAll++;
+      }
+      $("statTotal").textContent = total.toLocaleString();
+      $("statKnown").textContent = knownAll.toLocaleString();
+      $("statReview").textContent = reviewAll.toLocaleString();
+      $("statPct").textContent = total ? `${Math.round((knownAll / total) * 100)}%` : "0%";
+
+      const grid = $("roundsGrid");
+      grid.innerHTML = "";
+      for (let r = 1; r <= TOTAL_ROUNDS; r++) {
+        const rWords = allWords.filter((w) => w.round === r);
+        const k = rWords.filter((w) => progress[w.id] === "known").length;
+        const pct = rWords.length ? Math.round((k / rWords.length) * 100) : 0;
+        const startId = (r - 1) * 20 + 1;
+        const endId = r * 20;
+
+        const tile = document.createElement("button");
+        tile.className = "round-tile" + (r === currentRound ? " active" : "") + (pct === 100 ? " done" : "");
+        tile.innerHTML = `
+          <div class="r-head">
+            <span class="r-title">第 ${r} 回</span>
+            <span class="r-pct">${k}/${rWords.length}</span>
+          </div>
+          <div class="r-range">#${startId} – #${endId}</div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+        `;
+        tile.onclick = () => {
+          currentRound = r;
+          $("roundSelect").value = String(r);
+          switchTab("study");
+          buildDeck();
+          renderRoundsDashboard();
+        };
+        grid.appendChild(tile);
+      }
+    }
+
+    // Quiz Mode
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
     }
 
     function startQuiz() {
-      const scope = document.getElementById('quiz-scope').value;
-      const mode = document.getElementById('quiz-mode').value;
-
+      const scope = $("quizScope").value;
       let pool = [];
-      if (scope === 'tonight') pool = getTonightWords();
-      else if (scope === 'review') pool = state.words.filter(w => state.statusMap[w.id] === 'review');
-      else if (scope === 'confusable') pool = state.words.filter(w => (w.tags || []).includes('易混淆字'));
-      else pool = [...state.words];
-
-      if (pool.length < 4) {
-        showToast("此範圍單字少於 4 個，已自動切換為全部字庫出題", "warning");
-        pool = [...state.words];
+      if (scope === "review") {
+        pool = allWords.filter((w) => progress[w.id] === "review");
+        if (!pool.length) {
+          $("quizProgress").textContent = "題目 0 / 0";
+          $("quizScore").textContent = "答對：0";
+          $("quizBody").innerHTML = `<p style="text-align:center;color:var(--muted);padding:28px 0;">目前沒有標記「★ 待複習」的單字，請先選擇任一回或全範圍測驗！</p>`;
+          return;
+        }
+        pool = shuffleArray(pool).slice(0, 20);
+      } else if (scope === "random20") {
+        pool = shuffleArray(allWords).slice(0, 20);
+      } else {
+        const r = Number(scope);
+        pool = shuffleArray(allWords.filter((w) => w.round === r));
       }
 
-      // Shuffle and take up to 10
-      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
-      const questions = shuffled.map(target => {
-        const distractors = state.words
-          .filter(w => w.id !== target.id)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        return { target, options };
-      });
-
-      quizState = {
-        active: true,
-        questions,
-        index: 0,
-        score: 0,
-        answered: false,
-        mode,
-        missed: []
-      };
+      quizList = pool;
+      quizIdx = 0;
+      quizCorrect = 0;
       renderQuizQuestion();
     }
 
     function renderQuizQuestion() {
-      const container = document.getElementById('quiz-container');
-      if (quizState.index >= quizState.questions.length) {
-        renderQuizResult();
+      if (quizIdx >= quizList.length) {
+        const acc = quizList.length ? Math.round((quizCorrect / quizList.length) * 100) : 0;
+        $("quizProgress").textContent = `已完成 ${quizList.length} 題`;
+        $("quizScore").textContent = `答對：${quizCorrect} / ${quizList.length}（${acc}%）`;
+        $("quizBody").innerHTML = `
+          <div style="text-align:center;padding:24px 0;">
+            <div style="font-size:2.2rem;font-weight:800;color:var(--primary);margin-bottom:8px;">${acc} 分</div>
+            <p style="color:var(--muted);margin-bottom:20px;">共 ${quizList.length} 題，答對 ${quizCorrect} 題。答錯的單字已自動加入「★ 待複習」！</p>
+            <button class="btn btn-primary" onclick="startQuiz()">再測驗一次</button>
+          </div>
+        `;
         return;
       }
 
-      const q = quizState.questions[quizState.index];
-      const w = q.target;
-      const safeWord = w.word.replace(/'/g, "\\'");
+      quizAnswered = false;
+      const q = quizList[quizIdx];
+      const qType = $("quizType").value;
+      $("quizProgress").textContent = `第 ${quizIdx + 1} / ${quizList.length} 題（${padId(q.id)}）`;
+      $("quizScore").textContent = `答對：${quizCorrect}`;
 
-      if (quizState.mode === 'listening') {
-        setTimeout(() => playAudio(w.audioWord, w.word), 150);
+      // Pick 3 distractors
+      const distractors = [];
+      const usedWords = new Set([q.word.toLowerCase()]);
+      const usedMeanings = new Set([q.meaning]);
+      let guard = 0;
+      while (distractors.length < 3 && guard < 200) {
+        guard++;
+        const cand = allWords[Math.floor(Math.random() * allWords.length)];
+        if (!usedWords.has(cand.word.toLowerCase()) && !usedMeanings.has(cand.meaning)) {
+          usedWords.add(cand.word.toLowerCase());
+          usedMeanings.add(cand.meaning);
+          distractors.push(cand);
+        }
       }
+      const options = shuffleArray([q, ...distractors]);
 
-      container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm animate-fade-in">
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4">
-            <span>第 ${quizState.index + 1} / ${quizState.questions.length} 題</span>
-            <span>目前得分：<strong class="text-indigo-600">${quizState.score}</strong></span>
-          </div>
+      const promptMain = qType === "en-zh" ? escapeHtml(q.word) : escapeHtml((q.pos ? q.pos + " " : "") + q.meaning);
+      const promptSub = qType === "en-zh"
+        ? `${escapeHtml(q.phonetic || "")} <button class="btn btn-sm" type="button" id="quizSpeakBtn" style="margin-left:6px;">🔊 發音</button>`
+        : `請選出對應的英文單字`;
 
-          <div class="text-center py-4 mb-5 bg-slate-50 rounded-2xl border border-slate-100">
-            ${quizState.mode === 'listening' ? `
-              <div class="text-xs font-bold text-amber-600 mb-2">純聽力測驗：請點擊播放並選出正確中文意思</div>
-              <button onclick="playAudio('${w.audioWord}', '${safeWord}')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm">
-                🔊 重新播放語音
-              </button>
-            ` : `
-              <div class="text-3xl font-extrabold text-slate-900 mb-1">${w.word}</div>
-              <div class="flex items-center justify-center gap-2">
-                <span class="font-mono text-sm text-indigo-600">${w.ipa}</span>
-                <span class="text-xs font-bold text-slate-400">(${w.pos})</span>
-                <button onclick="playAudio('${w.audioWord}', '${safeWord}')" class="text-indigo-600 hover:text-indigo-800 text-sm">🔊</button>
-              </div>
-            `}
-          </div>
-
-          <div id="quiz-options" class="space-y-2.5">
-            ${q.options.map((opt, idx) => `
-              <button onclick="submitQuizAnswer('${opt.id}', this)" class="quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-sm font-semibold text-slate-800 transition-all flex items-center gap-3">
-                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${['A','B','C','D'][idx]}</span>
-                <span>${opt.meaning}</span>
-              </button>
-            `).join('')}
-          </div>
-
-          <div id="quiz-feedback" class="hidden mt-4"></div>
+      $("quizBody").innerHTML = `
+        <div class="quiz-q-word">${promptMain}</div>
+        <div class="quiz-q-sub">${promptSub}</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div style="text-align:right;margin-top:14px;">
+          <button class="btn btn-primary" id="quizNextBtn" style="display:none;">下一題 →</button>
         </div>
       `;
-    }
 
-    function submitQuizAnswer(selectedId, btnEl) {
-      if (quizState.answered) return;
-      quizState.answered = true;
+      const speakBtn = $("quizSpeakBtn");
+      if (speakBtn) speakBtn.onclick = () => speakText(q.word);
 
-      const q = quizState.questions[quizState.index];
-      const target = q.target;
-      const isCorrect = selectedId === target.id;
-
-      if (isCorrect) {
-        quizState.score += 1;
-      } else {
-        quizState.missed.push(target);
-      }
-
-      document.querySelectorAll('.quiz-opt-btn').forEach((b, idx) => {
-        b.disabled = true;
-        const optId = q.options[idx].id;
-        if (optId === target.id) {
-          b.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-900 flex items-center gap-3";
-        } else if (optId === selectedId && !isCorrect) {
-          b.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-400 bg-rose-50 text-sm font-bold text-rose-900 flex items-center gap-3";
-        } else {
-          b.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border border-slate-100 bg-slate-50 text-sm text-slate-400 flex items-center gap-3";
-        }
+      const optWrap = $("quizOptions");
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = qType === "en-zh"
+          ? `${opt.pos ? opt.pos + " " : ""}${opt.meaning}`
+          : `${opt.word}${opt.phonetic ? "  " + opt.phonetic : ""}`;
+        btn.onclick = () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const isRight = opt.id === q.id;
+          const allBtns = optWrap.querySelectorAll(".quiz-opt");
+          allBtns.forEach((b, idx) => {
+            b.disabled = true;
+            if (options[idx].id === q.id) b.classList.add("correct");
+          });
+          const fb = $("quizFeedback");
+          fb.style.display = "block";
+          if (isRight) {
+            quizCorrect++;
+            fb.style.background = "var(--success-soft)";
+            fb.style.color = "#065f46";
+            fb.textContent = `✓ 答對了！${q.word} ${q.phonetic} — ${q.pos ? q.pos + " " : ""}${q.meaning}`;
+          } else {
+            btn.classList.add("wrong");
+            progress[q.id] = "review";
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            renderRoundsDashboard();
+            fb.style.background = "var(--danger-soft)";
+            fb.style.color = "#991b1b";
+            fb.textContent = `✗ 正確答案：${q.word} ${q.phonetic} — ${q.pos ? q.pos + " " : ""}${q.meaning}（已加入待複習）`;
+          }
+          $("quizScore").textContent = `答對：${quizCorrect}`;
+          $("quizNextBtn").style.display = "inline-flex";
+        };
+        optWrap.appendChild(btn);
       });
 
-      const fb = document.getElementById('quiz-feedback');
-      fb.classList.remove('hidden');
-      fb.innerHTML = `
-        <div class="p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-xs space-y-2 animate-fade-in">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-sm ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
-              ${isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確單字是 ${target.word} (${target.ipa})`}
-            </span>
-            ${!isCorrect ? `
-              <button onclick="markMissedReview('${target.id}', this)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">
-                ↻ 標記為需複習
-              </button>
-            ` : ''}
-          </div>
-          ${target.confusable ? `<div class="text-rose-800 font-medium">⚠️ 易混淆提醒：${target.confusable}</div>` : ''}
-          <div class="text-slate-700 pt-1"><strong>例句：</strong>${target.sentence}（${target.sentenceZh}）</div>
-          <div class="pt-2 text-right">
-            <button onclick="nextQuizQuestion()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm">
-              ${quizState.index + 1 < quizState.questions.length ? '下一題 →' : '查看測驗結果'}
-            </button>
-          </div>
-        </div>
-      `;
+      $("quizNextBtn").onclick = () => {
+        quizIdx++;
+        renderQuizQuestion();
+      };
     }
 
-    function markMissedReview(wordId, btn) {
-      state.statusMap[wordId] = 'review';
-      saveState();
-      updateHeaderStats();
-      btn.textContent = "✓ 已加入需複習";
-      btn.disabled = true;
-      btn.className = "px-2.5 py-1 rounded-lg bg-slate-400 text-white font-bold";
-    }
+    // Table View
+    function renderTable() {
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      const rFilter = $("tableRoundFilter").value;
+      const sFilter = $("tableStatusFilter").value;
 
-    function nextQuizQuestion() {
-      quizState.index += 1;
-      quizState.answered = false;
-      renderQuizQuestion();
-    }
+      const filtered = allWords.filter((w) => {
+        if (rFilter !== "all" && w.round !== Number(rFilter)) return false;
+        const st = progress[w.id] || "none";
+        if (sFilter !== "all" && st !== sFilter) return false;
+        if (!q) return true;
+        return (
+          String(w.id) === q ||
+          padId(w.id).includes(q) ||
+          w.word.toLowerCase().includes(q) ||
+          w.meaning.toLowerCase().includes(q)
+        );
+      });
 
-    function renderQuizResult() {
-      const container = document.getElementById('quiz-container');
-      const pct = Math.round((quizState.score / quizState.questions.length) * 100);
-      container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm animate-fade-in">
-          <div class="text-4xl mb-2">${pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '💪'}</div>
-          <h3 class="text-xl font-extrabold text-slate-900">測驗完成！得分：${quizState.score} / ${quizState.questions.length}（${pct}%）</h3>
-          ${quizState.missed.length > 0 ? `
-            <div class="mt-5 text-left bg-rose-50 border border-rose-100 rounded-xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-rose-800">本回合答錯單字 (${quizState.missed.length})：</span>
-                <button onclick="markAllMissedAsReview()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">一鍵全部標記「需複習」</button>
-              </div>
-              <ul class="space-y-1 text-xs text-rose-900">
-                ${quizState.missed.map(w => `<li>• <strong>${w.word}</strong> ${w.ipa} — ${w.meaning}</li>`).join('')}
-              </ul>
-            </div>
-          ` : `<p class="text-sm text-emerald-600 font-bold mt-2">太厲害了，全部答對！</p>`}
-          <div class="mt-6">
-            <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm">再測驗一次</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function markAllMissedAsReview() {
-      quizState.missed.forEach(w => { state.statusMap[w.id] = 'review'; });
-      saveState();
-      updateHeaderStats();
-      showToast(`已將 ${quizState.missed.length} 個錯題全部標記為「需複習」`, "success");
-    }
-
-    // =========================================================================
-    // 13. TAB 5: STRICT NON-DUPLICATE IMPORT & BACKUP
-    // =========================================================================
-    function fillSampleImport() {
-      const sample = [
-        {
-          id: "l2-026",
-          word: "alone",
-          level: 2,
-          day: 2,
-          ipa: "/əˈlon/",
-          pos: "adv./adj.",
-          derivatives: [{ w: "lonely", pos: "adj.", zh: "孤單的（心理感受）" }],
-          meaning: "單獨的；獨自地",
-          collocations: ["live alone (獨居)", "leave someone alone (別打擾某人)"],
-          confusable: "alone (客觀上獨自一人) vs. lonely (主觀上感到寂寞)。",
-          tags: ["易混淆字", "文法陷阱"],
-          sentence: "Although she lives alone in the city, she never feels lonely.",
-          sentenceZh: "雖然她獨自住在城市裡，但她從不覺得孤單。",
-          audioWord: "./audio/words/alone.mp3",
-          audioSentence: "./audio/sentences/alone_ex.mp3",
-          grammarPoints: [
-            { phrase: "lives alone", type: "易混淆辨析", title: "alone 表客觀狀態", explanation: "alone 在此當副詞修飾 live，單純表示「一個人住」，不帶負面情緒。" }
-          ],
-          svBreakdown: { subject: "she", verb: "feels", structure: "讓步子句 (Although...) + 主詞 (she) + 動詞 (feels) + 補語 (lonely)" }
-        }
-      ];
-      document.getElementById('import-json-input').value = JSON.stringify(sample, null, 2);
-    }
-
-    function handleImportNewWords() {
-      const raw = document.getElementById('import-json-input').value.trim();
-      const resultBox = document.getElementById('import-result-box');
-      if (!raw) {
-        showToast("請先貼上 JSON 單字資料", "warning");
-        return;
-      }
-
-      try {
-        const incoming = JSON.parse(raw);
-        if (!Array.isArray(incoming)) throw new Error("格式必須為 JSON 陣列 [...]");
-
-        const existingSet = new Set(state.words.map(w => w.word.trim().toLowerCase()));
-        const added = [];
-        const duplicates = [];
-
-        incoming.forEach(item => {
-          if (!item || !item.word) return;
-          const norm = item.word.trim().toLowerCase();
-          if (existingSet.has(norm)) {
-            duplicates.push(item.word);
-          } else {
-            existingSet.add(norm);
-            added.push({
-              ...item,
-              id: item.id || `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              level: item.level || 2,
-              day: item.day || 2
-            });
-          }
-        });
-
-        if (added.length > 0) {
-          state.words = [...state.words, ...added];
-          saveState();
-          updateHeaderStats();
-        }
-
-        resultBox.classList.remove('hidden');
-        resultBox.className = "mt-4 p-3.5 rounded-xl text-xs border " + (added.length > 0 ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900");
-        resultBox.innerHTML = `
-          <div class="font-bold mb-1">防重複檢查完成：</div>
-          <div>✅ 成功收錄全新單字：<strong>${added.length}</strong> 個</div>
-          ${duplicates.length > 0 ? `<div class="text-rose-700 mt-1">🚫 已自動攔截重複單字（${duplicates.length} 個）：${duplicates.join(', ')}</div>` : ''}
+      $("listCount").textContent = `符合 ${filtered.length} / ${allWords.length} 字`;
+      const tbody = $("wordTableBody");
+      const maxShow = 250;
+      const rows = filtered.slice(0, maxShow).map((w) => {
+        const st = progress[w.id];
+        const knownCls = st === "known" ? "btn-success" : "";
+        const revCls = st === "review" ? "btn-warn" : "";
+        return `
+          <tr>
+            <td><code>${padId(w.id)}</code></td>
+            <td>第 ${w.round} 回</td>
+            <td><strong>${escapeHtml(w.word)}</strong></td>
+            <td style="color:var(--muted);">${escapeHtml(w.phonetic)}</td>
+            <td>${w.pos ? `<span style="color:var(--primary);font-weight:700;">${escapeHtml(w.pos)}</span> ` : ""}${escapeHtml(w.meaning)}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-sm" onclick="speakText(${JSON.stringify(w.word)})" title="發音">🔊</button>
+              <button class="btn btn-sm ${revCls}" onclick="toggleTableStatus(${w.id}, 'review')" title="待複習">★</button>
+              <button class="btn btn-sm ${knownCls}" onclick="toggleTableStatus(${w.id}, 'known')" title="已熟記">✓</button>
+            </td>
+          </tr>
         `;
-        showToast(`成功匯入 ${added.length} 個新單字`, added.length > 0 ? "success" : "warning");
-      } catch (err) {
-        resultBox.classList.remove('hidden');
-        resultBox.className = "mt-4 p-3.5 rounded-xl text-xs border bg-rose-50 border-rose-200 text-rose-800";
-        resultBox.textContent = `JSON 解析失敗：${err.message}`;
-      }
+      }).join("");
+
+      const moreRow = filtered.length > maxShow
+        ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:14px;">目前顯示前 ${maxShow} 筆，請使用搜尋框或回目篩選查看其餘單字</td></tr>`
+        : "";
+      tbody.innerHTML = rows + moreRow;
     }
 
-    function exportBackup() {
-      const dataStr = JSON.stringify({
-        exportedAt: new Date().toISOString(),
-        words: state.words,
-        statusMap: state.statusMap,
-        srsMap: state.srsMap
-      }, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
+    window.toggleTableStatus = function (id, status) {
+      setWordStatus(id, status);
+      renderTable();
+      if (deck.length) {
+        const rWords = allWords.filter((w) => w.round === currentRound);
+        updateRoundMastery(rWords);
+        renderCard();
+      }
+    };
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + name));
+      if (name === "list") renderTable();
+      if (name === "rounds") renderRoundsDashboard();
+    }
+
+    // Event wiring
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.onclick = () => switchTab(b.dataset.tab);
+    });
+
+    $("flashcard").onclick = () => {
+      isFlipped = !isFlipped;
+      renderCard();
+    };
+    $("roundSelect").onchange = (e) => {
+      currentRound = Number(e.target.value);
+      buildDeck();
+      renderRoundsDashboard();
+    };
+    $("filterMode").onchange = buildDeck;
+    $("cardDirection").onchange = () => {
+      isFlipped = false;
+      renderCard();
+    };
+    $("prevBtn").onclick = () => {
+      if (!deck.length) return;
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      isFlipped = false;
+      renderCard();
+    };
+    $("nextBtn").onclick = () => {
+      if (!deck.length) return;
+      currentIndex = (currentIndex + 1) % deck.length;
+      isFlipped = false;
+      renderCard();
+    };
+    $("shuffleBtn").onclick = () => {
+      deck = shuffleArray(deck);
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+    };
+    $("speakBtn").onclick = () => {
+      if (deck.length) speakText(deck[currentIndex].word);
+    };
+    $("autoNextBtn").onclick = () => {
+      autoNext = !autoNext;
+      $("autoNextBtn").textContent = `自動切卡：${autoNext ? "開" : "關"}`;
+    };
+    $("markKnownBtn").onclick = () => markCurrent("known");
+    $("markReviewBtn").onclick = () => markCurrent("review");
+
+    $("startQuizBtn").onclick = startQuiz;
+    $("searchInput").oninput = renderTable;
+    $("tableRoundFilter").onchange = renderTable;
+    $("tableStatusFilter").onchange = renderTable;
+
+    $("resetProgressBtn").onclick = () => {
+      if (!confirm("確定要清除全部 54 回的學習紀錄嗎？")) return;
+      progress = {};
+      localStorage.removeItem(STORAGE_KEY);
+      buildDeck();
+      renderRoundsDashboard();
+      renderTable();
+    };
+
+    $("exportProgressBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = `gsat-2028-vocab-backup-${getTodayStr()}.json`;
+      a.download = "level2-vocab-progress.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("備份檔已下載", "success");
-    }
+    };
 
-    function importBackup(event) {
-      const file = event.target.files[0];
+    $("importProgressInput").onchange = (e) => {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.words)) state.words = parsed.words;
-          if (parsed.statusMap) state.statusMap = parsed.statusMap;
-          if (parsed.srsMap) state.srsMap = parsed.srsMap;
-          saveState();
-          renderCurrentTab();
-          showToast("學習進度已成功還原！", "success");
-        } catch (err) {
-          showToast("備份檔格式錯誤，無法還原", "error");
+          const imported = JSON.parse(reader.result);
+          if (imported && typeof imported === "object") {
+            progress = imported;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            buildDeck();
+            renderRoundsDashboard();
+            renderTable();
+            alert("學習紀錄已成功匯入！");
+          }
+        } catch (_) {
+          alert("檔案格式錯誤，請選擇先前匯出的 JSON 紀錄檔。");
         }
       };
       reader.readAsText(file);
-    }
+    };
 
-    // =========================================================================
-    // 14. INITIALIZATION
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      updateCountdown();
-      setAudioRate(state.audioRate);
-      setTonightLimit(state.tonightLimit);
-      updateGlobalToggleButtons();
-      updateHeaderStats();
-      renderTonightReview();
-
-      // Preload speechSynthesis voices on browsers that load async
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
+    // Touch swipe support for mobile flashcards
+    let touchStartX = 0;
+    let touchStartY = 0;
+    $("cardScene").addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    $("cardScene").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) $("nextBtn").click();
+        else $("prevBtn").click();
       }
+    }, { passive: true });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      const studyActive = $("tab-study").classList.contains("active");
+      if (!studyActive) return;
+      if (e.code === "Space") { e.preventDefault(); isFlipped = !isFlipped; renderCard(); }
+      else if (e.code === "ArrowRight") $("nextBtn").click();
+      else if (e.code === "ArrowLeft") $("prevBtn").click();
+      else if (e.key.toLowerCase() === "s") $("speakBtn").click();
+      else if (e.key === "1") markCurrent("review");
+      else if (e.key === "2") markCurrent("known");
     });
+
+    loadWords();
   </script>
 </body>
 </html>

@@ -23,246 +23,344 @@
   </script>
   <style>
     /* 3D Flashcard Flip Utilities */
-    .perspective-1000 {
-      perspective: 1000px;
-    }
-    .transform-style-3d {
-      transform-style: preserve-3d;
-    }
-    .backface-hidden {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .rotate-y-180 {
-      transform: rotateY(180deg);
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    /* Token hover & grammar underline */
-    .token-btn {
-      transition: all 0.15s ease;
-    }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Interactive Sentence Token & Grammar Highlight */
+    .token-btn { transition: all 0.15s ease; }
     .token-grammar {
       text-decoration: underline;
       text-decoration-style: wavy;
       text-decoration-color: #6366f1;
       text-underline-offset: 4px;
     }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Print Styles for All Words Table */
+    @media print {
+      header, nav, footer, .no-print, #toast-container, #word-detail-modal {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #000000 !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #tab-all-words { display: block !important; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { border: 1px solid #cbd5e1 !important; padding: 6px 8px !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Toast Notification Container (Replaces alert/confirm) -->
+  <!-- Toast Notification Container (No alert/confirm) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Top Dashboard Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
-      <!-- Row 1: Title, Countdown, Speed Selector -->
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-            學
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+      <!-- Row 1: Brand + Quick All-Words Link + Countdown + Speed Selector -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <a href="#today" class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0 hover:bg-indigo-700 transition">
+              學
+            </a>
+            <div>
+              <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                2028 學測英文前標衝刺單字庫
+              </h1>
+              <p class="text-xs text-slate-500">
+                國中會考打底 → 學測高頻核心｜每日 20 字穩步累積
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
-              2028 學測英文前標衝刺單字庫
-            </h1>
-            <p class="text-xs text-slate-500">
-              國中會考打底 → 學測高頻核心｜每日 20 字穩步累積
-            </p>
-          </div>
+          <!-- Mobile Quick Link to All Words -->
+          <a href="#all-words" class="lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold shrink-0 transition">
+            <span>📑 所有單字</span>
+            <span class="all-words-count-text bg-indigo-600 text-white px-1.5 py-0.2 rounded-full text-[10px]">20</span>
+          </a>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Desktop Prominent Quick Link to All Words -->
+          <a href="#all-words" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold transition shadow-sm">
+            <span>📑 查看所有單字</span>
+            <span class="all-words-count-text bg-indigo-600 text-white px-1.5 py-0.5 rounded-full text-[11px] leading-none">20</span>
+          </a>
+
           <!-- Countdown Badge -->
-          <div class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          <div class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold">
             <span>⏳</span>
             <span>距 2027/12/31 剩</span>
             <span id="countdown-days" class="text-amber-600 font-extrabold text-sm sm:text-base">--</span>
             <span>天</span>
           </div>
 
-          <!-- Global Audio Speed Selector -->
+          <!-- Global Speech Speed Selector -->
           <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="語音播放速度">
             <span class="text-xs text-slate-500 px-2 hidden sm:inline">語速</span>
-            <button data-speed="0.75" class="speed-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors text-slate-600 hover:text-slate-900">
-              0.75x 慢
-            </button>
-            <button data-speed="1.0" class="speed-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors bg-white text-indigo-700 shadow-sm">
-              1.0x 正常
-            </button>
-            <button data-speed="1.25" class="speed-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors text-slate-600 hover:text-slate-900">
-              1.25x 快
-            </button>
+            <button data-speed="0.75" class="speed-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors text-slate-600 hover:text-slate-900">0.75x 慢</button>
+            <button data-speed="1.0" class="speed-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors bg-white text-indigo-700 shadow-sm">1.0x 正常</button>
+            <button data-speed="1.25" class="speed-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors text-slate-600 hover:text-slate-900">1.25x 快</button>
           </div>
         </div>
       </div>
 
-      <!-- Row 2: Total Progress Bar -->
-      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-        <div class="flex items-center justify-between sm:justify-start gap-2 text-xs sm:text-sm font-medium text-slate-700 shrink-0">
-          <span>總學習進度：</span>
+      <!-- Row 2: Overall Progress Bar + Direct Link to All Words -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+        <div class="flex flex-wrap items-center justify-between md:justify-start gap-2 text-xs sm:text-sm font-medium text-slate-700 shrink-0">
+          <span>總進度：</span>
           <span id="global-progress-text" class="font-bold text-emerald-600">已學會 0 / 20</span>
-          <span class="text-slate-400">|</span>
+          <span class="text-slate-300">|</span>
           <label class="inline-flex items-center gap-1 text-xs text-slate-500">
-            終極目標
-            <input id="target-goal-input" type="number" min="20" max="10000" step="100" value="4000"
+            目標
+            <input id="target-goal-input" type="number" min="20" max="10000" step="100" value="2000"
               class="w-16 px-1.5 py-0.5 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-400 text-center" />
             字
           </label>
         </div>
+
         <div class="flex-1 flex items-center gap-2">
           <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
             <div id="global-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
           <span id="global-progress-pct" class="text-xs font-bold text-slate-600 w-10 text-right">0%</span>
         </div>
+
+        <!-- Clickable Link right next to Dashboard total progress bar -->
+        <a href="#all-words" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline shrink-0 inline-flex items-center gap-1">
+          查看單字庫全部單字 →
+        </a>
       </div>
 
-      <!-- Row 3: Navigation Tabs -->
+      <!-- Row 3: Hash-Routed Navigation Tabs -->
       <nav class="mt-3 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1" aria-label="主要導覽">
-        <button data-tab="tonight" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+        <a href="#today" data-tab="today" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
           🌙 今晚複習專區
-        </button>
-        <button data-tab="bank" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+        </a>
+        <a href="#all-words" data-tab="all-words" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
+          <span>📑 所有單字總覽</span>
+          <span class="all-words-count-text px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-600 text-white">20</span>
+        </a>
+        <a href="#library" data-tab="library" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
           📚 互動單字庫
-        </button>
-        <button data-tab="srs" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5">
-          <span>🃏 閃卡 & SRS 複習</span>
+        </a>
+        <a href="#flashcards" data-tab="flashcards" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
+          <span>🃏 閃卡 & SRS</span>
           <span id="srs-due-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white hidden">0</span>
-        </button>
-        <button data-tab="quiz" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+        </a>
+        <a href="#quiz" data-tab="quiz" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
           📝 隨堂小測驗
-        </button>
-        <button data-tab="import" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
-          📥 字庫匯入與防重複
-        </button>
+        </a>
+        <a href="#manage" data-tab="manage" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+          📥 字庫管理與防重複
+        </a>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content Area -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
 
-    <!-- ==================== TAB 1: 今晚複習專區 ==================== -->
-    <section id="tab-tonight" class="tab-panel space-y-5">
-      <!-- Tonight Control Banner -->
+    <!-- ==================== TAB 1: 今晚複習專區 (#today) ==================== -->
+    <section id="tab-today" class="tab-panel space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-lg font-bold text-slate-900">🌙 今晚複習專區</h2>
-              <select id="tonight-day-select" class="text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-400">
-                <!-- Populated dynamically -->
-              </select>
+              <select id="today-day-select" class="text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-400"></select>
+              <a href="#all-words" class="text-xs font-semibold text-indigo-600 hover:underline ml-1">查看全部單字總表 →</a>
             </div>
             <p class="text-xs text-slate-500 mt-1">
-              點擊例句中任何單字可查音標與中文；點擊<span class="token-grammar font-medium text-indigo-700 mx-1">底線文法字</span>可看學測文法解析！
+              點擊例句中任何單字可查音標與中文；點擊<span class="token-grammar font-medium text-indigo-700 mx-1">波浪底線文法字</span>可看學測文法解析！
             </p>
           </div>
-          <!-- Tonight Progress -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 min-w-[200px]">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 min-w-[210px]">
             <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
               <span class="text-slate-600">今晚完成度（已學會）</span>
-              <span id="tonight-progress-text" class="text-emerald-600 font-bold">0 / 20</span>
+              <span id="today-progress-text" class="text-emerald-600 font-bold">0 / 20</span>
             </div>
             <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div id="tonight-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div id="today-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
         <!-- Self-Test Mode Toggles -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">自測模式：</span>
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">全域自測：</span>
           <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition">
-            <input type="checkbox" id="toggle-selftest-tonight" class="w-4 h-4 accent-indigo-600 rounded" />
+            <input type="checkbox" id="toggle-selftest-today" class="w-4 h-4 accent-indigo-600 rounded" />
             <span>🙈 自測模式（只顯示英文單字）</span>
           </label>
           <label class="inline-flex items-center gap-2 cursor-pointer bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition">
-            <input type="checkbox" id="toggle-listening-tonight" class="w-4 h-4 accent-indigo-600 rounded" />
+            <input type="checkbox" id="toggle-listening-today" class="w-4 h-4 accent-indigo-600 rounded" />
             <span>🎧 純聽力自測（隱藏英文，只播語音）</span>
           </label>
         </div>
       </div>
 
-      <!-- Tonight Word Cards List -->
-      <div id="tonight-cards-container" class="space-y-4"></div>
+      <div id="today-cards-container" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 2: 互動單字庫 ==================== -->
-    <section id="tab-bank" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+    <!-- ==================== TAB 2: 所有單字總覽 (#all-words) ==================== -->
+    <section id="tab-all-words" class="tab-panel hidden space-y-5">
+      <!-- Header & Action Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4 no-print">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <h2 class="text-lg font-bold text-slate-900">📚 互動單字庫（累積字庫）</h2>
-          <!-- Search Bar -->
-          <div class="relative w-full md:w-72">
-            <input id="bank-search-input" type="text" placeholder="搜尋英文單字、中文或搭配詞..."
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📑 所有單字總覽</span>
+              <span class="all-words-count-text text-xs font-bold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">20</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              完整列出單字庫中收錄的每一個單字，支援 A–Z 快速跳轉、即時搜尋、排序與點開例句文法詳情。
+            </p>
+          </div>
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-copy-all-link" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
+              🔗 複製所有單字連結
+            </button>
+            <button id="btn-copy-plain-list" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition active:scale-95">
+              📋 複製純文字單字表
+            </button>
+            <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition active:scale-95">
+              🖨️ 列印單字總表
+            </button>
+          </div>
+        </div>
+
+        <!-- Search + Sort Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="md:col-span-2 relative">
+            <input id="all-search-input" type="text" placeholder="即時搜尋英文單字、中文意思或標籤..."
               class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white" />
             <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
           </div>
+          <div>
+            <select id="all-sort-select" class="w-full py-2 px-3 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="order">排序：依加入順序 (Day / ID)</option>
+              <option value="az">排序：依字母 A → Z</option>
+              <option value="za">排序：依字母 Z → A</option>
+              <option value="status">排序：依學習狀態（需複習優先）</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Status Filter Pills -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-slate-500">狀態篩選：</span>
-          <button data-status="all" class="status-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">全部</button>
-          <button data-status="review" class="status-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">⚠️ 需複習</button>
-          <button data-status="mastered" class="status-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">✅ 已學會</button>
-          <button data-status="unmarked" class="status-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">⬜ 未標記</button>
+        <!-- Status Summary Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="all-status-pills">
+          <!-- Populated dynamically -->
         </div>
 
-        <!-- Tag Filter Pills -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-slate-500">主題標籤：</span>
-          <div id="bank-tag-filters" class="flex flex-wrap gap-1.5">
+        <!-- A-Z Quick Jump Filter Bar -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">A–Z 首字母快速跳轉</div>
+          <div id="all-az-bar" class="flex flex-wrap gap-1">
             <!-- Populated dynamically -->
           </div>
         </div>
+      </div>
 
-        <!-- Self-Test Toggles (Synced) -->
+      <!-- Print Title (visible only when printing) -->
+      <div class="hidden print:block mb-4">
+        <h2 class="text-xl font-bold">2028 學測英文前標衝刺單字庫 — 所有單字總表</h2>
+      </div>
+
+      <!-- Scannable Table / Responsive List -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <th class="py-3 px-3 sm:px-4 w-16">Day</th>
+                <th class="py-3 px-3 sm:px-4">英文單字 & 音標</th>
+                <th class="py-3 px-3 sm:px-4 hidden sm:table-cell">詞性</th>
+                <th class="py-3 px-3 sm:px-4">中文意思 & 標籤</th>
+                <th class="py-3 px-3 sm:px-4 text-center no-print">學習狀態</th>
+                <th class="py-3 px-3 sm:px-4 text-right no-print">詳情</th>
+              </tr>
+            </thead>
+            <tbody id="all-words-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 互動單字庫 (#library) ==================== -->
+    <section id="tab-library" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <h2 class="text-lg font-bold text-slate-900">📚 互動單字庫（完整卡片檢視）</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="lib-day-select" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+              <option value="all">全部天數</option>
+            </select>
+            <div class="relative w-full sm:w-64">
+              <input id="lib-search-input" type="text" placeholder="搜尋單字、中文或搭配詞..."
+                class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white" />
+              <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500">狀態篩選：</span>
+          <button data-status="all" class="lib-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">全部</button>
+          <button data-status="review" class="lib-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">⚠️ 需複習</button>
+          <button data-status="mastered" class="lib-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">✅ 已學會</button>
+          <button data-status="unmarked" class="lib-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">⬜ 未標記</button>
+        </div>
+
+        <!-- Tag Filter -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500">主題標籤：</span>
+          <div id="lib-tag-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Self-Test Toggles -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
             <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium">
-              <input type="checkbox" id="toggle-selftest-bank" class="w-4 h-4 accent-indigo-600 rounded" />
+              <input type="checkbox" id="toggle-selftest-lib" class="w-4 h-4 accent-indigo-600 rounded" />
               <span>🙈 自測模式</span>
             </label>
             <label class="inline-flex items-center gap-2 cursor-pointer bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium">
-              <input type="checkbox" id="toggle-listening-bank" class="w-4 h-4 accent-indigo-600 rounded" />
+              <input type="checkbox" id="toggle-listening-lib" class="w-4 h-4 accent-indigo-600 rounded" />
               <span>🎧 純聽力自測</span>
             </label>
           </div>
-          <span id="bank-count-label" class="text-xs font-semibold text-slate-500">顯示 0 個單字</span>
+          <span id="lib-count-label" class="text-xs font-semibold text-slate-500">顯示 0 個單字</span>
         </div>
       </div>
 
-      <div id="bank-cards-container" class="space-y-4"></div>
+      <div id="lib-cards-container" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 3: 閃卡 & SRS 複習 ==================== -->
-    <section id="tab-srs" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- ==================== TAB 4: 閃卡 & SRS (#flashcards) ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">🃏 閃卡 & SRS 間隔重複複習</h2>
+          <h2 class="text-lg font-bold text-slate-900">🃏 3D 翻卡 & SM-2 間隔重複複習</h2>
           <p class="text-xs text-slate-500 mt-1">
-            根據 SM-2 間隔重複演算法，自動安排今天該複習的單字，幫助大腦將短期記憶轉為長期記憶。
+            依記憶熟練度自動排程下次複習日期，有效對抗遺忘曲線。
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="inline-flex items-center gap-2 cursor-pointer bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2 rounded-xl text-xs font-bold">
+            <input type="checkbox" id="toggle-srs-listening" class="w-4 h-4 accent-indigo-600 rounded" />
+            <span>🎧 純聽力閃卡</span>
+          </label>
           <select id="srs-mode-select" class="text-xs sm:text-sm font-semibold bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
             <option value="due">今日到期 SRS 佇列</option>
             <option value="review">只複習「需複習」單字</option>
@@ -271,26 +369,20 @@
         </div>
       </div>
 
-      <!-- Flashcard Stage -->
-      <div id="srs-stage" class="max-w-2xl mx-auto">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="srs-stage" class="max-w-2xl mx-auto"></div>
     </section>
 
-    <!-- ==================== TAB 4: 隨堂小測驗 ==================== -->
+    <!-- ==================== TAB 5: 隨堂小測驗 (#quiz) ==================== -->
     <section id="tab-quiz" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">📝 隨堂四選一小測驗</h2>
-            <p class="text-xs text-slate-500 mt-1">
-              系統會優先挑選「易混淆字」作為干擾選項；答錯的單字將自動標記為「⚠️ 需複習」。
-            </p>
-          </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">📝 隨堂四選一小測驗</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            系統優先挑選「易混淆字」作為干擾選項；答錯的單字將自動標記為「⚠️ 需複習」。
+          </p>
         </div>
 
-        <!-- Quiz Config -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">測驗模式</label>
             <select id="quiz-mode-select" class="w-full text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
@@ -315,73 +407,81 @@
         </div>
       </div>
 
-      <!-- Quiz Active Container -->
       <div id="quiz-container" class="max-w-2xl mx-auto"></div>
     </section>
 
-    <!-- ==================== TAB 5: 字庫匯入與防重複 ==================== -->
-    <section id="tab-import" class="tab-panel hidden space-y-5">
+    <!-- ==================== TAB 6: 字庫管理與防重複 (#manage) ==================== -->
+    <section id="tab-manage" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Import Panel -->
+        <!-- Single Word Add Form -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">📥 匯入每日新單字（嚴格防重複）</h2>
+            <h2 class="text-lg font-bold text-slate-900">➕ 新增單一單字（自動檢查重複）</h2>
+            <p class="text-xs text-slate-500 mt-1">手動補充課堂或考卷上遇到的新單字，重複字會自動阻擋。</p>
+          </div>
+          <form id="add-single-word-form" class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="sw-word" type="text" required placeholder="英文單字 * (如: achieve)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <input id="sw-phonetic" type="text" placeholder="音標 (如: /əˈtʃiːv/)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <input id="sw-pos" type="text" placeholder="詞性 (如: v.)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <input id="sw-meaning" type="text" required placeholder="中文意思 *" class="col-span-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+            <input id="sw-derivatives" type="text" placeholder="常見詞性變化 (如: achievement n. 成就)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <input id="sw-example" type="text" placeholder="英文例句" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <input id="sw-exampleZh" type="text" placeholder="例句中文翻譯" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="sw-day" type="number" min="1" value="2" placeholder="Day 編號" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              <input id="sw-tags" type="text" placeholder="標籤 (逗號分隔)" value="自訂單字" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition">
+              ➕ 檢查重複並加入單字庫
+            </button>
+          </form>
+        </div>
+
+        <!-- Bulk JSON Import -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">📥 批次匯入每日新單字 JSON</h2>
             <p class="text-xs text-slate-500 mt-1">
-              貼上新一批單字 JSON 陣列。系統會自動不分大小寫比對現有字庫，<strong>嚴格阻擋任何重複單字</strong>。
+              貼上 JSON 陣列，系統會不分大小寫比對現有字庫，<strong>嚴格阻擋任何重複單字</strong>並列出報告。
             </p>
           </div>
 
-          <textarea id="import-json-textarea" rows="10" placeholder='[
-  {
-    "day": 2,
-    "word": "benefit",
-    "ipa": "/ˈben.ɪ.fɪt/",
-    "pos": "n. / v.",
-    "derivatives": "beneficial (adj. 有益的)",
-    "meaning": "好處、利益；使受益",
-    "collocations": [{"en": "benefit from", "zh": "從…中受益"}],
-    "example": "Students can benefit from reading every day.",
-    "exampleZh": "學生可以從每天閱讀中受益。",
-    "tags": ["學測高頻", "核心搭配詞"]
-  }
-]' class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+          <textarea id="import-json-textarea" rows="8" placeholder='[{"day":2,"word":"achieve","phonetic":"/əˈtʃiːv/","pos":"v.","meaning":"達成、實現","example":"Work hard to achieve your goal.","exampleZh":"努力達成你的目標。","tags":["學測必考"]}]'
+            class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
 
           <div class="flex flex-wrap gap-2">
             <button id="validate-import-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow-sm transition">
               🔍 檢查重複並匯入
             </button>
             <button id="load-sample-json-btn" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">
-              📋 載入 Day 2 範例格式
+              📋 載入 Day 2 範例
             </button>
           </div>
-
           <div id="import-result-box" class="hidden rounded-xl p-3 text-xs space-y-1"></div>
         </div>
+      </div>
 
-        <!-- Backup & Export Panel -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">💾 學習進度備份與還原</h2>
-            <p class="text-xs text-slate-500 mt-1">
-              所有勾選狀態、SRS 複習排程與匯入的單字都儲存在瀏覽器本機（localStorage）。換手機或電腦時可匯出備份檔。
-            </p>
+      <!-- Backup, Export & Audio Info -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-slate-900">💾 學習進度備份與重置</h3>
+          <div class="flex flex-wrap gap-4 text-xs text-slate-600">
+            <span>總單字：<strong id="stat-total-words" class="text-slate-900">20</strong></span>
+            <span>已學會：<strong id="stat-mastered-words" class="text-emerald-600">0</strong></span>
+            <span>需複習：<strong id="stat-review-words" class="text-amber-600">0</strong></span>
           </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs text-slate-600">
-            <div class="flex justify-between"><span>目前總收錄單字數：</span><strong id="stat-total-words" class="text-slate-900">20</strong></div>
-            <div class="flex justify-between"><span>已學會單字數：</span><strong id="stat-mastered-words" class="text-emerald-600">0</strong></div>
-            <div class="flex justify-between"><span>需複習單字數：</span><strong id="stat-review-words" class="text-amber-600">0</strong></div>
-          </div>
-
           <div class="flex flex-wrap gap-2">
-            <button id="export-data-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm transition">
+            <button id="export-data-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition">
               ⬇️ 匯出完整進度 JSON
             </button>
-            <button id="reset-progress-btn" class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold rounded-xl transition">
+            <button id="reset-progress-btn" class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold rounded-xl transition">
               🗑️ 重置學習狀態
             </button>
           </div>
-
           <div id="reset-confirm-box" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-800 space-y-2">
             <p class="font-bold">確定要清空所有「已學會 / 需複習」與 SRS 紀錄嗎？（內建單字不會刪除）</p>
             <div class="flex gap-2">
@@ -389,24 +489,34 @@
               <button id="confirm-reset-no" class="px-3 py-1 bg-white border border-rose-300 text-rose-700 font-semibold rounded-lg">取消</button>
             </div>
           </div>
-
-          <!-- GitHub Pages Audio Tip -->
-          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-900 space-y-1.5">
-            <p class="font-bold">🎙️ GitHub Pages 預錄高品質音檔說明</p>
-            <p class="leading-relaxed">
-              本系統優先讀取 <code class="bg-white px-1 py-0.5 rounded border border-indigo-200">audio/day01/單字_word.mp3</code> 與 <code class="bg-white px-1 py-0.5 rounded border border-indigo-200">audio/day01/單字_sent.mp3</code>。若尚未上傳 MP3，會自動無縫切換至高音質 Web Speech 英語發音，並完整支援 0.75x / 1.0x / 1.25x 語速調整。
-            </p>
-          </div>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-900 space-y-1.5">
+          <p class="font-bold">🎙️ 雙軌語音引擎（GitHub 預錄 MP3 + Web Speech 備援）</p>
+          <p class="leading-relaxed">
+            播放時優先讀取 <code class="bg-white px-1 py-0.5 rounded border border-indigo-200">audio/words/{word}.mp3</code> 與 <code class="bg-white px-1 py-0.5 rounded border border-indigo-200">audio/sentences/{id}.mp3</code>。若尚未上傳 MP3，會自動無縫切換至高音質英語發音，完整支援 0.75x / 1.0x / 1.25x 語速。
+          </p>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- Word Detail Modal (Opened from All Words Overview) -->
+  <div id="word-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900">📖 單字詳情與例句文法解析</h3>
+        <button id="close-modal-btn" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center transition">✕</button>
+      </div>
+      <div id="word-detail-modal-body" class="p-4 sm:p-5 overflow-y-auto"></div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white py-4 mt-8">
-    <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-400">
-      2028 學測英文前標衝刺單字庫｜專為台灣高中生打造・每天 20 字，堅持到 2027/12/31！
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>2028 學測英文前標衝刺單字庫｜每天 20 字，堅持到 2027/12/31！</span>
+      <a href="#all-words" class="text-indigo-500 hover:text-indigo-700 font-semibold hover:underline">📑 快速前往：所有單字總覽</a>
     </div>
   </footer>
 
@@ -414,7 +524,7 @@
   <script>
     /**
      * ============================================================================
-     * 1. AUDIO PLAYER UTILITY (Pre-recorded MP3 primary + Web Speech API fallback)
+     * 1. DUAL-TRACK AUDIO ENGINE (Pre-recorded MP3 primary + Web Speech fallback)
      * ============================================================================
      */
     const AudioPlayer = {
@@ -439,9 +549,6 @@
         }
       },
 
-      /**
-       * Attempts to play pre-recorded MP3 first. If unavailable/404, falls back to Web Speech API.
-       */
       play(text, audioPath = null) {
         this.stopAll();
         if (audioPath) {
@@ -449,17 +556,11 @@
             const audio = new Audio(audioPath);
             audio.playbackRate = this.speed;
             this.currentAudio = audio;
-
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-              playPromise.catch(() => {
-                // MP3 not found or blocked -> seamless fallback to TTS
-                this.speakTTS(text);
-              });
+            const p = audio.play();
+            if (p !== undefined) {
+              p.catch(() => this.speakTTS(text));
             }
-            audio.onerror = () => {
-              this.speakTTS(text);
-            };
+            audio.onerror = () => this.speakTTS(text);
             return;
           } catch (e) {
             this.speakTTS(text);
@@ -471,696 +572,547 @@
 
       speakTTS(text) {
         if (!('speechSynthesis' in window)) {
-          showToast('您的瀏覽器不支援語音播放功能', 'warning');
+          showToast('瀏覽器不支援語音播放', 'warning');
           return;
         }
         try {
           window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = 'en-US';
-          utterance.rate = this.speed;
-
-          // Prefer high-quality en-US voice if available
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = this.speed;
           const voices = window.speechSynthesis.getVoices();
           const preferred =
             voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural'))) ||
             voices.find(v => v.lang === 'en-US') ||
             voices.find(v => v.lang.startsWith('en'));
-          if (preferred) utterance.voice = preferred;
-
-          window.speechSynthesis.speak(utterance);
+          if (preferred) u.voice = preferred;
+          window.speechSynthesis.speak(u);
         } catch (err) {
           console.error('TTS error:', err);
         }
       }
     };
-
-    // Preload voices on browsers that load them asynchronously
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     /**
      * ============================================================================
-     * 2. INITIAL DAY-1 DATASET (20 Strictly Non-Duplicate Starter Words)
-     *    Includes full IPA, derivatives, collocations, GSAT examples, and
-     *    word-by-word interactive tokens + grammar structure explanations.
+     * 2. COMPLETE DAY 1 DATASET (20 High-Frequency CAP/GSAT + Confusable Words)
      * ============================================================================
      */
     const INITIAL_WORDS = [
       {
-        id: 'w_affect',
-        day: 1,
-        word: 'affect',
-        ipa: '/əˈfekt/',
-        pos: 'v. (及物動詞)',
-        derivatives: 'affection (n. 喜愛、感情) / affected (adj. 受影響的)',
-        meaning: '影響；使改變（注意：affect 幾乎都當「動詞」用！）',
-        confusableNote: '【易混淆字辨析】affect (v. 影響) vs. effect (n. 效果、影響)。口訣：A (Action 動作→動詞) affect；E (End 結果→名詞) effect。',
-        collocations: [
-          { en: 'deeply affect', zh: '深深影響' },
-          { en: 'affect one’s health', zh: '影響某人的健康' },
-          { en: 'be affected by', zh: '受到…的影響' }
-        ],
+        id: 'd1_01', day: 1, word: 'affect', phonetic: '/əˈfekt/', pos: 'v.',
+        derivatives: 'affection (n. 喜愛) / affected (adj. 受影響的)',
+        meaning: '影響；使改變（幾乎都當「動詞」用）',
+        confusable: 'affect (v. 影響) vs. effect (n. 效果、影響)。口訣：A (Action 動作→動詞) affect；E (End 結果→名詞) effect。',
+        collocations: [{ en: 'seriously affect', zh: '嚴重影響' }, { en: 'be affected by', zh: '受到…影響' }],
+        tags: ['國中會考', '易混淆字', '學測必考'],
         example: 'Lack of sleep can seriously affect your memory during exams.',
         exampleZh: '睡眠不足會嚴重影響你在考試期間的記憶力。',
-        tags: ['國中會考', '易混淆字', '學測高頻'],
-        audioWord: 'audio/day01/affect_word.mp3',
-        audioSent: 'audio/day01/affect_sent.mp3',
-        tokens: [
-          { text: 'Lack', ipa: '/læk/', pos: 'n.', zh: '缺乏' },
-          { text: 'of', ipa: '/əv/', pos: 'prep.', zh: '…的', grammarNote: '【介系詞結構】lack of + 名詞 =「缺乏…」。這裡 Lack of sleep 整個片語當作本句的主詞（S）。' },
-          { text: 'sleep', ipa: '/sliːp/', pos: 'n.', zh: '睡眠' },
-          { text: 'can', ipa: '/kæn/', pos: 'aux.', zh: '能夠、會', grammarNote: '【助動詞】can 後面必須接「原形動詞」（affect），中間可插入副詞 seriously 修飾動詞。' },
-          { text: 'seriously', ipa: '/ˈsɪr.i.əs.li/', pos: 'adv.', zh: '嚴重地' },
-          { text: 'affect', ipa: '/əˈfekt/', pos: 'v.', zh: '影響（本課核心字）', grammarNote: '【及物動詞】affect 直接接受詞 your memory，不需要加介系詞（不可寫 affect on）。' },
-          { text: 'your', ipa: '/jʊr/', pos: 'pron.', zh: '你的' },
-          { text: 'memory', ipa: '/ˈmem.ər.i/', pos: 'n.', zh: '記憶力' },
-          { text: 'during', ipa: '/ˈdʊr.ɪŋ/', pos: 'prep.', zh: '在…期間', grammarNote: '【介系詞辨析】during 是介系詞，後面接「名詞（exams）」；若要接「主詞+動詞」的子句，則要用連接詞 while。' },
-          { text: 'exams.', ipa: '/ɪɡˈzæmz/', pos: 'n.', zh: '考試' }
+        audioWord: 'audio/words/affect.mp3', audioSentence: 'audio/sentences/d1_01.mp3',
+        sentenceTokens: [
+          { text: 'Lack', ipa: '/læk/', zh: '缺乏' },
+          { text: 'of', ipa: '/əv/', zh: '…的', grammarNote: '【名詞片語主詞】Lack of sleep（睡眠不足）整個片語當作本句的主詞。' },
+          { text: 'sleep', ipa: '/sliːp/', zh: '睡眠' },
+          { text: 'can', ipa: '/kæn/', zh: '會、能夠', grammarNote: '【助動詞】can 後面必須接原形動詞 affect，中間可插入副詞 seriously。' },
+          { text: 'seriously', ipa: '/ˈsɪr.i.əs.li/', zh: '嚴重地' },
+          { text: 'affect', ipa: '/əˈfekt/', zh: '影響', grammarNote: '【及物動詞】affect 直接接受詞 your memory，不可加介系詞 on。' },
+          { text: 'your', ipa: '/jʊr/', zh: '你的' },
+          { text: 'memory', ipa: '/ˈmem.ər.i/', zh: '記憶力' },
+          { text: 'during', ipa: '/ˈdʊr.ɪŋ/', zh: '在…期間', grammarNote: '【介系詞辨析】during 後面接「名詞 (exams)」；若要接完整子句（主詞+動詞），則改用 while。' },
+          { text: 'exams.', ipa: '/ɪɡˈzæmz/', zh: '考試' }
         ]
       },
       {
-        id: 'w_effect',
-        day: 1,
-        word: 'effect',
-        ipa: '/ɪˈfekt/',
-        pos: 'n. (名詞)',
+        id: 'd1_02', day: 1, word: 'effect', phonetic: '/ɪˈfekt/', pos: 'n.',
         derivatives: 'effective (adj. 有效的) / effectively (adv. 有效地)',
         meaning: '效果、影響、結果',
-        confusableNote: '【易混淆字辨析】effect 是「名詞」，常搭配動詞 have，寫成 have an effect on...（對…有影響），意思等於動詞 affect。',
-        collocations: [
-          { en: 'have an effect on', zh: '對…有影響' },
-          { en: 'side effect', zh: '副作用' },
-          { en: 'take effect', zh: '生效、起作用' }
-        ],
+        confusable: 'effect 是名詞，常與動詞 have 搭配寫成 have an effect on...，意思等於動詞 affect。',
+        collocations: [{ en: 'have an effect on', zh: '對…有影響' }, { en: 'side effect', zh: '副作用' }, { en: 'take effect', zh: '生效' }],
+        tags: ['國中會考', '易混淆字', '高頻搭配詞'],
         example: 'Regular exercise has a positive effect on both body and mind.',
         exampleZh: '規律運動對身心都有正面的影響。',
-        tags: ['國中會考', '易混淆字', '核心搭配詞'],
-        audioWord: 'audio/day01/effect_word.mp3',
-        audioSent: 'audio/day01/effect_sent.mp3',
-        tokens: [
-          { text: 'Regular', ipa: '/ˈreɡ.jə.lɚ/', pos: 'adj.', zh: '規律的' },
-          { text: 'exercise', ipa: '/ˈek.sɚ.saɪz/', pos: 'n.', zh: '運動' },
-          { text: 'has', ipa: '/hæz/', pos: 'v.', zh: '擁有、產生' },
-          { text: 'a', ipa: '/ə/', pos: 'art.', zh: '一個' },
-          { text: 'positive', ipa: '/ˈpɑː.zə.t̬ɪv/', pos: 'adj.', zh: '正面的、積極的' },
-          { text: 'effect', ipa: '/ɪˈfekt/', pos: 'n.', zh: '影響、效果' },
-          { text: 'on', ipa: '/ɑːn/', pos: 'prep.', zh: '在…之上／對…', grammarNote: '【必背搭配介系詞】have an effect / impact / influence + on + 受詞，表示「對…產生影響」，學測克漏字極常考介系詞 on！' },
-          { text: 'both', ipa: '/boʊθ/', pos: 'conj.', zh: '兩者都', grammarNote: '【對等連接詞】both A and B（A 與 B 兩者都），連接兩個對等的名詞 body 與 mind。' },
-          { text: 'body', ipa: '/ˈbɑː.di/', pos: 'n.', zh: '身體' },
-          { text: 'and', ipa: '/ænd/', pos: 'conj.', zh: '和' },
-          { text: 'mind.', ipa: '/maɪnd/', pos: 'n.', zh: '心靈、心智' }
+        audioWord: 'audio/words/effect.mp3', audioSentence: 'audio/sentences/d1_02.mp3',
+        sentenceTokens: [
+          { text: 'Regular', ipa: '/ˈreɡ.jə.lɚ/', zh: '規律的' },
+          { text: 'exercise', ipa: '/ˈek.sɚ.saɪz/', zh: '運動' },
+          { text: 'has', ipa: '/hæz/', zh: '擁有、產生' },
+          { text: 'a', ipa: '/ə/', zh: '一個' },
+          { text: 'positive', ipa: '/ˈpɑː.zə.t̬ɪv/', zh: '正面的' },
+          { text: 'effect', ipa: '/ɪˈfekt/', zh: '影響、效果' },
+          { text: 'on', ipa: '/ɑːn/', zh: '對…', grammarNote: '【學測必考介系詞】have an effect / impact / influence + on + 受詞 =「對…產生影響」。' },
+          { text: 'both', ipa: '/boʊθ/', zh: '兩者都', grammarNote: '【對等連接詞】both A and B 連接兩個對等名詞 body 與 mind。' },
+          { text: 'body', ipa: '/ˈbɑː.di/', zh: '身體' },
+          { text: 'and', ipa: '/ænd/', zh: '和' },
+          { text: 'mind.', ipa: '/maɪnd/', zh: '心靈' }
         ]
       },
       {
-        id: 'w_quiet',
-        day: 1,
-        word: 'quiet',
-        ipa: '/ˈkwaɪ.ət/',
-        pos: 'adj. (形容詞)',
+        id: 'd1_03', day: 1, word: 'quiet', phonetic: '/ˈkwaɪ.ət/', pos: 'adj.',
         derivatives: 'quietly (adv. 安靜地) / quietness (n. 寧靜)',
         meaning: '安靜的、輕聲的',
-        confusableNote: '【易混淆字辨析】quiet (adj. 安靜的，字尾 -et) vs. quite (adv. 相當、非常，字尾 -te)。口訣：e 在 t 前面「靜靜的」quiet！',
-        collocations: [
-          { en: 'keep quiet', zh: '保持安靜' },
-          { en: 'a quiet place', zh: '安靜的地方' }
-        ],
-        example: 'Please keep quiet in the library so that others can study.',
-        exampleZh: '請在圖書館裡保持安靜，以便其他人能專心讀書。',
+        confusable: 'quiet (adj. 安靜的，字尾 -et) vs. quite (adv. 相當，字尾 -te)。',
+        collocations: [{ en: 'keep quiet', zh: '保持安靜' }, { en: 'a quiet place', zh: '安靜的地方' }],
         tags: ['國中會考', '易混淆字'],
-        audioWord: 'audio/day01/quiet_word.mp3',
-        audioSent: 'audio/day01/quiet_sent.mp3',
-        tokens: [
-          { text: 'Please', ipa: '/pliːz/', pos: 'adv.', zh: '請' },
-          { text: 'keep', ipa: '/kiːp/', pos: 'v.', zh: '保持', grammarNote: '【連綴動詞用法】keep + 形容詞（quiet）表示「保持某種狀態」，這裡是祈使句，以原形動詞開頭。' },
-          { text: 'quiet', ipa: '/ˈkwaɪ.ət/', pos: 'adj.', zh: '安靜的' },
-          { text: 'in', ipa: '/ɪn/', pos: 'prep.', zh: '在…裡面' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這' },
-          { text: 'library', ipa: '/ˈlaɪ.brer.i/', pos: 'n.', zh: '圖書館' },
-          { text: 'so', ipa: '/soʊ/', pos: 'conj.', zh: '為了、以便', grammarNote: '【目的子句】so that + 主詞 + can/may/will + 原形動詞，表示「以便、為了讓…」。' },
-          { text: 'that', ipa: '/ðæt/', pos: 'conj.', zh: '（與 so 連用）' },
-          { text: 'others', ipa: '/ˈʌð.ɚz/', pos: 'pron.', zh: '其他人' },
-          { text: 'can', ipa: '/kæn/', pos: 'aux.', zh: '能夠' },
-          { text: 'study.', ipa: '/ˈstʌd.i/', pos: 'v.', zh: '讀書、學習' }
+        example: 'Please keep quiet in the library so that others can study.',
+        exampleZh: '請在圖書館裡保持安靜，以便其他人能讀書。',
+        audioWord: 'audio/words/quiet.mp3', audioSentence: 'audio/sentences/d1_03.mp3',
+        sentenceTokens: [
+          { text: 'Please', ipa: '/pliːz/', zh: '請' },
+          { text: 'keep', ipa: '/kiːp/', zh: '保持', grammarNote: '【連綴動詞】keep + 形容詞 (quiet) 表示「保持某種狀態」。' },
+          { text: 'quiet', ipa: '/ˈkwaɪ.ət/', zh: '安靜的' },
+          { text: 'in', ipa: '/ɪn/', zh: '在…裡面' },
+          { text: 'the', ipa: '/ðə/', zh: '這' },
+          { text: 'library', ipa: '/ˈlaɪ.brer.i/', zh: '圖書館' },
+          { text: 'so', ipa: '/soʊ/', zh: '以便', grammarNote: '【目的子句】so that + 主詞 + can/may + 原形動詞 =「以便、為了讓…」。' },
+          { text: 'that', ipa: '/ðæt/', zh: '（與 so 連用）' },
+          { text: 'others', ipa: '/ˈʌð.ɚz/', zh: '其他人' },
+          { text: 'can', ipa: '/kæn/', zh: '能夠' },
+          { text: 'study.', ipa: '/ˈstʌd.i/', zh: '讀書' }
         ]
       },
       {
-        id: 'w_quite',
-        day: 1,
-        word: 'quite',
-        ipa: '/kwaɪt/',
-        pos: 'adv. (副詞)',
-        derivatives: '（無常見詞性變化，固定作程度副詞）',
+        id: 'd1_04', day: 1, word: 'quite', phonetic: '/kwaɪt/', pos: 'adv.',
+        derivatives: '（固定作程度副詞）',
         meaning: '相當、非常、頗為',
-        confusableNote: '【易混淆字辨析】quite (adv. 相當) 常用來修飾形容詞或副詞；常考位置：quite + a/an + 形容詞 + 名詞（如 quite a good idea）。',
-        collocations: [
-          { en: 'quite a few', zh: '相當多（接可數名詞複數）' },
-          { en: 'quite different', zh: '相當不同' }
-        ],
+        confusable: 'quite (adv. 相當) 常修飾形容詞或副詞；注意語序：quite a/an + 形容詞 + 名詞。',
+        collocations: [{ en: 'quite a few', zh: '相當多（接複數名詞）' }, { en: 'quite different', zh: '相當不同' }],
+        tags: ['國中會考', '易混淆字'],
         example: 'The math test was quite difficult, yet most students passed it.',
         exampleZh: '這場數學考試相當困難，但大多數學生還是及格了。',
-        tags: ['國中會考', '易混淆字'],
-        audioWord: 'audio/day01/quite_word.mp3',
-        audioSent: 'audio/day01/quite_sent.mp3',
-        tokens: [
-          { text: 'The', ipa: '/ðə/', pos: 'art.', zh: '這' },
-          { text: 'math', ipa: '/mæθ/', pos: 'n.', zh: '數學' },
-          { text: 'test', ipa: '/test/', pos: 'n.', zh: '考試' },
-          { text: 'was', ipa: '/wʌz/', pos: 'v.', zh: '是（過去式）' },
-          { text: 'quite', ipa: '/kwaɪt/', pos: 'adv.', zh: '相當、非常' },
-          { text: 'difficult,', ipa: '/ˈdɪf.ə.kəlt/', pos: 'adj.', zh: '困難的' },
-          { text: 'yet', ipa: '/jet/', pos: 'conj.', zh: '然而、但是', grammarNote: '【對等連接詞】yet 放在逗號後面當對等連接詞時，意思等於 but（然而、但是），學測閱讀與克漏字極常見！' },
-          { text: 'most', ipa: '/moʊst/', pos: 'det.', zh: '大多數的' },
-          { text: 'students', ipa: '/ˈstuː.dənts/', pos: 'n.', zh: '學生們' },
-          { text: 'passed', ipa: '/pæst/', pos: 'v.', zh: '通過、及格' },
-          { text: 'it.', ipa: '/ɪt/', pos: 'pron.', zh: '它（指數學考試）' }
+        audioWord: 'audio/words/quite.mp3', audioSentence: 'audio/sentences/d1_04.mp3',
+        sentenceTokens: [
+          { text: 'The', ipa: '/ðə/', zh: '這場' },
+          { text: 'math', ipa: '/mæθ/', zh: '數學' },
+          { text: 'test', ipa: '/test/', zh: '考試' },
+          { text: 'was', ipa: '/wʌz/', zh: '是' },
+          { text: 'quite', ipa: '/kwaɪt/', zh: '相當' },
+          { text: 'difficult,', ipa: '/ˈdɪf.ə.kəlt/', zh: '困難的' },
+          { text: 'yet', ipa: '/jet/', zh: '然而、但是', grammarNote: '【對等連接詞】yet 放在逗號後當對等連接詞，意思等於 but，學測閱讀極常見。' },
+          { text: 'most', ipa: '/moʊst/', zh: '大多數的' },
+          { text: 'students', ipa: '/ˈstuː.dənts/', zh: '學生們' },
+          { text: 'passed', ipa: '/pæst/', zh: '及格、通過' },
+          { text: 'it.', ipa: '/ɪt/', zh: '它' }
         ]
       },
       {
-        id: 'w_adapt',
-        day: 1,
-        word: 'adapt',
-        ipa: '/əˈdæpt/',
-        pos: 'v. (動詞)',
+        id: 'd1_05', day: 1, word: 'adapt', phonetic: '/əˈdæpt/', pos: 'v.',
         derivatives: 'adaptation (n. 適應、改編) / adaptable (adj. 能適應的)',
         meaning: '適應；改編',
-        confusableNote: '【易混淆字辨析】adapt (v. 適應，中間是 a) vs. adopt (v. 領養、採用，中間是 o)。口訣：a 代表 adjust（調整→適應）adapt！',
-        collocations: [
-          { en: 'adapt to', zh: '適應…（to 是介系詞，後接名詞或 V-ing）' },
-          { en: 'adapt oneself to', zh: '使自己適應…' }
-        ],
+        confusable: 'adapt (v. 適應，中間是 a) vs. adopt (v. 領養、採用，中間是 o)。口訣：a = adjust (調整→適應)。',
+        collocations: [{ en: 'adapt to', zh: '適應…（to 為介系詞）' }, { en: 'adapt oneself to', zh: '使自己適應…' }],
+        tags: ['易混淆字', '高頻搭配詞', '學測必考'],
         example: 'It took her two months to adapt to living in a new city.',
         exampleZh: '她花了兩個月才適應在新城市的生活。',
-        tags: ['易混淆字', '核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/adapt_word.mp3',
-        audioSent: 'audio/day01/adapt_sent.mp3',
-        tokens: [
-          { text: 'It', ipa: '/ɪt/', pos: 'pron.', zh: '（虛主詞）', grammarNote: '【虛主詞句型】It takes + 人 + 時間 + to V =「某人花費多少時間做某事」。真正的主詞是後面的不定詞片語 to adapt...。' },
-          { text: 'took', ipa: '/tʊk/', pos: 'v.', zh: '花費（take 過去式）' },
-          { text: 'her', ipa: '/hɝː/', pos: 'pron.', zh: '她' },
-          { text: 'two', ipa: '/tuː/', pos: 'num.', zh: '二' },
-          { text: 'months', ipa: '/mʌnθs/', pos: 'n.', zh: '個月' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '（不定詞）' },
-          { text: 'adapt', ipa: '/əˈdæpt/', pos: 'v.', zh: '適應' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '到、對於', grammarNote: '【學測大陷阱！】adapt to 的 to 是「介系詞」，不是不定詞，所以後面必須接「名詞」或「V-ing (living)」！' },
-          { text: 'living', ipa: '/ˈlɪv.ɪŋ/', pos: 'n./v.', zh: '居住、生活' },
-          { text: 'in', ipa: '/ɪn/', pos: 'prep.', zh: '在…裡' },
-          { text: 'a', ipa: '/ə/', pos: 'art.', zh: '一個' },
-          { text: 'new', ipa: '/nuː/', pos: 'adj.', zh: '新的' },
-          { text: 'city.', ipa: '/ˈsɪt.i/', pos: 'n.', zh: '城市' }
+        audioWord: 'audio/words/adapt.mp3', audioSentence: 'audio/sentences/d1_05.mp3',
+        sentenceTokens: [
+          { text: 'It', ipa: '/ɪt/', zh: '（虛主詞）', grammarNote: '【虛主詞句型】It takes + 人 + 時間 + to V =「某人花費時間做某事」。' },
+          { text: 'took', ipa: '/tʊk/', zh: '花費' },
+          { text: 'her', ipa: '/hɝː/', zh: '她' },
+          { text: 'two', ipa: '/tuː/', zh: '二' },
+          { text: 'months', ipa: '/mʌnθs/', zh: '個月' },
+          { text: 'to', ipa: '/tuː/', zh: '去（不定詞）' },
+          { text: 'adapt', ipa: '/əˈdæpt/', zh: '適應' },
+          { text: 'to', ipa: '/tuː/', zh: '對於', grammarNote: '【學測大陷阱】adapt to 的 to 是「介系詞」，後面必須接名詞或 V-ing (living)！' },
+          { text: 'living', ipa: '/ˈlɪv.ɪŋ/', zh: '生活、居住' },
+          { text: 'in', ipa: '/ɪn/', zh: '在…裡' },
+          { text: 'a', ipa: '/ə/', zh: '一個' },
+          { text: 'new', ipa: '/nuː/', zh: '新的' },
+          { text: 'city.', ipa: '/ˈsɪt.i/', zh: '城市' }
         ]
       },
       {
-        id: 'w_adopt',
-        day: 1,
-        word: 'adopt',
-        ipa: '/əˈdɑːpt/',
-        pos: 'v. (動詞)',
+        id: 'd1_06', day: 1, word: 'adopt', phonetic: '/əˈdɑːpt/', pos: 'v.',
         derivatives: 'adoption (n. 領養、採用) / adopted (adj. 被領養的)',
-        meaning: '採用（方法、政策）；領養（小孩或寵物）',
-        confusableNote: '【易混淆字辨析】adopt (v. 領養、採用，中間是 o) vs. adapt (v. 適應，中間是 a)。口訣：o 像抱著小孩或選擇 option（選項→採用）adopt！',
-        collocations: [
-          { en: 'adopt a pet', zh: '領養寵物' },
-          { en: 'adopt a new method', zh: '採用新方法' }
-        ],
+        meaning: '採用（方法、政策）；領養',
+        confusable: 'adopt (v. 領養、採用，中間是 o) vs. adapt (v. 適應，中間是 a)。口訣：o = option (選擇→採用)。',
+        collocations: [{ en: 'adopt a pet', zh: '領養寵物' }, { en: 'adopt a new method', zh: '採用新方法' }],
+        tags: ['易混淆字', '學測必考'],
         example: 'Our school decided to adopt a new way of teaching English.',
         exampleZh: '我們學校決定採用一種新的英文教學方式。',
-        tags: ['易混淆字', '學測高頻'],
-        audioWord: 'audio/day01/adopt_word.mp3',
-        audioSent: 'audio/day01/adopt_sent.mp3',
-        tokens: [
-          { text: 'Our', ipa: '/aʊr/', pos: 'pron.', zh: '我們的' },
-          { text: 'school', ipa: '/skuːl/', pos: 'n.', zh: '學校' },
-          { text: 'decided', ipa: '/dɪˈsaɪ.dɪd/', pos: 'v.', zh: '決定' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '去（不定詞）', grammarNote: '【動詞搭配】decide 後面固定接不定詞 to + 原形動詞（decide to V），不可接 V-ing。' },
-          { text: 'adopt', ipa: '/əˈdɑːpt/', pos: 'v.', zh: '採用' },
-          { text: 'a', ipa: '/ə/', pos: 'art.', zh: '一種' },
-          { text: 'new', ipa: '/nuː/', pos: 'adj.', zh: '新的' },
-          { text: 'way', ipa: '/weɪ/', pos: 'n.', zh: '方法、方式' },
-          { text: 'of', ipa: '/əv/', pos: 'prep.', zh: '…的', grammarNote: '【介系詞 + V-ing】介系詞 of 後面遇到動詞時，必須改成動名詞 V-ing（teaching）。' },
-          { text: 'teaching', ipa: '/ˈtiː.tʃɪŋ/', pos: 'v./n.', zh: '教學' },
-          { text: 'English.', ipa: '/ˈɪŋ.ɡlɪʃ/', pos: 'n.', zh: '英文' }
+        audioWord: 'audio/words/adopt.mp3', audioSentence: 'audio/sentences/d1_06.mp3',
+        sentenceTokens: [
+          { text: 'Our', ipa: '/aʊr/', zh: '我們的' },
+          { text: 'school', ipa: '/skuːl/', zh: '學校' },
+          { text: 'decided', ipa: '/dɪˈsaɪ.dɪd/', zh: '決定' },
+          { text: 'to', ipa: '/tuː/', zh: '去', grammarNote: '【動詞搭配】decide 固定接不定詞 to + 原形動詞 (decide to adopt)。' },
+          { text: 'adopt', ipa: '/əˈdɑːpt/', zh: '採用' },
+          { text: 'a', ipa: '/ə/', zh: '一種' },
+          { text: 'new', ipa: '/nuː/', zh: '新的' },
+          { text: 'way', ipa: '/weɪ/', zh: '方式' },
+          { text: 'of', ipa: '/əv/', zh: '…的', grammarNote: '【介系詞 + V-ing】介系詞 of 後面接動詞時必須改為動名詞 V-ing (teaching)。' },
+          { text: 'teaching', ipa: '/ˈtiː.tʃɪŋ/', zh: '教學' },
+          { text: 'English.', ipa: '/ˈɪŋ.ɡlɪʃ/', zh: '英文' }
         ]
       },
       {
-        id: 'w_though',
-        day: 1,
-        word: 'though',
-        ipa: '/ðoʊ/',
-        pos: 'conj. / adv.',
-        derivatives: 'although (conj. 雖然，較正式，不可放句尾)',
-        meaning: '雖然、儘管（連接詞）；不過、可是（放句尾當副詞）',
-        confusableNote: '【易混淆字辨析】though (雖然，沒有 r) vs. through (穿過，有 r) vs. thought (想法，字尾有 t)。另外：英文中 though 和 but 絕對不能同時出現在同一個句子裡！',
-        collocations: [
-          { en: 'even though', zh: '即使、雖然' },
-          { en: 'as though', zh: '好像、彷彿' }
-        ],
+        id: 'd1_07', day: 1, word: 'though', phonetic: '/ðoʊ/', pos: 'conj. / adv.',
+        derivatives: 'although (conj. 雖然，不可放句尾)',
+        meaning: '雖然、儘管；不過（放句尾）',
+        confusable: 'though (雖然，無 r) vs. through (穿過，有 r) vs. thought (想法，尾有 t)。注意：though 與 but 不可同時使用！',
+        collocations: [{ en: 'even though', zh: '即使、雖然' }, { en: 'as though', zh: '好像、彷彿' }],
         example: 'Though he was tired, he kept practicing for the game.',
         exampleZh: '雖然他很累，但他仍然繼續為比賽練習。',
-        tags: ['國中會考', '易混淆字'],
-        audioWord: 'audio/day01/though_word.mp3',
-        audioSent: 'audio/day01/though_sent.mp3',
-        tokens: [
-          { text: 'Though', ipa: '/ðoʊ/', pos: 'conj.', zh: '雖然', grammarNote: '【讓步子句】Though 是連接詞，後面接完整子句（he was tired）。切記：中文說「雖然…但是…」，但英文用了 Though 就絕對不能再加 but！' },
-          { text: 'he', ipa: '/hiː/', pos: 'pron.', zh: '他' },
-          { text: 'was', ipa: '/wʌz/', pos: 'v.', zh: '是' },
-          { text: 'tired,', ipa: '/taɪrd/', pos: 'adj.', zh: '疲累的' },
-          { text: 'he', ipa: '/hiː/', pos: 'pron.', zh: '他' },
-          { text: 'kept', ipa: '/kept/', pos: 'v.', zh: '持續（keep 過去式）', grammarNote: '【動詞搭配】keep + V-ing（practicing）表示「持續不斷地做某事」。' },
-          { text: 'practicing', ipa: '/ˈpræk.tɪ.sɪŋ/', pos: 'v.', zh: '練習' },
-          { text: 'for', ipa: '/fɔːr/', pos: 'prep.', zh: '為了' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這場' },
-          { text: 'game.', ipa: '/ɡeɪm/', pos: 'n.', zh: '比賽' }
+        audioWord: 'audio/words/though.mp3', audioSentence: 'audio/sentences/d1_07.mp3',
+        sentenceTokens: [
+          { text: 'Though', ipa: '/ðoʊ/', zh: '雖然', grammarNote: '【讓步子句】Though 引導完整子句，切記英文用了 Though 就絕對不能在主要子句再加 but！' },
+          { text: 'he', ipa: '/hiː/', zh: '他' },
+          { text: 'was', ipa: '/wʌz/', zh: '是' },
+          { text: 'tired,', ipa: '/taɪrd/', zh: '疲累的' },
+          { text: 'he', ipa: '/hiː/', zh: '他' },
+          { text: 'kept', ipa: '/kept/', zh: '持續', grammarNote: '【動詞搭配】keep + V-ing (practicing) 表示「持續不斷做某事」。' },
+          { text: 'practicing', ipa: '/ˈpræk.tɪ.sɪŋ/', zh: '練習' },
+          { text: 'for', ipa: '/fɔːr/', zh: '為了' },
+          { text: 'the', ipa: '/ðə/', zh: '這場' },
+          { text: 'game.', ipa: '/ɡeɪm/', zh: '比賽' }
         ]
       },
       {
-        id: 'w_through',
-        day: 1,
-        word: 'through',
-        ipa: '/θruː/',
-        pos: 'prep. / adv.',
+        id: 'd1_08', day: 1, word: 'through', phonetic: '/θruː/', pos: 'prep. / adv.',
         derivatives: 'throughout (prep. 遍及、貫穿整個)',
         meaning: '穿過、通過；藉由、透過',
-        confusableNote: '【易混淆字辨析】through (穿過，有 r) vs. though (雖然，無 r)。口訣：r 像一條路（road），沿著路「穿過」through！',
-        collocations: [
-          { en: 'go through', zh: '經歷、度過（困難）' },
-          { en: 'get through', zh: '度過、接通電話' },
-          { en: 'through hard work', zh: '透過努力' }
-        ],
+        confusable: 'through (穿過，有 r) vs. though (雖然，無 r)。口訣：r = road (路)，沿著路穿過。',
+        collocations: [{ en: 'go through', zh: '經歷、度過困難' }, { en: 'through hard work', zh: '透過努力' }],
+        tags: ['國中會考', '易混淆字', '高頻搭配詞'],
         example: 'She improved her English through watching movies every weekend.',
         exampleZh: '她透過每個週末看電影來增進自己的英文。',
-        tags: ['國中會考', '易混淆字', '核心搭配詞'],
-        audioWord: 'audio/day01/through_word.mp3',
-        audioSent: 'audio/day01/through_sent.mp3',
-        tokens: [
-          { text: 'She', ipa: '/ʃiː/', pos: 'pron.', zh: '她' },
-          { text: 'improved', ipa: '/ɪmˈpruːvd/', pos: 'v.', zh: '增進、改善' },
-          { text: 'her', ipa: '/hɝː/', pos: 'pron.', zh: '她的' },
-          { text: 'English', ipa: '/ˈɪŋ.ɡlɪʃ/', pos: 'n.', zh: '英文' },
-          { text: 'through', ipa: '/θruː/', pos: 'prep.', zh: '透過、藉由', grammarNote: '【表方式的介系詞】through 在這裡不是「穿過空間」，而是「藉由、透過（某種方式）」，因為是介系詞，後面接 V-ing（watching）。' },
-          { text: 'watching', ipa: '/ˈwɑː.tʃɪŋ/', pos: 'v.', zh: '觀看' },
-          { text: 'movies', ipa: '/ˈmuː.viz/', pos: 'n.', zh: '電影' },
-          { text: 'every', ipa: '/ˈev.ri/', pos: 'det.', zh: '每個' },
-          { text: 'weekend.', ipa: '/ˈwiːk.end/', pos: 'n.', zh: '週末' }
+        audioWord: 'audio/words/through.mp3', audioSentence: 'audio/sentences/d1_08.mp3',
+        sentenceTokens: [
+          { text: 'She', ipa: '/ʃiː/', zh: '她' },
+          { text: 'improved', ipa: '/ɪmˈpruːvd/', zh: '增進、改善' },
+          { text: 'her', ipa: '/hɝː/', zh: '她的' },
+          { text: 'English', ipa: '/ˈɪŋ.ɡlɪʃ/', zh: '英文' },
+          { text: 'through', ipa: '/θruː/', zh: '透過、藉由', grammarNote: '【表方式的介系詞】through 在此表示「藉由某方式」，因是介系詞，後面接 V-ing (watching)。' },
+          { text: 'watching', ipa: '/ˈwɑː.tʃɪŋ/', zh: '觀看' },
+          { text: 'movies', ipa: '/ˈmuː.viz/', zh: '電影' },
+          { text: 'every', ipa: '/ˈev.ri/', zh: '每個' },
+          { text: 'weekend.', ipa: '/ˈwiːk.end/', zh: '週末' }
         ]
       },
       {
-        id: 'w_despite',
-        day: 1,
-        word: 'despite',
-        ipa: '/dɪˈspaɪt/',
-        pos: 'prep. (介系詞)',
+        id: 'd1_09', day: 1, word: 'despite', phonetic: '/dɪˈspaɪt/', pos: 'prep.',
         derivatives: 'in spite of (prep. 片語，與 despite 完全同義)',
-        meaning: '儘管、雖然（後面接名詞或 V-ing）',
-        confusableNote: '【學測必考文法】despite 是「介系詞」，後面只能接名詞/V-ing，絕對不能加 of（錯：despite of）；although 是「連接詞」，後面接主詞+動詞。',
-        collocations: [
-          { en: 'despite the fact that...', zh: '儘管事實是…（後面可接子句）' },
-          { en: 'despite the rain', zh: '儘管下著雨' }
-        ],
+        meaning: '儘管、雖然（後接名詞或 V-ing）',
+        confusable: 'despite 是介系詞，後面絕不可加 of（錯：despite of），也不可直接接「主詞+動詞」。',
+        collocations: [{ en: 'despite the fact that...', zh: '儘管事實是…' }, { en: 'despite the rain', zh: '儘管下著雨' }],
+        tags: ['學測必考', '易混淆字'],
         example: 'Despite the heavy rain, the students still arrived on time.',
         exampleZh: '儘管下著大雨，學生們仍然準時到達。',
-        tags: ['學測高頻', '易混淆字'],
-        audioWord: 'audio/day01/despite_word.mp3',
-        audioSent: 'audio/day01/despite_sent.mp3',
-        tokens: [
-          { text: 'Despite', ipa: '/dɪˈspaɪt/', pos: 'prep.', zh: '儘管', grammarNote: '【為何用 Despite 而非 Although？】因為後面只接了名詞片語「the heavy rain」（沒有動詞），所以必須用介系詞 Despite！若要改用 Although，句子要寫成 Although it rained heavily。' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這場' },
-          { text: 'heavy', ipa: '/ˈhev.i/', pos: 'adj.', zh: '大的（形容雨、雪）' },
-          { text: 'rain,', ipa: '/reɪn/', pos: 'n.', zh: '雨' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這些' },
-          { text: 'students', ipa: '/ˈstuː.dənts/', pos: 'n.', zh: '學生們' },
-          { text: 'still', ipa: '/stɪl/', pos: 'adv.', zh: '仍然' },
-          { text: 'arrived', ipa: '/əˈraɪvd/', pos: 'v.', zh: '到達' },
-          { text: 'on', ipa: '/ɑːn/', pos: 'prep.', zh: '準時地', grammarNote: '【片語辨析】on time = 準時（不早不晚）；in time = 及時（在期限前趕上）。' },
-          { text: 'time.', ipa: '/taɪm/', pos: 'n.', zh: '時間' }
+        audioWord: 'audio/words/despite.mp3', audioSentence: 'audio/sentences/d1_09.mp3',
+        sentenceTokens: [
+          { text: 'Despite', ipa: '/dɪˈspaɪt/', zh: '儘管', grammarNote: '【為何用 Despite 而非 Although？】因為後面只接名詞片語「the heavy rain」（無動詞），必須用介系詞 Despite！' },
+          { text: 'the', ipa: '/ðə/', zh: '這場' },
+          { text: 'heavy', ipa: '/ˈhev.i/', zh: '大的（形容雨）' },
+          { text: 'rain,', ipa: '/reɪn/', zh: '雨' },
+          { text: 'the', ipa: '/ðə/', zh: '這些' },
+          { text: 'students', ipa: '/ˈstuː.dənts/', zh: '學生們' },
+          { text: 'still', ipa: '/stɪl/', zh: '仍然' },
+          { text: 'arrived', ipa: '/əˈraɪvd/', zh: '到達' },
+          { text: 'on', ipa: '/ɑːn/', zh: '準時地', grammarNote: '【片語辨析】on time = 準時；in time = 及時（在期限前趕上）。' },
+          { text: 'time.', ipa: '/taɪm/', zh: '時間' }
         ]
       },
       {
-        id: 'w_avoid',
-        day: 1,
-        word: 'avoid',
-        ipa: '/əˈvɔɪd/',
-        pos: 'v. (動詞)',
-        derivatives: 'avoidable (adj. 可避免的) / unavoidable (adj. 不可避免的)',
-        meaning: '避免、避開',
-        collocations: [
-          { en: 'avoid + V-ing', zh: '避免做某事（必考！）' },
-          { en: 'avoid making mistakes', zh: '避免犯錯' }
-        ],
-        example: 'You should avoid staying up late before an important test.',
-        exampleZh: '你在重要考試前應該避免熬夜。',
-        tags: ['國中會考', '核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/avoid_word.mp3',
-        audioSent: 'audio/day01/avoid_sent.mp3',
-        tokens: [
-          { text: 'You', ipa: '/juː/', pos: 'pron.', zh: '你' },
-          { text: 'should', ipa: '/ʃʊd/', pos: 'aux.', zh: '應該' },
-          { text: 'avoid', ipa: '/əˈvɔɪd/', pos: 'v.', zh: '避免', grammarNote: '【必背文法】avoid 後面若接動詞，只能接「動名詞 V-ing」（staying），絕對不可寫 avoid to stay！' },
-          { text: 'staying', ipa: '/ˈsteɪ.ɪŋ/', pos: 'v.', zh: '停留、保持' },
-          { text: 'up', ipa: '/ʌp/', pos: 'adv.', zh: '（與 stay 連用）', grammarNote: '【片語動詞】stay up (late) = 熬夜。' },
-          { text: 'late', ipa: '/leɪt/', pos: 'adv.', zh: '晚地' },
-          { text: 'before', ipa: '/bɪˈfɔːr/', pos: 'prep.', zh: '在…之前' },
-          { text: 'an', ipa: '/æn/', pos: 'art.', zh: '一場' },
-          { text: 'important', ipa: '/ɪmˈpɔːr.tənt/', pos: 'adj.', zh: '重要的' },
-          { text: 'test.', ipa: '/test/', pos: 'n.', zh: '考試' }
-        ]
-      },
-      {
-        id: 'w_decide',
-        day: 1,
-        word: 'decide',
-        ipa: '/dɪˈsaɪd/',
-        pos: 'v. (動詞)',
-        derivatives: 'decision (n. 決定) / decisive (adj. 果斷的、決定性的)',
-        meaning: '決定、下決心',
-        collocations: [
-          { en: 'decide to V', zh: '決定去做某事' },
-          { en: 'make a decision', zh: '做決定' },
-          { en: 'decide on', zh: '選定某事物' }
-        ],
-        example: 'After thinking carefully, Tom decided to join the English club.',
-        exampleZh: '仔細思考後，湯姆決定加入英文社。',
-        tags: ['國中會考', '核心搭配詞'],
-        audioWord: 'audio/day01/decide_word.mp3',
-        audioSent: 'audio/day01/decide_sent.mp3',
-        tokens: [
-          { text: 'After', ipa: '/ˈæf.tɚ/', pos: 'prep.', zh: '在…之後', grammarNote: '【簡化時間子句】原本是 After he thought carefully，因為前後主詞都是 Tom，可省略主詞將動詞改為 V-ing（thinking）。' },
-          { text: 'thinking', ipa: '/ˈθɪŋ.kɪŋ/', pos: 'v.', zh: '思考' },
-          { text: 'carefully,', ipa: '/ˈker.fəl.i/', pos: 'adv.', zh: '仔細地' },
-          { text: 'Tom', ipa: '/tɑːm/', pos: 'n.', zh: '湯姆（主詞）' },
-          { text: 'decided', ipa: '/dɪˈsaɪ.dɪd/', pos: 'v.', zh: '決定' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '去（不定詞）' },
-          { text: 'join', ipa: '/dʒɔɪn/', pos: 'v.', zh: '加入' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這' },
-          { text: 'English', ipa: '/ˈɪŋ.ɡlɪʃ/', pos: 'n.', zh: '英文' },
-          { text: 'club.', ipa: '/klʌb/', pos: 'n.', zh: '社團' }
-        ]
-      },
-      {
-        id: 'w_improve',
-        day: 1,
-        word: 'improve',
-        ipa: '/ɪmˈpruːv/',
-        pos: 'v. (動詞)',
-        derivatives: 'improvement (n. 改善、進步)',
-        meaning: '改善、增進、進步',
-        collocations: [
-          { en: 'improve one’s skills', zh: '提升某人的技能' },
-          { en: 'room for improvement', zh: '進步的空間' }
-        ],
-        example: 'Reading short articles daily is a great way to improve your vocabulary.',
-        exampleZh: '每天閱讀短文是增加單字量的好方法。',
-        tags: ['國中會考', '學測高頻'],
-        audioWord: 'audio/day01/improve_word.mp3',
-        audioSent: 'audio/day01/improve_sent.mp3',
-        tokens: [
-          { text: 'Reading', ipa: '/ˈriː.dɪŋ/', pos: 'n./v.', zh: '閱讀', grammarNote: '【動名詞當主詞】Reading short articles daily 整個片語當作主詞，視為「單數」，因此後面的 be 動詞必須用單數 is！' },
-          { text: 'short', ipa: '/ʃɔːrt/', pos: 'adj.', zh: '短的' },
-          { text: 'articles', ipa: '/ˈɑːr.t̬ɪ.kəlz/', pos: 'n.', zh: '文章' },
-          { text: 'daily', ipa: '/ˈdeɪ.li/', pos: 'adv.', zh: '每天地' },
-          { text: 'is', ipa: '/ɪz/', pos: 'v.', zh: '是（單數動詞）' },
-          { text: 'a', ipa: '/ə/', pos: 'art.', zh: '一個' },
-          { text: 'great', ipa: '/ɡreɪt/', pos: 'adj.', zh: '很棒的' },
-          { text: 'way', ipa: '/weɪ/', pos: 'n.', zh: '方法' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '去（修飾 way）', grammarNote: '【不定詞當形容詞】a way to V =「做某事的方法」，to improve 在這裡修飾前面的名詞 way。' },
-          { text: 'improve', ipa: '/ɪmˈpruːv/', pos: 'v.', zh: '增進、改善' },
-          { text: 'your', ipa: '/jʊr/', pos: 'pron.', zh: '你的' },
-          { text: 'vocabulary.', ipa: '/voʊˈkæb.jə.ler.i/', pos: 'n.', zh: '字彙、單字量' }
-        ]
-      },
-      {
-        id: 'w_experience',
-        day: 1,
-        word: 'experience',
-        ipa: '/ɪkˈspɪr.i.əns/',
-        pos: 'n. / v.',
-        derivatives: 'experienced (adj. 有經驗的) / inexperienced (adj. 沒經驗的)',
-        meaning: 'n. 經驗（不可數）、經歷（可數）；v. 體驗、經歷',
-        collocations: [
-          { en: 'learning experience', zh: '學習經歷' },
-          { en: 'from experience', zh: '憑經驗' },
-          { en: 'gain experience', zh: '累積經驗' }
-        ],
-        example: 'Studying abroad was an unforgettable experience that changed my life.',
-        exampleZh: '出國留學是一段改變我人生的難忘經歷。',
-        tags: ['國中會考', '學測高頻'],
-        audioWord: 'audio/day01/experience_word.mp3',
-        audioSent: 'audio/day01/experience_sent.mp3',
-        tokens: [
-          { text: 'Studying', ipa: '/ˈstʌd.i.ɪŋ/', pos: 'v./n.', zh: '讀書、留學' },
-          { text: 'abroad', ipa: '/əˈbrɔːd/', pos: 'adv.', zh: '在國外' },
-          { text: 'was', ipa: '/wʌz/', pos: 'v.', zh: '是' },
-          { text: 'an', ipa: '/æn/', pos: 'art.', zh: '一段' },
-          { text: 'unforgettable', ipa: '/ˌʌn.fɚˈɡet.ə.bəl/', pos: 'adj.', zh: '難忘的' },
-          { text: 'experience', ipa: '/ɪkˈspɪr.i.əns/', pos: 'n.', zh: '經歷（此處可數）' },
-          { text: 'that', ipa: '/ðæt/', pos: 'pron.', zh: '（關係代名詞）', grammarNote: '【關係子句】that 在這裡是關係代名詞（可換成 which），用來修飾前面的先行詞 experience，並在子句中當主詞（後接動詞 changed）。' },
-          { text: 'changed', ipa: '/tʃeɪndʒd/', pos: 'v.', zh: '改變' },
-          { text: 'my', ipa: '/maɪ/', pos: 'pron.', zh: '我的' },
-          { text: 'life.', ipa: '/laɪf/', pos: 'n.', zh: '人生' }
-        ]
-      },
-      {
-        id: 'w_encourage',
-        day: 1,
-        word: 'encourage',
-        ipa: '/ɪnˈkɝː.ɪdʒ/',
-        pos: 'v. (動詞)',
+        id: 'd1_10', day: 1, word: 'encourage', phonetic: '/ɪnˈkɝː.ɪdʒ/', pos: 'v.',
         derivatives: 'encouragement (n. 鼓勵) / encouraging (adj. 令人鼓舞的) / discourage (v. 使氣餒)',
         meaning: '鼓勵、激勵',
-        collocations: [
-          { en: 'encourage sb. to V', zh: '鼓勵某人做某事（必背！）' },
-          { en: 'words of encouragement', zh: '鼓勵的話語' }
-        ],
+        confusable: '',
+        collocations: [{ en: 'encourage sb. to V', zh: '鼓勵某人做某事' }, { en: 'words of encouragement', zh: '鼓勵的話' }],
+        tags: ['國中會考', '高頻搭配詞', '學測必考'],
         example: 'My teacher always encourages us to ask questions in class.',
         exampleZh: '我的老師總是鼓勵我們在課堂上發問。',
-        tags: ['國中會考', '核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/encourage_word.mp3',
-        audioSent: 'audio/day01/encourage_sent.mp3',
-        tokens: [
-          { text: 'My', ipa: '/maɪ/', pos: 'pron.', zh: '我的' },
-          { text: 'teacher', ipa: '/ˈtiː.tʃɚ/', pos: 'n.', zh: '老師' },
-          { text: 'always', ipa: '/ˈɔːl.weɪz/', pos: 'adv.', zh: '總是' },
-          { text: 'encourages', ipa: '/ɪnˈkɝː.ɪ.dʒɪz/', pos: 'v.', zh: '鼓勵', grammarNote: '【核心句型】encourage + 受詞 (us) + to V (to ask) =「鼓勵某人去做某事」。' },
-          { text: 'us', ipa: '/ʌs/', pos: 'pron.', zh: '我們' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '去（不定詞）' },
-          { text: 'ask', ipa: '/æsk/', pos: 'v.', zh: '問' },
-          { text: 'questions', ipa: '/ˈkwes.tʃənz/', pos: 'n.', zh: '問題' },
-          { text: 'in', ipa: '/ɪn/', pos: 'prep.', zh: '在…中' },
-          { text: 'class.', ipa: '/klæs/', pos: 'n.', zh: '課堂' }
+        audioWord: 'audio/words/encourage.mp3', audioSentence: 'audio/sentences/d1_10.mp3',
+        sentenceTokens: [
+          { text: 'My', ipa: '/maɪ/', zh: '我的' },
+          { text: 'teacher', ipa: '/ˈtiː.tʃɚ/', zh: '老師' },
+          { text: 'always', ipa: '/ˈɔːl.weɪz/', zh: '總是' },
+          { text: 'encourages', ipa: '/ɪnˈkɝː.ɪ.dʒɪz/', zh: '鼓勵', grammarNote: '【核心句型】encourage + 受詞 (us) + to V (to ask) = 鼓勵某人做某事。' },
+          { text: 'us', ipa: '/ʌs/', zh: '我們' },
+          { text: 'to', ipa: '/tuː/', zh: '去（不定詞）' },
+          { text: 'ask', ipa: '/æsk/', zh: '問' },
+          { text: 'questions', ipa: '/ˈkwes.tʃənz/', zh: '問題' },
+          { text: 'in', ipa: '/ɪn/', zh: '在…中' },
+          { text: 'class.', ipa: '/klæs/', zh: '課堂' }
         ]
       },
       {
-        id: 'w_depend',
-        day: 1,
-        word: 'depend',
-        ipa: '/dɪˈpend/',
-        pos: 'v. (不及物動詞)',
-        derivatives: 'dependent (adj. 依賴的) / independent (adj. 獨立的) / independence (n. 獨立)',
-        meaning: '依賴、依靠；取決於',
-        collocations: [
-          { en: 'depend on / upon', zh: '依靠…；取決於…' },
-          { en: 'It depends.', zh: '視情況而定。' }
-        ],
-        example: 'Your success in the exam depends on how hard you prepare.',
-        exampleZh: '你在考試中是否成功，取決於你準備得有多努力。',
-        tags: ['國中會考', '核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/depend_word.mp3',
-        audioSent: 'audio/day01/depend_sent.mp3',
-        tokens: [
-          { text: 'Your', ipa: '/jʊr/', pos: 'pron.', zh: '你的' },
-          { text: 'success', ipa: '/səkˈses/', pos: 'n.', zh: '成功' },
-          { text: 'in', ipa: '/ɪn/', pos: 'prep.', zh: '在…之中' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這場' },
-          { text: 'exam', ipa: '/ɪɡˈzæm/', pos: 'n.', zh: '考試' },
-          { text: 'depends', ipa: '/dɪˈpendz/', pos: 'v.', zh: '取決於' },
-          { text: 'on', ipa: '/ɑːn/', pos: 'prep.', zh: '（與 depend 連用）', grammarNote: '【片語動詞】depend 是不及物動詞，一定要搭配介系詞 on（或 upon）才能接受詞。這裡受詞是名詞子句 how hard you prepare。' },
-          { text: 'how', ipa: '/haʊ/', pos: 'adv.', zh: '多麼', grammarNote: '【名詞子句】疑問詞 how hard + 主詞 (you) + 動詞 (prepare)，採用「直述句語序」（不可倒裝成 how hard do you prepare）。' },
-          { text: 'hard', ipa: '/hɑːrd/', pos: 'adv.', zh: '努力地' },
-          { text: 'you', ipa: '/juː/', pos: 'pron.', zh: '你' },
-          { text: 'prepare.', ipa: '/prɪˈper/', pos: 'v.', zh: '準備' }
+        id: 'd1_11', day: 1, word: 'avoid', phonetic: '/əˈvɔɪd/', pos: 'v.',
+        derivatives: 'avoidable (adj. 可避免的) / unavoidable (adj. 不可避免的)',
+        meaning: '避免、避開',
+        confusable: '',
+        collocations: [{ en: 'avoid + V-ing', zh: '避免做某事（必考！）' }, { en: 'avoid making mistakes', zh: '避免犯錯' }],
+        tags: ['國中會考', '高頻搭配詞', '學測必考'],
+        example: 'You should avoid staying up late before an important test.',
+        exampleZh: '你在重要考試前應該避免熬夜。',
+        audioWord: 'audio/words/avoid.mp3', audioSentence: 'audio/sentences/d1_11.mp3',
+        sentenceTokens: [
+          { text: 'You', ipa: '/juː/', zh: '你' },
+          { text: 'should', ipa: '/ʃʊd/', zh: '應該' },
+          { text: 'avoid', ipa: '/əˈvɔɪd/', zh: '避免', grammarNote: '【必背文法】avoid 後面只能接「動名詞 V-ing (staying)」，絕不可寫 avoid to stay！' },
+          { text: 'staying', ipa: '/ˈsteɪ.ɪŋ/', zh: '停留、熬夜' },
+          { text: 'up', ipa: '/ʌp/', zh: '（與 stay 連用）', grammarNote: '【片語動詞】stay up (late) = 熬夜。' },
+          { text: 'late', ipa: '/leɪt/', zh: '晚地' },
+          { text: 'before', ipa: '/bɪˈfɔːr/', zh: '在…之前' },
+          { text: 'an', ipa: '/æn/', zh: '一場' },
+          { text: 'important', ipa: '/ɪmˈpɔːr.tənt/', zh: '重要的' },
+          { text: 'test.', ipa: '/test/', zh: '考試' }
         ]
       },
       {
-        id: 'w_remind',
-        day: 1,
-        word: 'remind',
-        ipa: '/rɪˈmaɪnd/',
-        pos: 'v. (動詞)',
-        derivatives: 'reminder (n. 提醒物、備忘錄)',
-        meaning: '提醒；使想起',
-        collocations: [
-          { en: 'remind sb. of sth.', zh: '使某人想起某事' },
-          { en: 'remind sb. to V', zh: '提醒某人去做某事' }
-        ],
-        example: 'This song always reminds me of my junior high school days.',
-        exampleZh: '這首歌總是讓我想起我的國中時光。',
-        tags: ['國中會考', '核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/remind_word.mp3',
-        audioSent: 'audio/day01/remind_sent.mp3',
-        tokens: [
-          { text: 'This', ipa: '/ðɪs/', pos: 'det.', zh: '這首' },
-          { text: 'song', ipa: '/sɔːŋ/', pos: 'n.', zh: '歌' },
-          { text: 'always', ipa: '/ˈɔːl.weɪz/', pos: 'adv.', zh: '總是' },
-          { text: 'reminds', ipa: '/rɪˈmaɪndz/', pos: 'v.', zh: '使想起' },
-          { text: 'me', ipa: '/miː/', pos: 'pron.', zh: '我' },
-          { text: 'of', ipa: '/əv/', pos: 'prep.', zh: '關於…', grammarNote: '【必考介系詞】remind + 人 + of + 事物 =「使某人想起某事」。若是「提醒某人做某事」，則改用 remind + 人 + to V。' },
-          { text: 'my', ipa: '/maɪ/', pos: 'pron.', zh: '我的' },
-          { text: 'junior', ipa: '/ˈdʒuːn.jɚ/', pos: 'adj.', zh: '國中的' },
-          { text: 'high', ipa: '/haɪ/', pos: 'adj.', zh: '高的' },
-          { text: 'school', ipa: '/skuːl/', pos: 'n.', zh: '學校' },
-          { text: 'days.', ipa: '/deɪz/', pos: 'n.', zh: '日子、時光' }
+        id: 'd1_12', day: 1, word: 'manage', phonetic: '/ˈmæn.ɪdʒ/', pos: 'v.',
+        derivatives: 'manager (n. 經理) / management (n. 管理)',
+        meaning: '設法做到；管理、經營',
+        confusable: '',
+        collocations: [{ en: 'manage to V', zh: '設法成功做到某事' }, { en: 'manage one’s time', zh: '管理時間' }],
+        tags: ['高頻搭配詞', '學測必考'],
+        example: 'Although the homework was hard, Kevin managed to finish it on time.',
+        exampleZh: '雖然作業很難，凱文還是設法準時完成了。',
+        audioWord: 'audio/words/manage.mp3', audioSentence: 'audio/sentences/d1_12.mp3',
+        sentenceTokens: [
+          { text: 'Although', ipa: '/ɔːlˈðoʊ/', zh: '雖然', grammarNote: '【從屬連接詞】Although 接完整子句 (the homework was hard)，主句不可再加 but。' },
+          { text: 'the', ipa: '/ðə/', zh: '這份' },
+          { text: 'homework', ipa: '/ˈhoʊm.wɝːk/', zh: '作業' },
+          { text: 'was', ipa: '/wʌz/', zh: '是' },
+          { text: 'hard,', ipa: '/hɑːrd/', zh: '困難的' },
+          { text: 'Kevin', ipa: '/ˈkev.ɪn/', zh: '凱文' },
+          { text: 'managed', ipa: '/ˈmæn.ɪdʒd/', zh: '設法做到', grammarNote: '【高頻搭配】manage to + 原形動詞 (finish) =「費盡力氣終於成功做到…」，暗含「有做到」。' },
+          { text: 'to', ipa: '/tuː/', zh: '去（不定詞）' },
+          { text: 'finish', ipa: '/ˈfɪn.ɪʃ/', zh: '完成' },
+          { text: 'it', ipa: '/ɪt/', zh: '它' },
+          { text: 'on', ipa: '/ɑːn/', zh: '準時地' },
+          { text: 'time.', ipa: '/taɪm/', zh: '時間' }
         ]
       },
       {
-        id: 'w_afford',
-        day: 1,
-        word: 'afford',
-        ipa: '/əˈfɔːrd/',
-        pos: 'v. (動詞)',
+        id: 'd1_13', day: 1, word: 'afford', phonetic: '/əˈfɔːrd/', pos: 'v.',
         derivatives: 'affordable (adj. 負擔得起的、平價的)',
         meaning: '負擔得起（金錢或時間）',
-        collocations: [
-          { en: 'can’t afford to V', zh: '負擔不起做某事；承受不起…' },
-          { en: 'afford a house', zh: '買得起房子' }
-        ],
+        confusable: '',
+        collocations: [{ en: 'can’t afford to V', zh: '負擔不起做某事' }, { en: 'afford a house', zh: '買得起房子' }],
+        tags: ['高頻搭配詞', '學測必考'],
         example: 'We cannot afford to waste any more time before the exam.',
         exampleZh: '在考試前，我們再也浪費不起任何時間了。',
-        tags: ['核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/afford_word.mp3',
-        audioSent: 'audio/day01/afford_sent.mp3',
-        tokens: [
-          { text: 'We', ipa: '/wiː/', pos: 'pron.', zh: '我們' },
-          { text: 'cannot', ipa: '/ˈkæn.ɑːt/', pos: 'aux.', zh: '不能' },
-          { text: 'afford', ipa: '/əˈfɔːrd/', pos: 'v.', zh: '負擔得起、承受得起', grammarNote: '【常考搭配】afford 常與 can / cannot / be able to 連用，後面若接動詞，必須用不定詞 to V（afford to waste）。' },
-          { text: 'to', ipa: '/tuː/', pos: 'prep.', zh: '去（不定詞）' },
-          { text: 'waste', ipa: '/weɪst/', pos: 'v.', zh: '浪費' },
-          { text: 'any', ipa: '/ˈen.i/', pos: 'det.', zh: '任何' },
-          { text: 'more', ipa: '/mɔːr/', pos: 'det.', zh: '更多的' },
-          { text: 'time', ipa: '/taɪm/', pos: 'n.', zh: '時間' },
-          { text: 'before', ipa: '/bɪˈfɔːr/', pos: 'prep.', zh: '在…之前' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這場' },
-          { text: 'exam.', ipa: '/ɪɡˈzæm/', pos: 'n.', zh: '考試' }
+        audioWord: 'audio/words/afford.mp3', audioSentence: 'audio/sentences/d1_13.mp3',
+        sentenceTokens: [
+          { text: 'We', ipa: '/wiː/', zh: '我們' },
+          { text: 'cannot', ipa: '/ˈkæn.ɑːt/', zh: '不能' },
+          { text: 'afford', ipa: '/əˈfɔːrd/', zh: '負擔得起', grammarNote: '【常考搭配】afford 常與 can / cannot 連用，後面若接動詞必須用不定詞 to V (afford to waste)。' },
+          { text: 'to', ipa: '/tuː/', zh: '去（不定詞）' },
+          { text: 'waste', ipa: '/weɪst/', zh: '浪費' },
+          { text: 'any', ipa: '/ˈen.i/', zh: '任何' },
+          { text: 'more', ipa: '/mɔːr/', zh: '更多的' },
+          { text: 'time', ipa: '/taɪm/', zh: '時間' },
+          { text: 'before', ipa: '/bɪˈfɔːr/', zh: '在…之前' },
+          { text: 'the', ipa: '/ðə/', zh: '這場' },
+          { text: 'exam.', ipa: '/ɪɡˈzæm/', zh: '考試' }
         ]
       },
       {
-        id: 'w_prepare',
-        day: 1,
-        word: 'prepare',
-        ipa: '/prɪˈper/',
-        pos: 'v. (動詞)',
-        derivatives: 'preparation (n. 準備) / prepared (adj. 有準備的)',
-        meaning: '準備、籌備',
-        collocations: [
-          { en: 'prepare for', zh: '為…做準備' },
-          { en: 'be well prepared for', zh: '為…做好充分準備' }
-        ],
-        example: 'Starting early helps you prepare well for the 2028 GSAT.',
-        exampleZh: '提早開始能幫助你為 2028 年學測做好充分準備。',
-        tags: ['國中會考', '核心搭配詞'],
-        audioWord: 'audio/day01/prepare_word.mp3',
-        audioSent: 'audio/day01/prepare_sent.mp3',
-        tokens: [
-          { text: 'Starting', ipa: '/ˈstɑːr.tɪŋ/', pos: 'v./n.', zh: '開始', grammarNote: '【動名詞主詞】Starting early 當單數主詞，所以動詞 helps 要加 s。' },
-          { text: 'early', ipa: '/ˈɝː.li/', pos: 'adv.', zh: '提早地' },
-          { text: 'helps', ipa: '/helps/', pos: 'v.', zh: '幫助', grammarNote: '【動詞用法】help + 人 + (to) 原形動詞，這裡省略了 to，直接接原形動詞 prepare。' },
-          { text: 'you', ipa: '/juː/', pos: 'pron.', zh: '你' },
-          { text: 'prepare', ipa: '/prɪˈper/', pos: 'v.', zh: '準備' },
-          { text: 'well', ipa: '/wel/', pos: 'adv.', zh: '充分地、好好地' },
-          { text: 'for', ipa: '/fɔːr/', pos: 'prep.', zh: '為了…', grammarNote: '【介系詞搭配】prepare for + 目標（如考試、比賽）= 為…做準備。' },
-          { text: 'the', ipa: '/ðə/', pos: 'art.', zh: '這場' },
-          { text: '2028', ipa: '/ˈtwen.ti ˈtwen.ti eɪt/', pos: 'num.', zh: '2028 年' },
-          { text: 'GSAT.', ipa: '/ˌdʒiː.es.eɪˈtiː/', pos: 'n.', zh: '大學學測' }
+        id: 'd1_14', day: 1, word: 'attitude', phonetic: '/ˈæt̬.ə.tuːd/', pos: 'n.',
+        derivatives: '（常與 positive / negative 等形容詞搭配）',
+        meaning: '態度、看法',
+        confusable: 'attitude (n. 態度，開頭 at-) vs. altitude (n. 海拔高度，開頭 al-)。口訣：al- 像高山海拔 altitude！',
+        collocations: [{ en: 'positive attitude', zh: '積極的態度' }, { en: 'attitude toward(s)', zh: '對…的態度' }],
+        tags: ['易混淆字', '高頻搭配詞', '學測必考'],
+        example: 'A positive attitude toward learning makes a big difference.',
+        exampleZh: '對學習抱持積極的態度會帶來很大的不同。',
+        audioWord: 'audio/words/attitude.mp3', audioSentence: 'audio/sentences/d1_14.mp3',
+        sentenceTokens: [
+          { text: 'A', ipa: '/ə/', zh: '一種' },
+          { text: 'positive', ipa: '/ˈpɑː.zə.t̬ɪv/', zh: '積極的' },
+          { text: 'attitude', ipa: '/ˈæt̬.ə.tuːd/', zh: '態度' },
+          { text: 'toward', ipa: '/tɔːrd/', zh: '對於、朝向', grammarNote: '【必背介系詞】attitude 後面固定搭配介系詞 toward(s) 或 to，表示「對…的態度」。' },
+          { text: 'learning', ipa: '/ˈlɝː.nɪŋ/', zh: '學習' },
+          { text: 'makes', ipa: '/meɪks/', zh: '造成、產生', grammarNote: '【高頻片語】make a (big) difference =「產生（很大的）影響、有所不同」。' },
+          { text: 'a', ipa: '/ə/', zh: '一個' },
+          { text: 'big', ipa: '/bɪɡ/', zh: '大的' },
+          { text: 'difference.', ipa: '/ˈdɪf.ɚ.əns/', zh: '差別、影響' }
         ]
       },
       {
-        id: 'w_provide',
-        day: 1,
-        word: 'provide',
-        ipa: '/prəˈvaɪd/',
-        pos: 'v. (動詞)',
-        derivatives: 'provision (n. 供應、條款) / provider (n. 提供者)',
-        meaning: '提供、供應',
-        collocations: [
-          { en: 'provide sb. with sth.', zh: '提供某人某物' },
-          { en: 'provide sth. for sb.', zh: '提供某物給某人' }
-        ],
-        example: 'This website provides students with clear examples and audio.',
-        exampleZh: '這個網站提供學生清楚的例句和語音。',
-        tags: ['核心搭配詞', '學測高頻'],
-        audioWord: 'audio/day01/provide_word.mp3',
-        audioSent: 'audio/day01/provide_sent.mp3',
-        tokens: [
-          { text: 'This', ipa: '/ðɪs/', pos: 'det.', zh: '這個' },
-          { text: 'website', ipa: '/ˈweb.saɪt/', pos: 'n.', zh: '網站' },
-          { text: 'provides', ipa: '/prəˈvaɪdz/', pos: 'v.', zh: '提供' },
-          { text: 'students', ipa: '/ˈstuː.dənts/', pos: 'n.', zh: '學生們' },
-          { text: 'with', ipa: '/wɪð/', pos: 'prep.', zh: '用、以（搭配 provide）', grammarNote: '【學測必考介系詞】provide + 人 (students) + with + 物 (examples)；若「物」放前面，則改用 for：provide + 物 + for + 人。' },
-          { text: 'clear', ipa: '/klɪr/', pos: 'adj.', zh: '清楚的' },
-          { text: 'examples', ipa: '/ɪɡˈzæm.pəlz/', pos: 'n.', zh: '例句、例子' },
-          { text: 'and', ipa: '/ænd/', pos: 'conj.', zh: '和' },
-          { text: 'audio.', ipa: '/ˈɔː.di.oʊ/', pos: 'n.', zh: '語音、音訊' }
+        id: 'd1_15', day: 1, word: 'available', phonetic: '/əˈveɪ.lə.bəl/', pos: 'adj.',
+        derivatives: 'availability (n. 可用性、有空) / unavailable (adj. 無法取得的)',
+        meaning: '可取得的、可用的；（人）有空的',
+        confusable: '',
+        collocations: [{ en: 'be available to', zh: '可供…使用' }, { en: 'be available for', zh: '有空參加…' }],
+        tags: ['國中會考', '學測必考'],
+        example: 'Free study guides are available online for all high school students.',
+        exampleZh: '免費的學習指南在網路上可供所有高中生使用。',
+        audioWord: 'audio/words/available.mp3', audioSentence: 'audio/sentences/d1_15.mp3',
+        sentenceTokens: [
+          { text: 'Free', ipa: '/friː/', zh: '免費的' },
+          { text: 'study', ipa: '/ˈstʌd.i/', zh: '學習' },
+          { text: 'guides', ipa: '/ɡaɪdz/', zh: '指南' },
+          { text: 'are', ipa: '/ɑːr/', zh: '是' },
+          { text: 'available', ipa: '/əˈveɪ.lə.bəl/', zh: '可取得的' },
+          { text: 'online', ipa: '/ˈɑːn.laɪn/', zh: '在網路上' },
+          { text: 'for', ipa: '/fɔːr/', zh: '給、供…使用', grammarNote: '【介系詞搭配】be available for/to + 對象 =「可供某對象取得或使用」。' },
+          { text: 'all', ipa: '/ɔːl/', zh: '所有的' },
+          { text: 'high', ipa: '/haɪ/', zh: '高的' },
+          { text: 'school', ipa: '/skuːl/', zh: '學校' },
+          { text: 'students.', ipa: '/ˈstuː.dənts/', zh: '學生們' }
         ]
       },
       {
-        id: 'w_achieve',
-        day: 1,
-        word: 'achieve',
-        ipa: '/əˈtʃiːv/',
-        pos: 'v. (動詞)',
-        derivatives: 'achievement (n. 成就、達成) / achievable (adj. 可達成的)',
-        meaning: '達成、實現（目標、夢想）',
-        collocations: [
-          { en: 'achieve a goal', zh: '達成目標' },
-          { en: 'a sense of achievement', zh: '成就感' }
-        ],
-        example: 'If you study 20 words every day, you will achieve your goal.',
-        exampleZh: '如果你每天背 20 個單字，你就會達成你的目標。',
-        tags: ['學測高頻', '核心搭配詞'],
-        audioWord: 'audio/day01/achieve_word.mp3',
-        audioSent: 'audio/day01/achieve_sent.mp3',
-        tokens: [
-          { text: 'If', ipa: '/ɪf/', pos: 'conj.', zh: '如果', grammarNote: '【條件子句時態】If 引導的條件子句中，用「現在簡單式（study）」代替未來式，主要子句則用未來式（will achieve）！' },
-          { text: 'you', ipa: '/juː/', pos: 'pron.', zh: '你' },
-          { text: 'study', ipa: '/ˈstʌd.i/', pos: 'v.', zh: '研讀、背誦' },
-          { text: '20', ipa: '/ˈtwen.ti/', pos: 'num.', zh: '二十' },
-          { text: 'words', ipa: '/wɝːdz/', pos: 'n.', zh: '單字' },
-          { text: 'every', ipa: '/ˈev.ri/', pos: 'det.', zh: '每' },
-          { text: 'day,', ipa: '/deɪ/', pos: 'n.', zh: '天' },
-          { text: 'you', ipa: '/juː/', pos: 'pron.', zh: '你' },
-          { text: 'will', ipa: '/wɪl/', pos: 'aux.', zh: '將會' },
-          { text: 'achieve', ipa: '/əˈtʃiːv/', pos: 'v.', zh: '達成' },
-          { text: 'your', ipa: '/jʊr/', pos: 'pron.', zh: '你的' },
-          { text: 'goal.', ipa: '/ɡoʊl/', pos: 'n.', zh: '目標' }
+        id: 'd1_16', day: 1, word: 'benefit', phonetic: '/ˈben.ə.fɪt/', pos: 'n. / v.',
+        derivatives: 'beneficial (adj. 有益的)',
+        meaning: 'n. 好處、利益；v. 使受益、獲益',
+        confusable: '',
+        collocations: [{ en: 'benefit from', zh: '從…中獲益' }, { en: 'be beneficial to', zh: '對…有益' }],
+        tags: ['高頻搭配詞', '學測必考'],
+        example: 'Students who read every day will benefit greatly from this habit.',
+        exampleZh: '每天閱讀的學生將會從這個習慣中獲益良多。',
+        audioWord: 'audio/words/benefit.mp3', audioSentence: 'audio/sentences/d1_16.mp3',
+        sentenceTokens: [
+          { text: 'Students', ipa: '/ˈstuː.dənts/', zh: '學生們' },
+          { text: 'who', ipa: '/huː/', zh: '（關係代名詞）', grammarNote: '【關係子句】who read every day 修飾前面的先行詞 Students，主詞是 Students，主要動詞是後面的 will benefit。' },
+          { text: 'read', ipa: '/riːd/', zh: '閱讀' },
+          { text: 'every', ipa: '/ˈev.ri/', zh: '每' },
+          { text: 'day', ipa: '/deɪ/', zh: '天' },
+          { text: 'will', ipa: '/wɪl/', zh: '將會' },
+          { text: 'benefit', ipa: '/ˈben.ə.fɪt/', zh: '受益' },
+          { text: 'greatly', ipa: '/ˈɡreɪt.li/', zh: '大大地' },
+          { text: 'from', ipa: '/frʌm/', zh: '從…', grammarNote: '【片語動詞】benefit from + 事物 =「從某事物中獲益」，學測克漏字常考介系詞 from。' },
+          { text: 'this', ipa: '/ðɪs/', zh: '這個' },
+          { text: 'habit.', ipa: '/ˈhæb.ɪt/', zh: '習慣' }
+        ]
+      },
+      {
+        id: 'd1_17', day: 1, word: 'focus', phonetic: '/ˈfoʊ.kəs/', pos: 'v. / n.',
+        derivatives: 'focused (adj. 專注的)',
+        meaning: 'v. 專注、集中；n. 焦點、重點',
+        confusable: '',
+        collocations: [{ en: 'focus on', zh: '專注於…' }, { en: 'lose focus', zh: '分心、失去焦點' }],
+        tags: ['國中會考', '高頻搭配詞', '學測必考'],
+        example: 'Turn off your phone so you can focus on reviewing these words.',
+        exampleZh: '關掉你的手機，這樣你就能專心複習這些單字。',
+        audioWord: 'audio/words/focus.mp3', audioSentence: 'audio/sentences/d1_17.mp3',
+        sentenceTokens: [
+          { text: 'Turn', ipa: '/tɝːn/', zh: '關掉', grammarNote: '【片語動詞】turn off = 關掉（電源、手機）；反義為 turn on（打開）。' },
+          { text: 'off', ipa: '/ɔːf/', zh: '關閉' },
+          { text: 'your', ipa: '/jʊr/', zh: '你的' },
+          { text: 'phone', ipa: '/foʊn/', zh: '手機' },
+          { text: 'so', ipa: '/soʊ/', zh: '以便、這樣就', grammarNote: '【目的連接詞】so (that) 在此引導目的，表示「以便你能…」。' },
+          { text: 'you', ipa: '/juː/', zh: '你' },
+          { text: 'can', ipa: '/kæn/', zh: '能夠' },
+          { text: 'focus', ipa: '/ˈfoʊ.kəs/', zh: '專注' },
+          { text: 'on', ipa: '/ɑːn/', zh: '在…上', grammarNote: '【必背介系詞】focus on + 名詞 / V-ing (reviewing) = 專注於某事。' },
+          { text: 'reviewing', ipa: '/rɪˈvjuː.ɪŋ/', zh: '複習' },
+          { text: 'these', ipa: '/ðiːz/', zh: '這些' },
+          { text: 'words.', ipa: '/wɝːdz/', zh: '單字' }
+        ]
+      },
+      {
+        id: 'd1_18', day: 1, word: 'remind', phonetic: '/rɪˈmaɪnd/', pos: 'v.',
+        derivatives: 'reminder (n. 提醒物、備忘錄)',
+        meaning: '提醒；使想起',
+        confusable: '',
+        collocations: [{ en: 'remind sb. of sth.', zh: '使某人想起某事' }, { en: 'remind sb. to V', zh: '提醒某人做某事' }],
+        tags: ['國中會考', '高頻搭配詞', '學測必考'],
+        example: 'This song always reminds me of my junior high school days.',
+        exampleZh: '這首歌總是讓我想起我的國中時光。',
+        audioWord: 'audio/words/remind.mp3', audioSentence: 'audio/sentences/d1_18.mp3',
+        sentenceTokens: [
+          { text: 'This', ipa: '/ðɪs/', zh: '這首' },
+          { text: 'song', ipa: '/sɔːŋ/', zh: '歌' },
+          { text: 'always', ipa: '/ˈɔːl.weɪz/', zh: '總是' },
+          { text: 'reminds', ipa: '/rɪˈmaɪndz/', zh: '使想起' },
+          { text: 'me', ipa: '/miː/', zh: '我' },
+          { text: 'of', ipa: '/əv/', zh: '關於…', grammarNote: '【必考句型】remind + 人 + of + 事物 =「使某人想起某事」；若是「提醒某人去做某事」，則用 remind + 人 + to V。' },
+          { text: 'my', ipa: '/maɪ/', zh: '我的' },
+          { text: 'junior', ipa: '/ˈdʒuːn.jɚ/', zh: '國中的' },
+          { text: 'high', ipa: '/haɪ/', zh: '高的' },
+          { text: 'school', ipa: '/skuːl/', zh: '學校' },
+          { text: 'days.', ipa: '/deɪz/', zh: '時光' }
+        ]
+      },
+      {
+        id: 'd1_19', day: 1, word: 'separate', phonetic: '/ˈsep.ə.reɪt/ (v.) /ˈsep.ɚ.ət/ (adj.)', pos: 'v. / adj.',
+        derivatives: 'separation (n. 分離) / separately (adv. 分開地)',
+        meaning: 'v. 分開、隔開；adj. 分開的、各自的',
+        confusable: '拼字陷阱：中間是 a 不是 e（sep-a-rate，口訣：裡面藏著一隻 a rat 老鼠把大家分開）。',
+        collocations: [{ en: 'separate A from B', zh: '把 A 和 B 分開' }, { en: 'in separate rooms', zh: '在各自的房間裡' }],
+        tags: ['易混淆字', '高頻搭配詞', '學測必考'],
+        example: 'Please separate the plastic bottles from the paper before recycling.',
+        exampleZh: '回收前請先把塑膠瓶和紙類分開。',
+        audioWord: 'audio/words/separate.mp3', audioSentence: 'audio/sentences/d1_19.mp3',
+        sentenceTokens: [
+          { text: 'Please', ipa: '/pliːz/', zh: '請' },
+          { text: 'separate', ipa: '/ˈsep.ə.reɪt/', zh: '分開' },
+          { text: 'the', ipa: '/ðə/', zh: '這些' },
+          { text: 'plastic', ipa: '/ˈplæs.tɪk/', zh: '塑膠的' },
+          { text: 'bottles', ipa: '/ˈbɑː.t̬əlz/', zh: '瓶子' },
+          { text: 'from', ipa: '/frʌm/', zh: '與…（分開）', grammarNote: '【必背介系詞】separate A from B =「把 A 和 B 分開」，固定搭配介系詞 from。' },
+          { text: 'the', ipa: '/ðə/', zh: '這些' },
+          { text: 'paper', ipa: '/ˈpeɪ.pɚ/', zh: '紙類' },
+          { text: 'before', ipa: '/bɪˈfɔːr/', zh: '在…之前', grammarNote: '【介系詞 + V-ing】before 在此後接動名詞 recycling（可視為 before you recycle 的簡化）。' },
+          { text: 'recycling.', ipa: '/ˌriːˈsaɪ.klɪŋ/', zh: '回收' }
+        ]
+      },
+      {
+        id: 'd1_20', day: 1, word: 'realize', phonetic: '/ˈriː.ə.laɪz/', pos: 'v.',
+        derivatives: 'realization (n. 領悟、實現)',
+        meaning: '領悟、意識到；實現（夢想）',
+        confusable: '',
+        collocations: [{ en: 'realize one’s dream', zh: '實現某人的夢想' }, { en: 'realize the importance of', zh: '意識到…的重要性' }],
+        tags: ['國中會考', '學測必考'],
+        example: 'If you keep practicing, you will soon realize how much you have improved.',
+        exampleZh: '如果你持續練習，你很快就會發現自己進步了多少。',
+        audioWord: 'audio/words/realize.mp3', audioSentence: 'audio/sentences/d1_20.mp3',
+        sentenceTokens: [
+          { text: 'If', ipa: '/ɪf/', zh: '如果', grammarNote: '【條件子句時態】If 條件子句用現在簡單式 (keep) 代替未來式，主要子句用未來式 (will realize)。' },
+          { text: 'you', ipa: '/juː/', zh: '你' },
+          { text: 'keep', ipa: '/kiːp/', zh: '持續' },
+          { text: 'practicing,', ipa: '/ˈpræk.tɪ.sɪŋ/', zh: '練習' },
+          { text: 'you', ipa: '/juː/', zh: '你' },
+          { text: 'will', ipa: '/wɪl/', zh: '將會' },
+          { text: 'soon', ipa: '/suːn/', zh: '很快地' },
+          { text: 'realize', ipa: '/ˈriː.ə.laɪz/', zh: '領悟、發現' },
+          { text: 'how', ipa: '/haʊ/', zh: '多麼', grammarNote: '【名詞子句】how much you have improved 當 realize 的受詞，採直述句語序（主詞 you 在動詞前）。' },
+          { text: 'much', ipa: '/mʌtʃ/', zh: '多' },
+          { text: 'you', ipa: '/juː/', zh: '你' },
+          { text: 'have', ipa: '/hæv/', zh: '已經' },
+          { text: 'improved.', ipa: '/ɪmˈpruːvd/', zh: '進步' }
         ]
       }
     ];
 
     /**
      * ============================================================================
-     * 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     * 3. STATE & LOCALSTORAGE PERSISTENCE
      * ============================================================================
      */
-    const STORAGE_KEY = 'gsat2028_vocab_app_v1';
+    const STORAGE_KEY = 'gsat2028_vocab_app_v2';
+    const VALID_TABS = ['today', 'all-words', 'library', 'flashcards', 'quiz', 'manage'];
 
     let state = {
-      words: [],          // All words (INITIAL_WORDS + imported)
-      statuses: {},       // { [wordId]: 'mastered' | 'review' }
-      srs: {},            // { [wordId]: { interval: number, nextReviewDate: 'YYYY-MM-DD', reps: number } }
-      targetGoal: 4000,
-      activeTab: 'tonight',
+      words: [],
+      statuses: {},       // { [id]: 'mastered' | 'review' }
+      srs: {},            // { [id]: { interval, nextReviewDate, reps } }
+      targetGoal: 2000,
+      activeTab: 'today',
       selectedDay: 1,
       selfTestMode: false,
       listeningMode: false,
-      revealedCards: {},  // { [wordId]: true } temporary reveal in self-test mode
-      bankFilterStatus: 'all',
-      bankFilterTag: 'all',
-      bankSearch: '',
-      // SRS runtime
+      revealedCards: {},  // { [id]: true }
+      // All Words View state
+      allSearch: '',
+      allSort: 'order',
+      allStatus: 'all',
+      allLetter: 'ALL',
+      // Library View state
+      libDay: 'all',
+      libStatus: 'all',
+      libTag: 'all',
+      libSearch: '',
+      // SRS Flashcard state
+      srsListening: false,
       srsQueue: [],
       srsIndex: 0,
       srsFlipped: false,
-      // Quiz runtime
+      // Quiz state
       quizQuestions: [],
       quizIndex: 0,
       quizScore: 0,
@@ -1170,19 +1122,13 @@
 
     function getTodayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function addDaysToToday(days) {
       const d = new Date();
       d.setDate(d.getDate() + days);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function loadState() {
@@ -1190,21 +1136,22 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          // Merge INITIAL_WORDS with any custom imported words without duplicates
           const customWords = Array.isArray(parsed.customWords) ? parsed.customWords : [];
           const baseSet = new Set(INITIAL_WORDS.map(w => w.word.toLowerCase()));
           const validCustom = customWords.filter(w => w && w.word && !baseSet.has(w.word.toLowerCase()));
           state.words = [...INITIAL_WORDS, ...validCustom];
           state.statuses = parsed.statuses || {};
           state.srs = parsed.srs || {};
-          state.targetGoal = parsed.targetGoal || 4000;
+          state.targetGoal = parsed.targetGoal || 2000;
         } else {
           state.words = [...INITIAL_WORDS];
         }
       } catch (e) {
-        console.error('Failed to load state:', e);
+        console.error('loadState error:', e);
         state.words = [...INITIAL_WORDS];
       }
+      // Default selectedDay to latest day
+      state.selectedDay = Math.max(...state.words.map(w => w.day || 1));
     }
 
     function saveState() {
@@ -1218,23 +1165,20 @@
           targetGoal: state.targetGoal
         }));
       } catch (e) {
-        console.error('Failed to save state:', e);
+        console.error('saveState error:', e);
       }
     }
 
     /**
      * ============================================================================
-     * 4. UI HELPERS (Toast, Countdown, Progress, Escape HTML)
+     * 4. UTILITIES (Escape, Toast, Clipboard, Countdown, Stats)
      * ============================================================================
      */
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function showToast(message, type = 'info') {
@@ -1249,42 +1193,58 @@
       toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
       toast.textContent = message;
       container.appendChild(toast);
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
       }, 2800);
     }
 
+    /**
+     * Safe clipboard copy using document.execCommand('copy') for iFrame & GitHub Pages compatibility
+     */
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製', 'error');
+      }
+    }
+
     function updateCountdown() {
       const target = new Date('2027-12-31T23:59:59');
-      const now = new Date();
-      const diffMs = target - now;
-      const days = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      const days = Math.max(0, Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24)));
       document.getElementById('countdown-days').textContent = days;
     }
 
     function getDueSrsWords() {
       const today = getTodayStr();
-      return state.words.filter(w => {
-        const record = state.srs[w.id];
-        if (!record) return true; // Never reviewed -> due today
-        return record.nextReviewDate <= today;
-      });
+      return state.words.filter(w => !state.srs[w.id] || state.srs[w.id].nextReviewDate <= today);
     }
 
     function updateHeaderAndStats() {
       const total = state.words.length;
       const mastered = state.words.filter(w => state.statuses[w.id] === 'mastered').length;
       const review = state.words.filter(w => state.statuses[w.id] === 'review').length;
-      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      const pct = state.targetGoal > 0 ? Math.min(100, Math.round((mastered / state.targetGoal) * 100)) : 0;
 
       document.getElementById('global-progress-text').textContent = `已學會 ${mastered} / ${total}`;
       document.getElementById('global-progress-bar').style.width = `${pct}%`;
       document.getElementById('global-progress-pct').textContent = `${pct}%`;
       document.getElementById('target-goal-input').value = state.targetGoal;
+
+      // Update all-words count badges across header & tabs
+      document.querySelectorAll('.all-words-count-text').forEach(el => {
+        el.textContent = total;
+      });
 
       // SRS Due Badge
       const dueCount = getDueSrsWords().length;
@@ -1296,7 +1256,6 @@
         badge.classList.add('hidden');
       }
 
-      // Import tab stats
       document.getElementById('stat-total-words').textContent = total;
       document.getElementById('stat-mastered-words').textContent = mastered;
       document.getElementById('stat-review-words').textContent = review;
@@ -1304,30 +1263,23 @@
 
     /**
      * ============================================================================
-     * 5. WORD CARD RENDERER (All 6 Fields + Self-Test + Interactive Tokens)
+     * 5. SHARED WORD CARD RENDERER (Used in #today, #library, and Detail Modal)
      * ============================================================================
      */
-    function buildTokensForWord(wordObj) {
-      if (Array.isArray(wordObj.tokens) && wordObj.tokens.length > 0) {
-        return wordObj.tokens;
-      }
-      // Fallback auto-tokenizer for imported words without manual tokens
-      return wordObj.example.split(/\s+/).map(t => ({
-        text: t,
-        ipa: '',
-        pos: '',
-        zh: '（點擊喇叭聽發音）'
+    function getTokensForWord(w) {
+      if (Array.isArray(w.sentenceTokens) && w.sentenceTokens.length > 0) return w.sentenceTokens;
+      return (w.example || '').split(/\s+/).filter(Boolean).map(t => ({
+        text: t, ipa: '', zh: '（點擊喇叭聽發音）'
       }));
     }
 
-    function renderWordCard(w, contextPrefix) {
+    function renderWordCard(w, contextPrefix, forceShowAll = false) {
       const status = state.statuses[w.id] || null;
-      const isHidden = (state.selfTestMode || state.listeningMode) && !state.revealedCards[w.id];
-      const isListeningHidden = state.listeningMode && !state.revealedCards[w.id];
+      const isHidden = !forceShowAll && (state.selfTestMode || state.listeningMode) && !state.revealedCards[w.id];
+      const isListeningHidden = !forceShowAll && state.listeningMode && !state.revealedCards[w.id];
       const cardUid = `${contextPrefix}-${w.id}`;
-      const tokens = buildTokensForWord(w);
+      const tokens = getTokensForWord(w);
 
-      // Status button styles
       const masteredBtnClass = status === 'mastered'
         ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
         : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700';
@@ -1335,52 +1287,37 @@
         ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
         : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400 hover:text-amber-700';
 
-      // Tags HTML
-      const tagsHtml = (w.tags || []).map(tag => {
-        const isConfusable = tag === '易混淆字';
-        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-          isConfusable ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-600'
-        }">#${escapeHtml(tag)}</span>`;
-      }).join('');
-
-      // Pure Listening Mode Hidden View
       if (isListeningHidden) {
         return `
-          <article class="bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm transition-all">
+          <article class="bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <button onclick="AudioPlayer.play('${escapeHtml(w.word)}', '${escapeHtml(w.audioWord || '')}')"
                   class="flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition active:scale-95">
-                  <span class="text-lg">🔊</span>
-                  <span>點擊聽單字發音</span>
+                  <span>🔊</span><span>點擊聽單字發音</span>
                 </button>
-                <button onclick="AudioPlayer.play('${escapeHtml(w.example)}', '${escapeHtml(w.audioSent || '')}')"
+                <button onclick="AudioPlayer.play('${escapeHtml(w.example)}', '${escapeHtml(w.audioSentence || '')}')"
                   class="px-3.5 py-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs sm:text-sm rounded-xl transition">
                   🎧 聽例句
                 </button>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="revealCard('${w.id}')"
-                  class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition">
-                  👁️ 核對拼字與字義
-                </button>
-              </div>
+              <button onclick="revealCard('${w.id}')"
+                class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition self-start sm:self-auto">
+                👁️ 核對拼字與字義
+              </button>
             </div>
           </article>
         `;
       }
 
-      // Standard Self-Test Hidden View (Shows ONLY English Word)
       if (isHidden) {
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-all">
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(w.word)}</h3>
                 <button onclick="AudioPlayer.play('${escapeHtml(w.word)}', '${escapeHtml(w.audioWord || '')}')"
-                  class="p-2 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition" title="播放發音">
-                  🔊
-                </button>
+                  class="p-2 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition" title="播放發音">🔊</button>
               </div>
               <button onclick="revealCard('${w.id}')"
                 class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition self-start sm:self-auto">
@@ -1391,17 +1328,13 @@
         `;
       }
 
-      // Interactive Example Sentence Tokens HTML
-      const tokensHtml = tokens.map((tok, idx) => {
-        const hasGrammar = Boolean(tok.grammarNote);
-        return `<button type="button"
-          onclick="showTokenDetail('${cardUid}', '${w.id}', ${idx})"
-          class="token-btn inline-block px-1 py-0.5 rounded-md hover:bg-indigo-100 hover:text-indigo-900 text-left ${
-            hasGrammar ? 'token-grammar font-semibold text-indigo-900' : 'text-slate-800'
-          }">${escapeHtml(tok.text)}</button>`;
-      }).join(' ');
+      const tagsHtml = (w.tags || []).map(tag => {
+        const isConfusable = tag === '易混淆字';
+        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+          isConfusable ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-600'
+        }">#${escapeHtml(tag)}</span>`;
+      }).join('');
 
-      // Collocations HTML
       const collocationsHtml = (w.collocations || []).map(c => `
         <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
           <span class="font-semibold text-indigo-700">${escapeHtml(c.en)}</span>
@@ -1409,40 +1342,37 @@
         </div>
       `).join('');
 
+      const tokensHtml = tokens.map((tok, idx) => `
+        <button type="button" onclick="showTokenDetail('${cardUid}', '${w.id}', ${idx})"
+          class="token-btn inline-block px-1 py-0.5 rounded-md hover:bg-indigo-100 hover:text-indigo-900 text-left ${
+            tok.grammarNote ? 'token-grammar font-semibold text-indigo-900' : 'text-slate-800'
+          }">${escapeHtml(tok.text)}</button>
+      `).join(' ');
+
       return `
         <article class="bg-white rounded-2xl border ${
           status === 'mastered' ? 'border-emerald-200' : status === 'review' ? 'border-amber-300' : 'border-slate-200'
-        } p-4 sm:p-5 shadow-sm hover:shadow-md transition-shadow space-y-4">
-          <!-- Card Header: Word, IPA, Audio, Status Toggles -->
+        } p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
             <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
                 <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(w.word)}</h3>
-                <span class="text-sm font-mono text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">${escapeHtml(w.ipa)}</span>
+                <span class="text-sm font-mono text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">${escapeHtml(w.phonetic || '')}</span>
                 <button onclick="AudioPlayer.play('${escapeHtml(w.word)}', '${escapeHtml(w.audioWord || '')}')"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95"
-                  title="播放單字發音">
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95">
                   🔊 發音
                 </button>
-                <span class="text-xs font-semibold text-slate-400">Day ${w.day}</span>
+                <span class="text-xs font-semibold text-slate-400">Day ${w.day || 1}</span>
               </div>
               <div class="flex flex-wrap gap-1.5 pt-0.5">${tagsHtml}</div>
             </div>
 
-            <!-- Mutually Exclusive Status Buttons -->
             <div class="flex items-center gap-2 shrink-0">
-              <button onclick="toggleWordStatus('${w.id}', 'mastered')"
-                class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${masteredBtnClass}">
-                ✅ 已學會
-              </button>
-              <button onclick="toggleWordStatus('${w.id}', 'review')"
-                class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${reviewBtnClass}">
-                ⚠️ 需複習
-              </button>
+              <button onclick="toggleWordStatus('${w.id}', 'mastered')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${masteredBtnClass}">✅ 已學會</button>
+              <button onclick="toggleWordStatus('${w.id}', 'review')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${reviewBtnClass}">⚠️ 需複習</button>
             </div>
           </div>
 
-          <!-- 2 & 3. Meaning & Derivatives -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-100">
             <div>
               <div class="text-[11px] font-bold text-slate-400 uppercase mb-0.5">中文意思</div>
@@ -1451,56 +1381,43 @@
             <div>
               <div class="text-[11px] font-bold text-slate-400 uppercase mb-0.5">詞性與常見詞性變化</div>
               <div class="text-xs sm:text-sm text-slate-700">
-                <span class="font-bold text-indigo-700 mr-1">${escapeHtml(w.pos)}</span>
+                <span class="font-bold text-indigo-700 mr-1">${escapeHtml(w.pos || '')}</span>
                 <span>${escapeHtml(w.derivatives || '—')}</span>
               </div>
             </div>
           </div>
 
-          <!-- Confusable Word Callout (if present) -->
-          ${w.confusableNote ? `
+          ${w.confusable ? `
             <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs sm:text-sm text-rose-900 leading-relaxed">
-              💡 ${escapeHtml(w.confusableNote)}
+              💡 <strong>易混淆字辨析：</strong>${escapeHtml(w.confusable)}
             </div>
           ` : ''}
 
-          <!-- 4. High-frequency Collocations -->
-          <div>
-            <div class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">高頻搭配詞 (Collocations)</div>
-            <div class="flex flex-wrap gap-2">${collocationsHtml}</div>
-          </div>
+          ${collocationsHtml ? `
+            <div>
+              <div class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">高頻搭配詞 (Collocations)</div>
+              <div class="flex flex-wrap gap-2">${collocationsHtml}</div>
+            </div>
+          ` : ''}
 
-          <!-- 5 & 6. Interactive Example Sentence + Translation -->
           <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-3.5 space-y-2">
             <div class="flex items-start justify-between gap-2">
-              <div class="text-sm sm:text-base leading-relaxed font-medium">
-                ${tokensHtml}
-              </div>
-              <button onclick="AudioPlayer.play('${escapeHtml(w.example)}', '${escapeHtml(w.audioSent || '')}')"
-                class="shrink-0 p-2 rounded-xl bg-white border border-indigo-200 text-indigo-600 hover:bg-indigo-600 hover:text-white transition shadow-sm"
-                title="播放整句例句發音">
-                🔊
-              </button>
+              <div class="text-sm sm:text-base leading-relaxed font-medium">${tokensHtml}</div>
+              <button onclick="AudioPlayer.play('${escapeHtml(w.example)}', '${escapeHtml(w.audioSentence || '')}')"
+                class="shrink-0 p-2 rounded-xl bg-white border border-indigo-200 text-indigo-600 hover:bg-indigo-600 hover:text-white transition shadow-sm" title="播放整句例句">🔊</button>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(w.exampleZh)}</p>
-
-            <!-- Inline Token & Grammar Inspector Panel (Hidden until a token is clicked) -->
+            <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(w.exampleZh || '')}</p>
             <div id="token-panel-${cardUid}" class="hidden mt-2 bg-white border border-indigo-200 rounded-xl p-3 shadow-sm text-xs sm:text-sm space-y-2"></div>
           </div>
         </article>
       `;
     }
 
-    /**
-     * Requirement 8: Show clicked token's phonetic, pronunciation, meaning & grammar note
-     */
     window.showTokenDetail = function(cardUid, wordId, tokenIdx) {
-      const wordObj = state.words.find(w => w.id === wordId);
-      if (!wordObj) return;
-      const tokens = buildTokensForWord(wordObj);
-      const tok = tokens[tokenIdx];
+      const w = state.words.find(item => item.id === wordId);
+      if (!w) return;
+      const tok = getTokensForWord(w)[tokenIdx];
       if (!tok) return;
-
       const cleanWord = tok.text.replace(/[.,!?;:'"()]/g, '');
       const panel = document.getElementById(`token-panel-${cardUid}`);
       if (!panel) return;
@@ -1511,18 +1428,11 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-extrabold text-indigo-700 text-base">${escapeHtml(cleanWord)}</span>
             ${tok.ipa ? `<span class="font-mono text-xs text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">${escapeHtml(tok.ipa)}</span>` : ''}
-            ${tok.pos ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">${escapeHtml(tok.pos)}</span>` : ''}
-            <button onclick="AudioPlayer.play('${escapeHtml(cleanWord)}')"
-              class="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-semibold">
-              🔊 唸這個字
-            </button>
+            <button onclick="AudioPlayer.play('${escapeHtml(cleanWord)}')" class="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-semibold">🔊 唸這個字</button>
           </div>
-          <button onclick="document.getElementById('token-panel-${cardUid}').classList.add('hidden')"
-            class="text-slate-400 hover:text-slate-600 font-bold px-1.5">✕</button>
+          <button onclick="document.getElementById('token-panel-${cardUid}').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 font-bold px-1.5">✕</button>
         </div>
-        <div class="text-slate-700">
-          <span class="font-bold text-slate-500">本句字義：</span>${escapeHtml(tok.zh)}
-        </div>
+        <div class="text-slate-700"><span class="font-bold text-slate-500">本句字義：</span>${escapeHtml(tok.zh)}</div>
         ${tok.grammarNote ? `
           <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-amber-900 leading-relaxed">
             <div class="font-bold text-amber-800 mb-0.5">📐 文法結構解析</div>
@@ -1534,7 +1444,7 @@
 
     window.revealCard = function(wordId) {
       state.revealedCards[wordId] = true;
-      renderCurrentTab();
+      renderActiveTab();
     };
 
     window.toggleWordStatus = function(wordId, newStatus) {
@@ -1545,56 +1455,199 @@
       }
       saveState();
       updateHeaderAndStats();
-      renderCurrentTab();
+      renderActiveTab();
+      // If detail modal is open for this word, refresh it too
+      const modal = document.getElementById('word-detail-modal');
+      if (!modal.classList.contains('hidden') && modal.dataset.wordId === wordId) {
+        openWordDetailModal(wordId);
+      }
     };
 
     /**
      * ============================================================================
-     * 6. TAB 1: TONIGHT'S REVIEW RENDERER
+     * 6. TAB 1: TONIGHT'S REVIEW (#today)
      * ============================================================================
      */
-    function renderTonightTab() {
-      const days = [...new Set(state.words.map(w => w.day))].sort((a, b) => a - b);
-      const select = document.getElementById('tonight-day-select');
-      select.innerHTML = days.map(d => `<option value="${d}" ${d === state.selectedDay ? 'selected' : ''}>Day ${d}（20 字）</option>`).join('');
+    function renderTodayTab() {
+      const days = [...new Set(state.words.map(w => w.day || 1))].sort((a, b) => a - b);
+      const select = document.getElementById('today-day-select');
+      select.innerHTML = days.map(d => `<option value="${d}" ${d === state.selectedDay ? 'selected' : ''}>Day ${d}</option>`).join('');
 
-      const dayWords = state.words.filter(w => w.day === state.selectedDay);
-      const masteredCount = dayWords.filter(w => state.statuses[w.id] === 'mastered').length;
-      const pct = dayWords.length > 0 ? Math.round((masteredCount / dayWords.length) * 100) : 0;
+      const dayWords = state.words.filter(w => (w.day || 1) === state.selectedDay);
+      const mastered = dayWords.filter(w => state.statuses[w.id] === 'mastered').length;
+      const pct = dayWords.length > 0 ? Math.round((mastered / dayWords.length) * 100) : 0;
 
-      document.getElementById('tonight-progress-text').textContent = `${masteredCount} / ${dayWords.length}`;
-      document.getElementById('tonight-progress-bar').style.width = `${pct}%`;
+      document.getElementById('today-progress-text').textContent = `${mastered} / ${dayWords.length}`;
+      document.getElementById('today-progress-bar').style.width = `${pct}%`;
 
-      const container = document.getElementById('tonight-cards-container');
-      container.innerHTML = dayWords.map(w => renderWordCard(w, 'tonight')).join('');
+      document.getElementById('today-cards-container').innerHTML = dayWords.map(w => renderWordCard(w, 'today')).join('');
     }
 
     /**
      * ============================================================================
-     * 7. TAB 2: INTERACTIVE WORD BANK RENDERER
+     * 7. TAB 2: ALL WORDS OVERVIEW (#all-words) - NEW DEDICATED VIEW
      * ============================================================================
      */
-    function renderBankTab() {
-      // Build dynamic tag filter buttons
-      const allTags = [...new Set(state.words.flatMap(w => w.tags || []))];
-      const tagContainer = document.getElementById('bank-tag-filters');
-      tagContainer.innerHTML = [
-        `<button onclick="setBankTag('all')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
-          state.bankFilterTag === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-        }">全部標籤</button>`,
-        ...allTags.map(t => `
-          <button onclick="setBankTag('${escapeHtml(t)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
-            state.bankFilterTag === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-          }">#${escapeHtml(t)}</button>
-        `)
+    function renderAllWordsTab() {
+      const total = state.words.length;
+      const masteredCount = state.words.filter(w => state.statuses[w.id] === 'mastered').length;
+      const reviewCount = state.words.filter(w => state.statuses[w.id] === 'review').length;
+      const unmarkedCount = total - masteredCount - reviewCount;
+
+      // 1. Status Summary Pills
+      const pills = [
+        { key: 'all', label: `全部 (${total})`, active: 'bg-indigo-600 text-white', idle: 'bg-slate-100 text-slate-700 hover:bg-slate-200' },
+        { key: 'mastered', label: `✅ 已學會 (${masteredCount})`, active: 'bg-emerald-600 text-white', idle: 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' },
+        { key: 'review', label: `⚠️ 需複習 (${reviewCount})`, active: 'bg-amber-500 text-white', idle: 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100' },
+        { key: 'unmarked', label: `⬜ 未標記 (${unmarkedCount})`, active: 'bg-slate-700 text-white', idle: 'bg-slate-100 text-slate-600 hover:bg-slate-200' }
+      ];
+      document.getElementById('all-status-pills').innerHTML = pills.map(p => `
+        <button onclick="setAllStatus('${p.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.allStatus === p.key ? p.active : p.idle}">
+          ${p.label}
+        </button>
+      `).join('');
+
+      // 2. A-Z Quick Jump Filter Bar
+      const presentLetters = new Set(state.words.map(w => w.word.charAt(0).toUpperCase()));
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      document.getElementById('all-az-bar').innerHTML = [
+        `<button onclick="setAllLetter('ALL')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+          state.allLetter === 'ALL' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }">全部</button>`,
+        ...alphabet.map(ch => {
+          const has = presentLetters.has(ch);
+          const isActive = state.allLetter === ch;
+          return `<button onclick="setAllLetter('${ch}')" ${has ? '' : 'disabled'} class="w-7 h-7 rounded-lg text-xs font-bold transition ${
+            isActive ? 'bg-indigo-600 text-white shadow-sm'
+            : has ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200'
+            : 'bg-slate-50 text-slate-300 cursor-not-allowed'
+          }">${ch}</button>`;
+        })
       ].join('');
 
-      // Filter words
-      const q = state.bankSearch.trim().toLowerCase();
-      const filtered = state.words.filter(w => {
+      // 3. Filter & Sort
+      const q = state.allSearch.trim().toLowerCase();
+      let list = state.words.filter(w => {
         const st = state.statuses[w.id] || 'unmarked';
-        if (state.bankFilterStatus !== 'all' && st !== state.bankFilterStatus) return false;
-        if (state.bankFilterTag !== 'all' && !(w.tags || []).includes(state.bankFilterTag)) return false;
+        if (state.allStatus !== 'all' && st !== state.allStatus) return false;
+        if (state.allLetter !== 'ALL' && w.word.charAt(0).toUpperCase() !== state.allLetter) return false;
+        if (q) {
+          const hay = `${w.word} ${w.meaning} ${(w.tags || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.allSort === 'az') {
+        list.sort((a, b) => a.word.localeCompare(b.word));
+      } else if (state.allSort === 'za') {
+        list.sort((a, b) => b.word.localeCompare(a.word));
+      } else if (state.allSort === 'status') {
+        const rank = { review: 0, unmarked: 1, mastered: 2 };
+        list.sort((a, b) => rank[state.statuses[a.id] || 'unmarked'] - rank[state.statuses[b.id] || 'unmarked']);
+      } else {
+        list.sort((a, b) => (a.day || 1) - (b.day || 1) || a.id.localeCompare(b.id));
+      }
+
+      // 4. Render Table Rows
+      const tbody = document.getElementById('all-words-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">找不到符合條件的單字。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(w => {
+        const st = state.statuses[w.id] || null;
+        const tagsHtml = (w.tags || []).map(t => `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+          t === '易混淆字' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-500'
+        }">#${escapeHtml(t)}</span>`).join(' ');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-3 sm:px-4 align-middle">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-[11px]">D${w.day || 1}</span>
+            </td>
+            <td class="py-3 px-3 sm:px-4 align-middle">
+              <div class="flex items-center gap-2">
+                <button onclick="openWordDetailModal('${w.id}')" class="font-extrabold text-slate-900 hover:text-indigo-600 text-sm sm:text-base text-left transition">
+                  ${escapeHtml(w.word)}
+                </button>
+                <button onclick="AudioPlayer.play('${escapeHtml(w.word)}', '${escapeHtml(w.audioWord || '')}')"
+                  class="no-print w-6 h-6 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs shrink-0" title="播放發音">🔊</button>
+              </div>
+              <div class="text-[11px] font-mono text-slate-400">${escapeHtml(w.phonetic || '')}</div>
+            </td>
+            <td class="py-3 px-3 sm:px-4 align-middle hidden sm:table-cell font-semibold text-indigo-700 text-xs">
+              ${escapeHtml(w.pos || '')}
+            </td>
+            <td class="py-3 px-3 sm:px-4 align-middle">
+              <div class="font-medium text-slate-800">${escapeHtml(w.meaning)}</div>
+              <div class="mt-1 flex flex-wrap gap-1">${tagsHtml}</div>
+            </td>
+            <td class="py-3 px-3 sm:px-4 align-middle text-center no-print">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="toggleWordStatus('${w.id}', 'mastered')" title="標記已學會"
+                  class="px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
+                    st === 'mastered' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-500 border-slate-200 hover:border-emerald-400'
+                  }">✅</button>
+                <button onclick="toggleWordStatus('${w.id}', 'review')" title="標記需複習"
+                  class="px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
+                    st === 'review' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-500 border-slate-200 hover:border-amber-400'
+                  }">⚠️</button>
+              </div>
+            </td>
+            <td class="py-3 px-3 sm:px-4 align-middle text-right no-print">
+              <button onclick="openWordDetailModal('${w.id}')"
+                class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition whitespace-nowrap">
+                詳情 / 例句解析
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.setAllStatus = function(st) { state.allStatus = st; renderAllWordsTab(); };
+    window.setAllLetter = function(ch) { state.allLetter = ch; renderAllWordsTab(); };
+
+    window.openWordDetailModal = function(wordId) {
+      const w = state.words.find(item => item.id === wordId);
+      if (!w) return;
+      const modal = document.getElementById('word-detail-modal');
+      modal.dataset.wordId = wordId;
+      document.getElementById('word-detail-modal-body').innerHTML = renderWordCard(w, 'modal', true);
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeWordDetailModal() {
+      document.getElementById('word-detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * ============================================================================
+     * 8. TAB 3: INTERACTIVE WORD LIBRARY (#library)
+     * ============================================================================
+     */
+    function renderLibraryTab() {
+      const days = [...new Set(state.words.map(w => w.day || 1))].sort((a, b) => a - b);
+      const daySel = document.getElementById('lib-day-select');
+      daySel.innerHTML = `<option value="all" ${state.libDay === 'all' ? 'selected' : ''}>全部天數</option>` +
+        days.map(d => `<option value="${d}" ${String(state.libDay) === String(d) ? 'selected' : ''}>Day ${d}</option>`).join('');
+
+      const allTags = [...new Set(state.words.flatMap(w => w.tags || []))];
+      document.getElementById('lib-tag-filters').innerHTML = [
+        `<button onclick="setLibTag('all')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${state.libTag === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">全部標籤</button>`,
+        ...allTags.map(t => `<button onclick="setLibTag('${escapeHtml(t)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${state.libTag === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">#${escapeHtml(t)}</button>`)
+      ].join('');
+
+      const q = state.libSearch.trim().toLowerCase();
+      const filtered = state.words.filter(w => {
+        if (state.libDay !== 'all' && String(w.day || 1) !== String(state.libDay)) return false;
+        const st = state.statuses[w.id] || 'unmarked';
+        if (state.libStatus !== 'all' && st !== state.libStatus) return false;
+        if (state.libTag !== 'all' && !(w.tags || []).includes(state.libTag)) return false;
         if (q) {
           const hay = `${w.word} ${w.meaning} ${w.derivatives || ''} ${(w.collocations || []).map(c => c.en + c.zh).join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1602,38 +1655,25 @@
         return true;
       });
 
-      document.getElementById('bank-count-label').textContent = `顯示 ${filtered.length} / ${state.words.length} 個單字`;
-      const container = document.getElementById('bank-cards-container');
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
-            找不到符合篩選條件的單字，請試著切換狀態或清除搜尋關鍵字。
-          </div>
-        `;
-      } else {
-        container.innerHTML = filtered.map(w => renderWordCard(w, 'bank')).join('');
-      }
+      document.getElementById('lib-count-label').textContent = `顯示 ${filtered.length} / ${state.words.length} 個單字`;
+      const container = document.getElementById('lib-cards-container');
+      container.innerHTML = filtered.length === 0
+        ? `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">找不到符合篩選條件的單字。</div>`
+        : filtered.map(w => renderWordCard(w, 'lib')).join('');
     }
 
-    window.setBankTag = function(tag) {
-      state.bankFilterTag = tag;
-      renderBankTab();
-    };
+    window.setLibTag = function(tag) { state.libTag = tag; renderLibraryTab(); };
 
     /**
      * ============================================================================
-     * 8. TAB 3: FLASHCARD & SRS (SM-2 Style)
+     * 9. TAB 4: FLASHCARDS & SM-2 SRS (#flashcards)
      * ============================================================================
      */
     function initSrsQueue() {
       const mode = document.getElementById('srs-mode-select').value;
-      if (mode === 'due') {
-        state.srsQueue = getDueSrsWords();
-      } else if (mode === 'review') {
-        state.srsQueue = state.words.filter(w => state.statuses[w.id] === 'review');
-      } else {
-        state.srsQueue = [...state.words].sort(() => Math.random() - 0.5);
-      }
+      if (mode === 'due') state.srsQueue = getDueSrsWords();
+      else if (mode === 'review') state.srsQueue = state.words.filter(w => state.statuses[w.id] === 'review');
+      else state.srsQueue = [...state.words].sort(() => Math.random() - 0.5);
       state.srsIndex = 0;
       state.srsFlipped = false;
       renderSrsStage();
@@ -1646,7 +1686,7 @@
           <div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center space-y-3 shadow-sm">
             <div class="text-4xl">🎉</div>
             <h3 class="text-lg font-bold text-slate-900">太棒了！目前的 SRS 複習佇列已全部完成！</h3>
-            <p class="text-xs sm:text-sm text-slate-500">系統已記錄你的記憶間隔，到期時會自動提醒你回來複習。</p>
+            <p class="text-xs sm:text-sm text-slate-500">系統已記錄你的記憶間隔，到期時會自動提醒。</p>
             <button onclick="document.getElementById('srs-mode-select').value='all'; initSrsQueue();"
               class="mt-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
               🔄 改為全部單字隨機練習
@@ -1660,6 +1700,10 @@
       const rec = state.srs[w.id];
       const nextInfo = rec ? `上次間隔：${rec.interval} 天` : '首次 SRS 複習';
 
+      if (state.srsListening && !state.srsFlipped) {
+        setTimeout(() => AudioPlayer.play(w.word, w.audioWord || ''), 120);
+      }
+
       stage.innerHTML = `
         <div class="space-y-4">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
@@ -1667,14 +1711,18 @@
             <span>${nextInfo}</span>
           </div>
 
-          <!-- 3D Flip Card -->
           <div class="perspective-1000 cursor-pointer" onclick="flipSrsCard()">
             <div id="srs-card-inner" class="relative w-full min-h-[290px] transition-transform duration-500 transform-style-3d ${state.srsFlipped ? 'rotate-y-180' : ''}">
               <!-- Front -->
               <div class="absolute inset-0 backface-hidden bg-white rounded-2xl border-2 border-indigo-100 shadow-md p-6 flex flex-col items-center justify-center text-center space-y-4">
                 <span class="text-xs font-bold text-indigo-500 uppercase tracking-wider">點擊卡片翻面看答案</span>
-                <div class="text-4xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(w.word)}</div>
-                <div class="text-base font-mono text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg">${escapeHtml(w.ipa)}</div>
+                ${state.srsListening ? `
+                  <div class="text-5xl">🎧</div>
+                  <div class="text-sm font-bold text-slate-600">純聽力閃卡模式：聽發音回想拼字與中文</div>
+                ` : `
+                  <div class="text-4xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(w.word)}</div>
+                  <div class="text-base font-mono text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg">${escapeHtml(w.phonetic || '')}</div>
+                `}
                 <button type="button" onclick="event.stopPropagation(); AudioPlayer.play('${escapeHtml(w.word)}', '${escapeHtml(w.audioWord || '')}')"
                   class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition">
                   🔊 播放發音
@@ -1685,35 +1733,26 @@
               <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-2xl border-2 border-emerald-200 shadow-md p-6 flex flex-col justify-between space-y-3 overflow-y-auto">
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <span class="text-xl font-extrabold text-slate-900">${escapeHtml(w.word)}</span>
-                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(w.pos)}</span>
+                    <span class="text-xl font-extrabold text-slate-900">${escapeHtml(w.word)} <span class="text-xs font-mono text-indigo-500 font-normal">${escapeHtml(w.phonetic || '')}</span></span>
+                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(w.pos || '')}</span>
                   </div>
                   <div class="text-base font-bold text-emerald-700">${escapeHtml(w.meaning)}</div>
-                  ${w.confusableNote ? `<div class="text-xs bg-rose-50 text-rose-800 p-2 rounded-lg border border-rose-200">${escapeHtml(w.confusableNote)}</div>` : ''}
+                  ${w.confusable ? `<div class="text-xs bg-rose-50 text-rose-800 p-2 rounded-lg border border-rose-200">${escapeHtml(w.confusable)}</div>` : ''}
                   <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs sm:text-sm space-y-1">
                     <div class="font-medium text-slate-800">${escapeHtml(w.example)}</div>
                     <div class="text-slate-500">${escapeHtml(w.exampleZh)}</div>
                   </div>
                 </div>
-                <div class="text-center text-[11px] text-slate-400">請在下方點選你的記憶程度，安排下次複習時間</div>
+                <div class="text-center text-[11px] text-slate-400">請在下方點選熟練度，排程下次複習</div>
               </div>
             </div>
           </div>
 
-          <!-- 4 SRS Rating Buttons -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
-            <button onclick="rateSrsWord('${w.id}', 1, 'review')" class="py-3 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition">
-              😵 忘記<br><span class="text-[11px] font-normal">1 天後複習</span>
-            </button>
-            <button onclick="rateSrsWord('${w.id}', 2, 'review')" class="py-3 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition">
-              🤔 困難<br><span class="text-[11px] font-normal">2 天後複習</span>
-            </button>
-            <button onclick="rateSrsWord('${w.id}', 4, 'mastered')" class="py-3 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-xs sm:text-sm transition">
-              🙂 良好<br><span class="text-[11px] font-normal">4 天後複習</span>
-            </button>
-            <button onclick="rateSrsWord('${w.id}', 7, 'mastered')" class="py-3 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs sm:text-sm transition">
-              😎 簡單<br><span class="text-[11px] font-normal">7 天後複習</span>
-            </button>
+            <button onclick="rateSrsWord('${w.id}', 1, 'review')" class="py-3 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition">😵 忘記/重來<br><span class="text-[11px] font-normal">1 天後</span></button>
+            <button onclick="rateSrsWord('${w.id}', 2, 'review')" class="py-3 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition">🤔 模糊<br><span class="text-[11px] font-normal">2 天後</span></button>
+            <button onclick="rateSrsWord('${w.id}', 4, 'mastered')" class="py-3 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-xs sm:text-sm transition">🙂 記住了<br><span class="text-[11px] font-normal">4 天後</span></button>
+            <button onclick="rateSrsWord('${w.id}', 7, 'mastered')" class="py-3 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs sm:text-sm transition">😎 很熟練<br><span class="text-[11px] font-normal">7 天後</span></button>
           </div>
         </div>
       `;
@@ -1727,16 +1766,9 @@
 
     window.rateSrsWord = function(wordId, days, suggestedStatus) {
       const prev = state.srs[wordId] || { reps: 0 };
-      state.srs[wordId] = {
-        interval: days,
-        nextReviewDate: addDaysToToday(days),
-        reps: prev.reps + 1
-      };
-      if (suggestedStatus === 'review') {
-        state.statuses[wordId] = 'review';
-      } else if (suggestedStatus === 'mastered' && state.statuses[wordId] !== 'review') {
-        state.statuses[wordId] = 'mastered';
-      }
+      state.srs[wordId] = { interval: days, nextReviewDate: addDaysToToday(days), reps: prev.reps + 1 };
+      if (suggestedStatus === 'review') state.statuses[wordId] = 'review';
+      else if (suggestedStatus === 'mastered' && state.statuses[wordId] !== 'review') state.statuses[wordId] = 'mastered';
       saveState();
       updateHeaderAndStats();
       state.srsIndex++;
@@ -1746,40 +1778,29 @@
 
     /**
      * ============================================================================
-     * 9. TAB 4: 4-OPTION MULTIPLE-CHOICE QUIZ
+     * 10. TAB 5: 4-CHOICE POP QUIZ (#quiz)
      * ============================================================================
      */
     function startQuiz() {
       const mode = document.getElementById('quiz-mode-select').value;
       const scope = document.getElementById('quiz-scope-select').value;
-
       let pool = [...state.words];
-      if (scope === 'review') {
-        pool = pool.filter(w => state.statuses[w.id] === 'review');
-      } else if (scope === 'confusable') {
-        pool = pool.filter(w => (w.tags || []).includes('易混淆字'));
-      }
+      if (scope === 'review') pool = pool.filter(w => state.statuses[w.id] === 'review');
+      else if (scope === 'confusable') pool = pool.filter(w => (w.tags || []).includes('易混淆字'));
 
       if (pool.length < 4) {
-        showToast('符合範圍的單字不足 4 個，已自動切換為「全部單字」出題。', 'warning');
+        showToast('符合範圍的單字不足 4 個，已自動切換為全部單字出題', 'warning');
         pool = [...state.words];
       }
 
-      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
-      state.quizQuestions = shuffled.map(target => {
-        // Smart distractors: prioritize confusable words first
+      const selected = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+      state.quizQuestions = selected.map(target => {
         const others = state.words.filter(w => w.id !== target.id);
-        const confusables = others.filter(w => (w.tags || []).includes('易混淆字'));
-        const nonConfusables = others.filter(w => !(w.tags || []).includes('易混淆字'));
-        const distractors = [
-          ...confusables.sort(() => Math.random() - 0.5),
-          ...nonConfusables.sort(() => Math.random() - 0.5)
-        ].slice(0, 3);
-
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        return { target, options, mode };
+        const confusables = others.filter(w => (w.tags || []).includes('易混淆字')).sort(() => Math.random() - 0.5);
+        const rest = others.filter(w => !(w.tags || []).includes('易混淆字')).sort(() => Math.random() - 0.5);
+        const distractors = [...confusables, ...rest].slice(0, 3);
+        return { target, options: [target, ...distractors].sort(() => Math.random() - 0.5), mode };
       });
-
       state.quizIndex = 0;
       state.quizScore = 0;
       state.quizAnswered = false;
@@ -1790,7 +1811,6 @@
     function renderQuizQuestion() {
       const container = document.getElementById('quiz-container');
       if (state.quizIndex >= state.quizQuestions.length) {
-        const total = state.quizQuestions.length;
         const wrongHtml = state.quizWrongList.length > 0
           ? `<div class="text-left bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
               <div class="text-xs font-bold text-amber-800">⚠️ 以下答錯單字已自動標記為「需複習」：</div>
@@ -1802,39 +1822,31 @@
 
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-4 shadow-sm">
-            <div class="text-3xl font-extrabold text-indigo-600">${state.quizScore} / ${total} 分</div>
+            <div class="text-3xl font-extrabold text-indigo-600">${state.quizScore} / ${state.quizQuestions.length} 分</div>
             ${wrongHtml}
-            <button onclick="startQuiz()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm">
-              🔄 再測一次
-            </button>
+            <button onclick="startQuiz()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm">🔄 再測一次</button>
           </div>
         `;
         return;
       }
 
-      const q = state.quizQuestions[state.quizIndex];
-      const { target, options, mode } = q;
-
+      const { target, options, mode } = state.quizQuestions[state.quizIndex];
       let promptHtml = '';
       if (mode === 'en2zh') {
         promptHtml = `
           <div class="text-3xl font-extrabold text-slate-900">${escapeHtml(target.word)}</div>
-          <div class="text-sm font-mono text-indigo-600">${escapeHtml(target.ipa)}</div>
-          <button onclick="AudioPlayer.play('${escapeHtml(target.word)}', '${escapeHtml(target.audioWord || '')}')"
-            class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold hover:bg-indigo-100">🔊 聽發音</button>
+          <div class="text-sm font-mono text-indigo-600">${escapeHtml(target.phonetic || '')}</div>
+          <button onclick="AudioPlayer.play('${escapeHtml(target.word)}', '${escapeHtml(target.audioWord || '')}')" class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold hover:bg-indigo-100">🔊 聽發音</button>
         `;
       } else if (mode === 'zh2en') {
         promptHtml = `
           <div class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHtml(target.meaning)}</div>
-          <div class="text-xs text-slate-500">詞性：${escapeHtml(target.pos)}</div>
+          <div class="text-xs text-slate-500">詞性：${escapeHtml(target.pos || '')}</div>
         `;
       } else {
         promptHtml = `
-          <button onclick="AudioPlayer.play('${escapeHtml(target.word)}', '${escapeHtml(target.audioWord || '')}')"
-            class="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base rounded-2xl shadow-md transition active:scale-95">
-            🎧 點擊播放題目語音
-          </button>
-          <div class="text-xs text-slate-400">聽發音，選出正確的中文意思</div>
+          <button onclick="AudioPlayer.play('${escapeHtml(target.word)}', '${escapeHtml(target.audioWord || '')}')" class="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base rounded-2xl shadow-md transition active:scale-95">🎧 點擊播放題目語音</button>
+          <div class="text-xs text-slate-400">聽發音，選出正確中文意思</div>
         `;
         setTimeout(() => AudioPlayer.play(target.word, target.audioWord || ''), 150);
       }
@@ -1845,21 +1857,15 @@
             <span>第 ${state.quizIndex + 1} / ${state.quizQuestions.length} 題</span>
             <span>目前得分：${state.quizScore}</span>
           </div>
-
-          <div class="py-4 text-center space-y-2 border-b border-slate-100">
-            ${promptHtml}
-          </div>
-
-          <div class="grid grid-cols-1 gap-2.5" id="quiz-options-box">
+          <div class="py-4 text-center space-y-2 border-b border-slate-100">${promptHtml}</div>
+          <div class="grid grid-cols-1 gap-2.5">
             ${options.map((opt, idx) => `
-              <button onclick="selectQuizOption(${idx})"
-                class="quiz-opt-btn text-left px-4 py-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 font-medium text-sm transition">
+              <button onclick="selectQuizOption(${idx})" class="quiz-opt-btn text-left px-4 py-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 font-medium text-sm transition">
                 <span class="inline-block w-6 font-bold text-indigo-600">${String.fromCharCode(65 + idx)}.</span>
-                ${mode === 'zh2en' ? `<strong>${escapeHtml(opt.word)}</strong> <span class="text-xs text-slate-400">${escapeHtml(opt.ipa)}</span>` : escapeHtml(opt.meaning)}
+                ${mode === 'zh2en' ? `<strong>${escapeHtml(opt.word)}</strong> <span class="text-xs text-slate-400">${escapeHtml(opt.phonetic || '')}</span>` : escapeHtml(opt.meaning)}
               </button>
             `).join('')}
           </div>
-
           <div id="quiz-feedback" class="hidden space-y-3"></div>
         </div>
       `;
@@ -1868,24 +1874,17 @@
     window.selectQuizOption = function(selectedIdx) {
       if (state.quizAnswered) return;
       state.quizAnswered = true;
-
       const q = state.quizQuestions[state.quizIndex];
-      const chosen = q.options[selectedIdx];
-      const isCorrect = chosen.id === q.target.id;
+      const isCorrect = q.options[selectedIdx].id === q.target.id;
 
-      const btns = document.querySelectorAll('.quiz-opt-btn');
-      btns.forEach((btn, idx) => {
+      document.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
         btn.disabled = true;
-        if (q.options[idx].id === q.target.id) {
-          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
-        } else if (idx === selectedIdx && !isCorrect) {
-          btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-800');
-        }
+        if (q.options[idx].id === q.target.id) btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-800');
       });
 
-      if (isCorrect) {
-        state.quizScore++;
-      } else {
+      if (isCorrect) state.quizScore++;
+      else {
         state.quizWrongList.push(q.target);
         state.statuses[q.target.id] = 'review';
         saveState();
@@ -1897,12 +1896,10 @@
       fb.innerHTML = `
         <div class="p-3.5 rounded-xl text-xs sm:text-sm ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
           <div class="font-bold mb-1">${isCorrect ? '✅ 答對了！' : '❌ 答錯了（已自動加入「需複習」）'}</div>
-          <div><strong>${escapeHtml(q.target.word)}</strong> ${escapeHtml(q.target.ipa)} — ${escapeHtml(q.target.meaning)}</div>
+          <div><strong>${escapeHtml(q.target.word)}</strong> ${escapeHtml(q.target.phonetic || '')} — ${escapeHtml(q.target.meaning)}</div>
           <div class="text-xs mt-1 opacity-85">${escapeHtml(q.target.example)}</div>
         </div>
-        <button onclick="nextQuizQuestion()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
-          下一題 →
-        </button>
+        <button onclick="nextQuizQuestion()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition">下一題 →</button>
       `;
     };
 
@@ -1914,116 +1911,99 @@
 
     /**
      * ============================================================================
-     * 10. TAB 5: STRICT DEDUPLICATION IMPORT & EXPORT
+     * 11. TAB 6: STRICT NON-DUPLICATION IMPORT & SINGLE ADD (#manage)
      * ============================================================================
      */
-    function handleImportJson() {
-      const raw = document.getElementById('import-json-textarea').value.trim();
-      const box = document.getElementById('import-result-box');
-      box.classList.remove('hidden');
-
-      if (!raw) {
-        box.className = 'rounded-xl p-3 text-xs bg-amber-50 border border-amber-200 text-amber-800';
-        box.textContent = '請先貼上單字 JSON 資料。';
-        return;
-      }
-
-      let parsed;
-      try {
-        parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error('最外層必須是 JSON 陣列 [...]');
-      } catch (e) {
-        box.className = 'rounded-xl p-3 text-xs bg-rose-50 border border-rose-200 text-rose-800';
-        box.textContent = `JSON 格式錯誤：${e.message}`;
-        return;
-      }
-
+    function addWordsWithDedup(items) {
       const existingSet = new Set(state.words.map(w => w.word.trim().toLowerCase()));
-      const seenInBatch = new Set();
+      const seenBatch = new Set();
       const duplicates = [];
-      const toAdd = [];
+      const added = [];
 
-      for (const item of parsed) {
+      for (const item of items) {
         if (!item || !item.word || !item.meaning) continue;
         const key = item.word.trim().toLowerCase();
-        if (existingSet.has(key) || seenInBatch.has(key)) {
-          duplicates.push(item.word);
+        if (existingSet.has(key) || seenBatch.has(key)) {
+          duplicates.push(item.word.trim());
         } else {
-          seenInBatch.add(key);
-          toAdd.push({
-            id: `w_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            day: Number(item.day) || (Math.max(...state.words.map(w => w.day)) + 1),
-            word: item.word.trim(),
-            ipa: item.ipa || '',
+          seenBatch.add(key);
+          const cleanWord = item.word.trim();
+          const id = `w_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          added.push({
+            id,
+            day: Number(item.day) || (Math.max(...state.words.map(w => w.day || 1)) + 1),
+            word: cleanWord,
+            phonetic: item.phonetic || item.ipa || '',
             pos: item.pos || '',
             derivatives: item.derivatives || '',
-            meaning: item.meaning,
-            confusableNote: item.confusableNote || '',
+            meaning: item.meaning.trim(),
+            confusable: item.confusable || '',
             collocations: Array.isArray(item.collocations) ? item.collocations : [],
+            tags: Array.isArray(item.tags) ? item.tags : ['自訂單字'],
             example: item.example || '',
             exampleZh: item.exampleZh || '',
-            tags: Array.isArray(item.tags) ? item.tags : ['匯入單字'],
-            tokens: Array.isArray(item.tokens) ? item.tokens : []
+            audioWord: `audio/words/${cleanWord.toLowerCase()}.mp3`,
+            audioSentence: `audio/sentences/${id}.mp3`,
+            sentenceTokens: Array.isArray(item.sentenceTokens) ? item.sentenceTokens : []
           });
         }
       }
 
-      if (toAdd.length > 0) {
-        state.words.push(...toAdd);
+      if (added.length > 0) {
+        state.words.push(...added);
         saveState();
         updateHeaderAndStats();
       }
-
-      box.className = 'rounded-xl p-3 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1';
-      box.innerHTML = `
-        <div class="font-bold">✅ 成功匯入 ${toAdd.length} 個全新單字！</div>
-        ${duplicates.length > 0 ? `<div class="text-rose-700 font-semibold">🚫 已嚴格阻擋 ${duplicates.length} 個重複單字：${escapeHtml(duplicates.join(', '))}</div>` : '<div>👍 本批次無任何重複單字。</div>'}
-      `;
-      showToast(`已匯入 ${toAdd.length} 個新單字`, 'success');
+      return { added, duplicates };
     }
 
     /**
      * ============================================================================
-     * 11. NAVIGATION & EVENT BINDINGS
+     * 12. HASH ROUTING & EVENT BINDINGS
      * ============================================================================
      */
     function switchTab(tabName) {
-      state.activeTab = tabName;
+      const target = VALID_TABS.includes(tabName) ? tabName : 'today';
+      state.activeTab = target;
+
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-${target}`).classList.remove('hidden');
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        const isActive = btn.dataset.tab === tabName;
+        const isActive = btn.dataset.tab === target;
         btn.classList.toggle('bg-indigo-600', isActive);
         btn.classList.toggle('text-white', isActive);
         btn.classList.toggle('shadow-sm', isActive);
         btn.classList.toggle('bg-slate-100', !isActive);
-        btn.classList.toggle('text-slate-600', !isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
       });
 
-      renderCurrentTab();
+      renderActiveTab();
     }
 
-    function renderCurrentTab() {
-      if (state.activeTab === 'tonight') renderTonightTab();
-      else if (state.activeTab === 'bank') renderBankTab();
-      else if (state.activeTab === 'srs') initSrsQueue();
+    function renderActiveTab() {
+      if (state.activeTab === 'today') renderTodayTab();
+      else if (state.activeTab === 'all-words') renderAllWordsTab();
+      else if (state.activeTab === 'library') renderLibraryTab();
+      else if (state.activeTab === 'flashcards') initSrsQueue();
+    }
+
+    function handleHashChange() {
+      const hash = window.location.hash.replace('#', '');
+      switchTab(VALID_TABS.includes(hash) ? hash : 'today');
     }
 
     function syncSelfTestCheckboxes() {
-      document.getElementById('toggle-selftest-tonight').checked = state.selfTestMode;
-      document.getElementById('toggle-selftest-bank').checked = state.selfTestMode;
-      document.getElementById('toggle-listening-tonight').checked = state.listeningMode;
-      document.getElementById('toggle-listening-bank').checked = state.listeningMode;
+      document.getElementById('toggle-selftest-today').checked = state.selfTestMode;
+      document.getElementById('toggle-selftest-lib').checked = state.selfTestMode;
+      document.getElementById('toggle-listening-today').checked = state.listeningMode;
+      document.getElementById('toggle-listening-lib').checked = state.listeningMode;
     }
 
     function bindEvents() {
-      // Nav tabs
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
+      window.addEventListener('hashchange', handleHashChange);
 
-      // Global Speed Selector
+      // Speed Selector
       document.querySelectorAll('.speed-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           AudioPlayer.setSpeed(btn.dataset.speed);
@@ -2033,91 +2013,158 @@
           });
           btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
           btn.classList.remove('text-slate-600');
-          showToast(`語音播放速度已切換為 ${btn.dataset.speed}x`, 'info');
+          showToast(`語音語速已切換為 ${btn.dataset.speed}x`, 'info');
         });
       });
 
-      // Target Goal input
-      document.getElementById('target-goal-input').addEventListener('change', (e) => {
-        const val = parseInt(e.target.value, 10);
-        if (val >= 20 && val <= 20000) {
-          state.targetGoal = val;
+      // Goal Input
+      document.getElementById('target-goal-input').addEventListener('change', e => {
+        const v = parseInt(e.target.value, 10);
+        if (v >= 20 && v <= 20000) {
+          state.targetGoal = v;
           saveState();
-          showToast(`已更新終極目標為 ${val} 字`, 'success');
+          updateHeaderAndStats();
+          showToast(`已更新目標字數為 ${v} 字`, 'success');
         }
       });
 
-      // Tonight Day selector
-      document.getElementById('tonight-day-select').addEventListener('change', (e) => {
+      // Today Day Selector
+      document.getElementById('today-day-select').addEventListener('change', e => {
         state.selectedDay = Number(e.target.value);
         state.revealedCards = {};
-        renderTonightTab();
+        renderTodayTab();
       });
 
-      // Self-Test & Listening Mode toggles (synced across tabs)
-      const handleSelfTestChange = (checked) => {
+      // Self-test & Listening toggles
+      const onSelfTest = checked => {
         state.selfTestMode = checked;
         if (checked) state.listeningMode = false;
         state.revealedCards = {};
         syncSelfTestCheckboxes();
-        renderCurrentTab();
+        renderActiveTab();
       };
-      const handleListeningChange = (checked) => {
+      const onListening = checked => {
         state.listeningMode = checked;
         if (checked) state.selfTestMode = false;
         state.revealedCards = {};
         syncSelfTestCheckboxes();
-        renderCurrentTab();
+        renderActiveTab();
       };
+      document.getElementById('toggle-selftest-today').addEventListener('change', e => onSelfTest(e.target.checked));
+      document.getElementById('toggle-selftest-lib').addEventListener('change', e => onSelfTest(e.target.checked));
+      document.getElementById('toggle-listening-today').addEventListener('change', e => onListening(e.target.checked));
+      document.getElementById('toggle-listening-lib').addEventListener('change', e => onListening(e.target.checked));
 
-      document.getElementById('toggle-selftest-tonight').addEventListener('change', e => handleSelfTestChange(e.target.checked));
-      document.getElementById('toggle-selftest-bank').addEventListener('change', e => handleSelfTestChange(e.target.checked));
-      document.getElementById('toggle-listening-tonight').addEventListener('change', e => handleListeningChange(e.target.checked));
-      document.getElementById('toggle-listening-bank').addEventListener('change', e => handleListeningChange(e.target.checked));
+      // All Words View controls
+      document.getElementById('all-search-input').addEventListener('input', e => {
+        state.allSearch = e.target.value;
+        renderAllWordsTab();
+      });
+      document.getElementById('all-sort-select').addEventListener('change', e => {
+        state.allSort = e.target.value;
+        renderAllWordsTab();
+      });
+      document.getElementById('btn-copy-all-link').addEventListener('click', () => {
+        const baseUrl = window.location.href.split('#')[0];
+        copyTextToClipboard(`${baseUrl}#all-words`, '已複製「所有單字總覽」直達連結！');
+      });
+      document.getElementById('btn-copy-plain-list').addEventListener('click', () => {
+        const lines = state.words.map((w, i) => `${i + 1}. ${w.word} ${w.phonetic || ''} (${w.pos || ''}) ${w.meaning}`);
+        copyTextToClipboard(lines.join('\n'), `已複製全部 ${state.words.length} 個單字純文字表！`);
+      });
 
-      // Bank filters
-      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+      // Modal Close
+      document.getElementById('close-modal-btn').addEventListener('click', closeWordDetailModal);
+      document.getElementById('word-detail-modal').addEventListener('click', e => {
+        if (e.target.id === 'word-detail-modal') closeWordDetailModal();
+      });
+
+      // Library filters
+      document.getElementById('lib-day-select').addEventListener('change', e => {
+        state.libDay = e.target.value;
+        renderLibraryTab();
+      });
+      document.getElementById('lib-search-input').addEventListener('input', e => {
+        state.libSearch = e.target.value;
+        renderLibraryTab();
+      });
+      document.querySelectorAll('.lib-status-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.bankFilterStatus = btn.dataset.status;
-          document.querySelectorAll('.status-filter-btn').forEach(b => {
-            b.classList.remove('ring-2', 'ring-indigo-500');
-          });
+          state.libStatus = btn.dataset.status;
+          document.querySelectorAll('.lib-status-btn').forEach(b => b.classList.remove('ring-2', 'ring-indigo-500'));
           btn.classList.add('ring-2', 'ring-indigo-500');
-          renderBankTab();
+          renderLibraryTab();
         });
       });
 
-      document.getElementById('bank-search-input').addEventListener('input', (e) => {
-        state.bankSearch = e.target.value;
-        renderBankTab();
+      // SRS controls
+      document.getElementById('srs-mode-select').addEventListener('change', initSrsQueue);
+      document.getElementById('toggle-srs-listening').addEventListener('change', e => {
+        state.srsListening = e.target.checked;
+        renderSrsStage();
       });
-
-      // SRS mode selector
-      document.getElementById('srs-mode-select').addEventListener('change', () => initSrsQueue());
 
       // Quiz start
       document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
 
-      // Import & Export
-      document.getElementById('validate-import-btn').addEventListener('click', handleImportJson);
-      document.getElementById('load-sample-json-btn').addEventListener('click', () => {
-        const sample = [
-          {
-            day: 2,
-            word: 'benefit',
-            ipa: '/ˈben.ɪ.fɪt/',
-            pos: 'n. / v.',
-            derivatives: 'beneficial (adj. 有益的)',
-            meaning: '好處、利益；使受益',
-            collocations: [{ en: 'benefit from', zh: '從…中受益' }],
-            example: 'Students can benefit from reading English every day.',
-            exampleZh: '學生可以從每天閱讀英文中受益。',
-            tags: ['學測高頻', '核心搭配詞']
-          }
-        ];
-        document.getElementById('import-json-textarea').value = JSON.stringify(sample, null, 2);
+      // Single word form
+      document.getElementById('add-single-word-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const item = {
+          word: document.getElementById('sw-word').value,
+          phonetic: document.getElementById('sw-phonetic').value,
+          pos: document.getElementById('sw-pos').value,
+          meaning: document.getElementById('sw-meaning').value,
+          derivatives: document.getElementById('sw-derivatives').value,
+          example: document.getElementById('sw-example').value,
+          exampleZh: document.getElementById('sw-exampleZh').value,
+          day: Number(document.getElementById('sw-day').value) || 2,
+          tags: document.getElementById('sw-tags').value.split(',').map(s => s.trim()).filter(Boolean)
+        };
+        const { added, duplicates } = addWordsWithDedup([item]);
+        if (duplicates.length > 0) {
+          showToast(`「${duplicates[0]}」已存在於單字庫中，已自動阻擋重複！`, 'warning');
+        } else if (added.length > 0) {
+          showToast(`成功加入新單字「${added[0].word}」！`, 'success');
+          e.target.reset();
+        }
       });
 
+      // Bulk JSON import
+      document.getElementById('validate-import-btn').addEventListener('click', () => {
+        const raw = document.getElementById('import-json-textarea').value.trim();
+        const box = document.getElementById('import-result-box');
+        box.classList.remove('hidden');
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) throw new Error('最外層必須是 JSON 陣列 [...]');
+          const { added, duplicates } = addWordsWithDedup(parsed);
+          box.className = 'rounded-xl p-3 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1';
+          box.innerHTML = `
+            <div class="font-bold">✅ 成功匯入 ${added.length} 個全新單字！</div>
+            ${duplicates.length > 0 ? `<div class="text-rose-700 font-semibold">🚫 已阻擋 ${duplicates.length} 個重複單字：${escapeHtml(duplicates.join(', '))}</div>` : '<div>👍 本批次無任何重複單字。</div>'}
+          `;
+          showToast(`匯入完成：新增 ${added.length} 字`, 'success');
+        } catch (err) {
+          box.className = 'rounded-xl p-3 text-xs bg-rose-50 border border-rose-200 text-rose-800';
+          box.textContent = `JSON 格式錯誤：${err.message}`;
+        }
+      });
+
+      document.getElementById('load-sample-json-btn').addEventListener('click', () => {
+        document.getElementById('import-json-textarea').value = JSON.stringify([
+          {
+            day: 2, word: 'achieve', phonetic: '/əˈtʃiːv/', pos: 'v.',
+            derivatives: 'achievement (n. 成就)', meaning: '達成、實現',
+            collocations: [{ en: 'achieve a goal', zh: '達成目標' }],
+            example: 'You can achieve your goal if you never give up.',
+            exampleZh: '只要永不放棄，你就能達成目標。',
+            tags: ['學測必考', '高頻搭配詞']
+          }
+        ], null, 2);
+      });
+
+      // Export & Reset
       document.getElementById('export-data-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({
           exportedAt: new Date().toISOString(),
@@ -2135,7 +2182,6 @@
         showToast('已下載學習進度備份檔！', 'success');
       });
 
-      // Reset progress (inline confirmation, no confirm())
       document.getElementById('reset-progress-btn').addEventListener('click', () => {
         document.getElementById('reset-confirm-box').classList.remove('hidden');
       });
@@ -2154,7 +2200,7 @@
 
     /**
      * ============================================================================
-     * 12. INITIALIZE APP
+     * 13. INITIALIZE
      * ============================================================================
      */
     window.addEventListener('DOMContentLoaded', () => {
@@ -2162,7 +2208,7 @@
       updateCountdown();
       updateHeaderAndStats();
       bindEvents();
-      renderTonightTab();
+      handleHashChange();
     });
   </script>
 </body>
